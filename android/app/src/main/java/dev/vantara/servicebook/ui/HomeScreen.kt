@@ -1,0 +1,189 @@
+package dev.vantara.servicebook.ui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import dev.vantara.servicebook.data.Car
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun HomeScreen(nav: NavHostController) {
+    val cars by app.garage.cars.collectAsState()
+    val installed by app.packs.installed.collectAsState()
+    var vin by rememberSaveable { mutableStateOf("") }
+
+    Scaffold(topBar = {
+        Bar("Citroën ServiceBook") {
+            IconButton(onClick = { nav.navigate(Routes.DOWNLOADS) }) { Icon(Icons.Filled.Download, "Offline downloads") }
+        }
+    }) { pad ->
+        Box(Modifier.fillMaxSize().padding(pad), contentAlignment = Alignment.TopCenter) {
+            LazyColumn(
+                Modifier.widthIn(max = 960.dp).fillMaxWidth(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                item {
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("Find your car by VIN", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "It’s on your V5C logbook, at the bottom of the windscreen and on the door pillar.",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                OutlinedTextField(
+                                    value = vin,
+                                    onValueChange = { vin = it.uppercase().filter { c -> c.isLetterOrDigit() }.take(17) },
+                                    label = { Text("VIN") },
+                                    singleLine = true,
+                                    textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
+                                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, imeAction = ImeAction.Search, autoCorrectEnabled = false),
+                                    keyboardActions = KeyboardActions(onSearch = { if (vin.isNotEmpty()) nav.navigate(Routes.vin(vin)) }),
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                IconButton(onClick = { nav.navigate(Routes.SCAN) }) { Icon(Icons.Filled.CameraAlt, "Scan VIN with camera") }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = { nav.navigate(Routes.vin(vin)) }, enabled = vin.isNotEmpty()) { Text("Find my car") }
+                                OutlinedButton(onClick = { nav.navigate(Routes.SCAN) }) {
+                                    Icon(Icons.Filled.CameraAlt, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Scan")
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (cars.isNotEmpty()) {
+                    item { Text("My garage", style = MaterialTheme.typography.titleLarge) }
+                    items(cars, key = { it.vin }) { car ->
+                        val repo = app.catalog.byLdp(car.ldp)?.repo
+                        CarCard(car, offline = repo != null && installed.containsKey(repo),
+                            onOpen = { nav.navigate(Routes.variant(car.ldp, car.variantKey)) },
+                            onDownload = { nav.navigate(Routes.DOWNLOADS) })
+                    }
+                }
+
+                app.catalog.groups.forEach { (group, models) ->
+                    item(key = "g-$group") {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(group, style = MaterialTheme.typography.titleLarge)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                models.forEach { m ->
+                                    OutlinedButton(onClick = { nav.navigate(Routes.model(m.ldp)) }) {
+                                        if (installed.containsKey(m.repo)) {
+                                            Icon(Icons.Filled.CloudDone, "Downloaded", Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
+                                        }
+                                        Text(m.name)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                item { Spacer(Modifier.height(24.dp)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CarCard(car: Car, offline: Boolean, onOpen: () -> Unit, onDownload: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    var renaming by remember { mutableStateOf(false) }
+    var removing by remember { mutableStateOf(false) }
+    Card(
+        Modifier.fillMaxWidth().clickable(onClick = onOpen),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Row(Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.DirectionsCar, null, Modifier.size(32.dp))
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(car.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(car.variantLabel + (car.year?.let { " · $it" } ?: ""), style = MaterialTheme.typography.bodySmall)
+                Text(car.vin, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                if (offline) Text("Available offline", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+            }
+            Box {
+                IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "More") }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; renaming = true })
+                    if (!offline) DropdownMenuItem(text = { Text("Download for offline") }, onClick = { menu = false; onDownload() })
+                    DropdownMenuItem(text = { Text("Remove from garage") }, onClick = { menu = false; removing = true })
+                }
+            }
+        }
+    }
+    if (renaming) {
+        var name by remember { mutableStateOf(car.name) }
+        AlertDialog(
+            onDismissRequest = { renaming = false },
+            title = { Text("Rename car") },
+            text = { OutlinedTextField(name, { name = it }, singleLine = true, label = { Text("Name") }) },
+            confirmButton = { TextButton(onClick = { app.garage.rename(car.vin, name.trim().ifEmpty { car.name }); renaming = false }) { Text("Save") } },
+            dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } },
+        )
+    }
+    if (removing) {
+        AlertDialog(
+            onDismissRequest = { removing = false },
+            title = { Text("Remove ${car.name}?") },
+            text = { Text("It’s only removed from My garage. Any offline download stays until you delete it in Downloads.") },
+            confirmButton = { TextButton(onClick = { app.garage.remove(car.vin); removing = false }) { Text("Remove") } },
+            dismissButton = { TextButton(onClick = { removing = false }) { Text("Cancel") } },
+        )
+    }
+}

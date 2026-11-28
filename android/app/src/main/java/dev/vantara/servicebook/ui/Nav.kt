@@ -1,0 +1,61 @@
+package dev.vantara.servicebook.ui
+
+import android.net.Uri
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import dev.vantara.servicebook.data.Keys
+
+/** Route helpers. Variant keys travel in their file form ("B0D-B0DAF_B0F-B0FBM"). */
+object Routes {
+    const val HOME = "home"
+    const val SCAN = "scan"
+    const val DOWNLOADS = "downloads"
+    fun vin(vin: String) = "vin/${Uri.encode(vin)}"
+    fun model(ldp: String) = "model/$ldp"
+    fun variant(ldp: String, key: String) = "variant/$ldp/${Keys.toFile(key)}"
+    fun docs(ldp: String, key: String, fct: String) = "docs/$ldp/${Keys.toFile(key)}/$fct"
+    fun doc(ldp: String, key: String, ref: String) = "doc/$ldp/${Keys.toFile(key)}/${Uri.encode(ref)}"
+}
+
+@Composable
+fun AppNav() {
+    val nav = rememberNavController()
+    val context = LocalContext.current
+    val docWeb = remember { DocWeb(context) }
+    CompositionLocalProvider(LocalDocWeb provides docWeb) { Graph(nav) }
+}
+
+@Composable
+private fun Graph(nav: NavHostController) {
+    NavHost(nav, startDestination = Routes.HOME) {
+        composable(Routes.HOME) { HomeScreen(nav) }
+        composable(Routes.SCAN) {
+            ScanScreen(onBack = { nav.popBackStack() }, onVin = { vin ->
+                nav.popBackStack()
+                nav.navigate(Routes.vin(vin))
+            })
+        }
+        composable(Routes.DOWNLOADS) { DownloadsScreen(onBack = { nav.popBackStack() }) }
+        composable("vin/{vin}") { VinScreen(nav, Uri.decode(it.arguments?.getString("vin") ?: "")) }
+        composable("model/{ldp}") { ModelScreen(nav, it.arguments?.getString("ldp") ?: "") }
+        composable("variant/{ldp}/{key}") {
+            VariantScreen(nav, it.arguments?.getString("ldp") ?: "", Keys.fromFile(it.arguments?.getString("key") ?: "default"))
+        }
+        composable("docs/{ldp}/{key}/{fct}") {
+            val a = it.arguments!!
+            DocListScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!), a.getString("fct")!!)
+        }
+        composable("doc/{ldp}/{key}/{ref}") {
+            val a = it.arguments!!
+            DocScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!), Uri.decode(a.getString("ref")!!))
+        }
+    }
+}
+
+fun NavHostController.home() { popBackStack(Routes.HOME, inclusive = false) }

@@ -7,6 +7,7 @@ import dev.vantara.servicebook.data.Garage
 import dev.vantara.servicebook.data.Library
 import dev.vantara.servicebook.data.Net
 import dev.vantara.servicebook.data.Packs
+import dev.vantara.servicebook.data.Updater
 import dev.vantara.servicebook.vin.VinDecoder
 
 /** App-wide singletons. Small app, so no DI framework. */
@@ -18,6 +19,7 @@ class ServiceBookApp : Application() {
     val library by lazy { Library(data, catalog) }
     val garage by lazy { Garage(this) }
     val vin by lazy { VinDecoder(this) }
+    val updater by lazy { Updater(this, net) }
 
     override fun onCreate() {
         super.onCreate()

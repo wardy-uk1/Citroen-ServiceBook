@@ -83,6 +83,13 @@ sh("shell", "input", "text", "VF73A9HC8EJ825012"); time.sleep(1)
 sh("shell", "input", "keyevent", "111")  # hide keyboard (ESC)
 tap("Find my car"); step("02-vin", 12)
 tap("5 seats"); step("03-variant", 12)
+# Scroll the whole systems list (catches problems further down, e.g. the electrical section)
+for i in range(12):
+    sh("shell", "input", "swipe", "540", "1900", "540", "700", "250"); time.sleep(1)
+    if crashed(f"03-scroll-{i}"): finish(1)
+step("03b-scrolled-bottom", 2)
+for i in range(12): sh("shell", "input", "swipe", "540", "700", "540", "1900", "200")
+time.sleep(2)
 tap("Engine"); step("04-engine-open", 3)
 tap("Engine assembly"); step("05-doclist", 15)
 for n in nodes():

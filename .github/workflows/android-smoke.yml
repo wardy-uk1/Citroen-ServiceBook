@@ -13,6 +13,10 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 35]
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -28,21 +32,21 @@ jobs:
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
           script: python3 android/tools/smoke.py "$(ls apk/*.apk | head -1)" smoke-out
-      - name: Save results to the smoke-results branch
+      - name: Save results to the smoke-results-<api> branch
         if: always()
         run: |
           cd smoke-out
-          git init -q -b smoke-results && git add -A
+          git init -q -b smoke-results-${{ matrix.api }} && git add -A
           git -c user.name=smoke -c user.email=smoke@users.noreply.github.com commit -qm "Smoke results ${{ github.run_id }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" smoke-results
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" smoke-results-${{ matrix.api }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: smoke-results
+          name: smoke-results-${{ matrix.api }}
           path: smoke-out

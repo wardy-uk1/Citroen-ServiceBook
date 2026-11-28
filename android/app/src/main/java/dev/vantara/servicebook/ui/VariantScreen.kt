@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -81,24 +81,28 @@ private fun FunctionTree(data: VariantData, selected: String?, onPick: (String) 
     fun hasDocs(d: Domain): Boolean = data.leaves[d.id]?.isNotEmpty() == true || d.children.any { hasDocs(it) }
 
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-        data.domains.filter { hasDocs(it) }.forEach { top ->
-            item(key = top.id) {
+        // The same system can appear under more than one heading (e.g. lighting), so every
+        // list key is built from the item's full path in the tree, never its ID alone.
+        data.domains.filter { hasDocs(it) }.forEachIndexed { ti, top ->
+            val topKey = "$ti:${top.id}"
+            item(key = topKey) {
                 Text(top.label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(start = 16.dp, top = 18.dp, bottom = 6.dp))
             }
-            top.children.filter { hasDocs(it) }.forEach { mid ->
+            top.children.filter { hasDocs(it) }.forEachIndexed { mi, mid ->
+                val midKey = "$topKey/$mi:${mid.id}"
                 val leafHere = data.leaves[mid.id]?.isNotEmpty() == true && mid.children.isEmpty()
-                val expanded = open[mid.id] == true
-                item(key = mid.id) {
+                val expanded = open[midKey] == true
+                item(key = midKey) {
                     ListItem(
                         headlineContent = { Text(mid.label, fontWeight = FontWeight.Medium) },
                         trailingContent = { if (!leafHere) Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null) },
                         colors = ListItemDefaults.colors(containerColor = if (selected == mid.id) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface),
-                        modifier = Modifier.clickable { if (leafHere) onPick(mid.id) else open[mid.id] = !expanded },
+                        modifier = Modifier.clickable { if (leafHere) onPick(mid.id) else open[midKey] = !expanded },
                     )
                 }
                 if (expanded) {
-                    items(leavesUnder(mid, data), key = { mid.id + "/" + it.id }) { leaf ->
+                    itemsIndexed(leavesUnder(mid, data), key = { li, leaf -> "$midKey/$li:${leaf.id}" }) { _, leaf ->
                         ListItem(
                             headlineContent = { Text(leaf.label) },
                             supportingContent = { Text(countLine(data.leaves[leaf.id].orEmpty()), style = MaterialTheme.typography.bodySmall) },
@@ -107,7 +111,7 @@ private fun FunctionTree(data: VariantData, selected: String?, onPick: (String) 
                         )
                     }
                 }
-                item(key = mid.id + "-div") { HorizontalDivider() }
+                item(key = "$midKey-div") { HorizontalDivider() }
             }
         }
     }
@@ -148,7 +152,7 @@ fun DocListContent(ldp: String, types: List<DocType>, onOpen: (String) -> Unit) 
         val docs = rememberLoad(ldp, type.typDoc, type.refs) { app.library.summaries(ldp, type.refs) }
         LoadBox(docs) { list ->
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-                items(list, key = { it.ref }) { d ->
+                itemsIndexed(list, key = { i, d -> "$i:${d.ref}" }) { _, d ->
                     ListItem(
                         headlineContent = { Text(d.title) },
                         supportingContent = {

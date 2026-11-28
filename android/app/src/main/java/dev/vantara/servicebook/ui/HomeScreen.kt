@@ -62,6 +62,8 @@ fun HomeScreen(nav: NavHostController) {
     val cars by app.garage.cars.collectAsState()
     val installed by app.packs.installed.collectAsState()
     var vin by rememberSaveable { mutableStateOf("") }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var crash by remember { mutableStateOf(dev.vantara.servicebook.CrashLog.read(context)) }
 
     Scaffold(topBar = {
         Bar("Citroën ServiceBook") {
@@ -74,6 +76,11 @@ fun HomeScreen(nav: NavHostController) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                crash?.let { report ->
+                    item(key = "crash") {
+                        CrashCard(report, onDismiss = { dev.vantara.servicebook.CrashLog.clear(context); crash = null })
+                    }
+                }
                 item {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -185,5 +192,29 @@ private fun CarCard(car: Car, offline: Boolean, onOpen: () -> Unit, onDownload: 
             confirmButton = { TextButton(onClick = { app.garage.remove(car.vin); removing = false }) { Text("Remove") } },
             dismissButton = { TextButton(onClick = { removing = false }) { Text("Cancel") } },
         )
+    }
+}
+
+@Composable
+private fun CrashCard(report: String, onDismiss: () -> Unit) {
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var copied by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("ServiceBook closed unexpectedly last time", style = MaterialTheme.typography.titleMedium)
+            Text("Copy the report and send it so the problem can be fixed. Nothing is sent automatically.", style = MaterialTheme.typography.bodySmall)
+            Text(report.lines().drop(5).take(4).joinToString("\n"), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, maxLines = 4)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { clipboard.setText(androidx.compose.ui.text.AnnotatedString(report)); copied = true }) { Text(if (copied) "Copied" else "Copy report") }
+                OutlinedButton(onClick = {
+                    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(android.content.Intent.EXTRA_SUBJECT, "ServiceBook crash report")
+                        .putExtra(android.content.Intent.EXTRA_TEXT, report)
+                    context.startActivity(android.content.Intent.createChooser(send, "Share crash report"))
+                }) { Text("Share") }
+                TextButton(onClick = onDismiss) { Text("Dismiss") }
+            }
+        }
     }
 }

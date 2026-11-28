@@ -130,7 +130,8 @@ private fun ResultList(sections: List<Section>, onOpen: (String) -> Unit) {
                 ListItem(
                     headlineContent = { Text(h.title) },
                     supportingContent = {
-                        Text(listOf(h.nature, h.ref).filter { it.isNotBlank() }.joinToString(" · "),
+                        // (the index stores the category in French, so show just the reference)
+                        Text(h.ref,
                             style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                     },
                     modifier = Modifier.clickable { onOpen(h.ref) },

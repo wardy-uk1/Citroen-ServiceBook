@@ -2,7 +2,7 @@
 
 Workshop documentation for older Citroën cars and vans, **in English**, with a **VIN search** that takes you straight to the pages for your car.
 
-**Open it:** https://wardy-uk1.github.io/citroen-servicebook/
+**Open it:** https://wardy-uk1.github.io/Citroen-ServiceBook/
 
 It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7), DS3/DS4/DS5, Berlingo, Dispatch and Relay. It includes repair procedures, parts diagrams and labour times, which all come from the same library that Citroën's dealer *Service Box* used.
 

@@ -1,6 +1,7 @@
 package dev.vantara.servicebook
 
 import android.app.Application
+import dev.vantara.servicebook.data.Backup
 import dev.vantara.servicebook.data.Catalog
 import dev.vantara.servicebook.data.DataSource
 import dev.vantara.servicebook.data.Garage
@@ -20,6 +21,7 @@ class ServiceBookApp : Application() {
     val garage by lazy { Garage(this) }
     val vin by lazy { VinDecoder(this) }
     val updater by lazy { Updater(this, net) }
+    val backup by lazy { Backup(this, garage) }
 
     override fun onCreate() {
         super.onCreate()

@@ -73,6 +73,24 @@ fun HomeScreen(nav: NavHostController) {
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { app.updater.check(manual = false) }
+    fun toast(msg: String) = android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show()
+    val backupTo = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        if (uri != null) scope.launch {
+            try { app.backup.write(uri); toast("Backup saved.") } catch (e: Exception) { toast("Backup failed: ${friendly(e)}") }
+        }
+    }
+    val restoreFrom = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) scope.launch {
+            try {
+                val r = app.backup.restore(uri)
+                toast(if (r.cars == 0) "That backup has no cars in it." else "Restored ${r.cars} car${if (r.cars == 1) "" else "s"} (${r.newCars} new).")
+            } catch (e: Exception) { toast("Couldn’t restore: ${friendly(e)}") }
+        }
+    }
 
     Scaffold(topBar = {
         Bar("Citroën ServiceBook") {
@@ -84,6 +102,8 @@ fun HomeScreen(nav: NavHostController) {
                         text = { Text("Check for updates") },
                         onClick = { menu = false; scope.launch { app.updater.check(manual = true) } },
                     )
+                    DropdownMenuItem(text = { Text("Back up…") }, onClick = { menu = false; backupTo.launch(app.backup.suggestedName()) })
+                    DropdownMenuItem(text = { Text("Restore from backup…") }, onClick = { menu = false; restoreFrom.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) })
                     DropdownMenuItem(text = { Text("Version ${app.updater.currentVersion}") }, onClick = { menu = false }, enabled = false)
                 }
             }

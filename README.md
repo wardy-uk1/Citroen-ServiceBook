@@ -30,9 +30,11 @@ The app is in [`android/`](android). GitHub Actions builds it and publishes a re
 - Three panes: systems, documents, and the open document (parts diagrams with clickable part numbers, repair procedures, labour times).
 - **My garage**: your saved cars.
 - **Print**, or **save any document as a PDF**.
+- **Offline downloads**: keep whole models on your PC (Offline downloads on the home screen, or the button on any car), to use with no internet.
+- **Search** each car's documents (titles and full text, typo-tolerant), online or offline.
 - Light and dark, following Windows.
 
-Coming next: offline downloads and search (0.2), then service history and backup (0.3).
+Coming next: service history with reminders, and backup (0.3).
 
 The program is in [`windows/`](windows) (Electron). GitHub Actions tests it and builds the installer on every change. `cd windows && npm install && npm start` runs it from source; `xvfb-run -a npm test` runs the end-to-end smoke test.
 

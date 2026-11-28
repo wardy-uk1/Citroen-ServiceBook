@@ -1,10 +1,39 @@
 // ServiceBook for Windows – screens and navigation.
 import { Catalog, Library, VinDecoder, Keys, dataBase } from './lib.js';
 import { Garage, Settings } from './store.js';
-import { h, clear, icon, iconButton, spinner, message, toast, dialog } from './ui.js';
+import { h, clear, icon, iconButton, spinner, message, toast, dialog, mb } from './ui.js';
+import { SearchIndex } from './search.js';
 
 const host = window.sbHost;
-const S = {}; // app-wide singletons: catalog, library, vin, garage, settings, info
+const S = {}; // app-wide singletons: catalog, library, vin, garage, settings, info, packs
+
+// Offline packs: { installed: {repo: bytes}, jobs: {repo: {bytes,total,phase}}, errors: {repo: msg} }
+const packWatchers = new Set();
+const onPacks = (fn) => { packWatchers.add(fn); view.addEventListener('detach', () => packWatchers.delete(fn), { once: true }); };
+const isOffline = (m) => !!(S.packs.installed[m.repo]);
+function startDownload(m) {
+  host.packs.download(m.repo, m.bytes);
+  toast(`Downloading ${m.name} (about ${mb(m.bytes)}). You can keep using ServiceBook.`);
+}
+/** "Download for offline" / progress / "Available offline" button for one model. */
+function packButton(m) {
+  const el = h('span.pack-btn');
+  const draw = () => {
+    const job = S.packs.jobs[m.repo];
+    if (job) {
+      const pct = job.total ? Math.min(99, Math.round((job.bytes / job.total) * 100)) : 0;
+      clear(el, h('button.btn.small', { type: 'button', title: 'Cancel download', onclick: () => host.packs.cancel(m.repo) },
+        job.phase === 'unpacking' ? 'Unpacking…' : `Downloading ${pct}%`, ' ✕'));
+    } else if (isOffline(m)) {
+      clear(el, h('span.badge.ok', icon('check'), 'Available offline'));
+    } else {
+      clear(el, h('button.btn.small', { type: 'button', onclick: () => startDownload(m) }, icon('download'), `Download for offline (${mb(m.bytes)})`));
+    }
+  };
+  draw();
+  onPacks(draw);
+  return el;
+}
 
 // -------------------------------------------------------------------- router --
 // #/                     home
@@ -40,6 +69,7 @@ function route() {
   window.scrollTo(0, 0);
   if (name === 'vin') return vinScreen(a || '');
   if (name === 'model') return modelScreen(a);
+  if (name === 'downloads') return downloadsScreen();
   if (name === 'car') {
     current = { name: 'car', ldp: a, key: b, screen: carScreen(a, Keys.fromFile(b)) };
     current.screen.update(q);
@@ -111,7 +141,8 @@ async function checkUpdates() {
 
 // ---------------------------------------------------------------------- home --
 function homeScreen() {
-  setBar({ title: 'ServiceBook', subtitle: 'Citroën workshop documentation', backTo: false });
+  setBar({ title: 'ServiceBook', subtitle: 'Citroën workshop documentation', backTo: false,
+    actions: [h('button.btn.small', { type: 'button', onclick: () => go('downloads') }, icon('download'), 'Offline downloads')] });
   const vinInput = h('input.field.vin-input', {
     type: 'text', placeholder: 'e.g. VF73A9HC8EJ825012', maxlength: 24, spellcheck: 'false', autocomplete: 'off',
     'aria-label': 'VIN', value: S.settings.get('lastVin', ''),
@@ -144,7 +175,7 @@ function homeScreen() {
       h('h2', g.name),
       h('div.model-grid', g.models.map((m) => h('button.model', { type: 'button', onclick: () => go(`model/${m.ldp}`) },
         h('span.model-name', m.name),
-        h('span.model-meta', `${m.documents.toLocaleString()} documents`)))))),
+        h('span.model-meta', isOffline(m) ? h('span.offline', icon('check'), 'Offline') : null, `${m.documents.toLocaleString()} documents`)))))),
   ));
   setTimeout(() => vinInput.focus(), 0);
 }
@@ -235,7 +266,7 @@ async function vinScreen(raw) {
 // --------------------------------------------------------------------- model --
 async function modelScreen(ldp) {
   const model = S.catalog.byLdp(ldp);
-  setBar({ title: model ? model.name : ldp, subtitle: 'Choose your version' });
+  setBar({ title: model ? model.name : ldp, subtitle: 'Choose your version', actions: model ? [packButton(model)] : [] });
   const page = h('div.page.narrow');
   clear(view, h('div.page', spinner()));
   let info;
@@ -336,6 +367,7 @@ function carScreen(ldp, key) {
   const hasDocs = (d) => (data.leaves[d.id] || []).length > 0 || d.children.some(hasDocs);
   const leavesUnder = (d) => d.children.flatMap((c) => (c.children.length ? leavesUnder(c) : [c])).filter((x) => (data.leaves[x.id] || []).length);
   const expanded = new Map(); // group → open/closed chosen by the user
+  const packEl = packButton(model);
   function drawTree() {
     const items = [];
     data.domains.filter(hasDocs).forEach((top, ti) => {
@@ -362,22 +394,65 @@ function carScreen(ldp, key) {
     const scroll = tree.scrollTop;
     clear(tree, h('div.tree-head',
       h('button.btn.small', { type: 'button', onclick: () => go(`model/${ldp}`) }, 'Change version'),
+      packEl,
     ), items);
     tree.scrollTop = scroll;
   }
   const countLine = (types) => (types || []).map((t) => `${t.label} ${t.refs.length}`).join(' · ');
 
+  // ---- search (this car's documents only)
+  const searchBox = h('input.field.search-input', {
+    type: 'search', placeholder: 'Search this car – e.g. timing belt, glow plug', 'aria-label': 'Search this car',
+    oninput: () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 200); },
+    onkeydown: (e) => { if (e.key === 'Escape') { searchBox.value = ''; runSearch(); } },
+  });
+  const docsBody = h('div.docs-body');
+  clear(docs, h('div.search-bar', icon('search'), searchBox), docsBody);
+  let searchTimer = null;
+  let indexP = null;
+  let allowed = null;
+  let searching = false;
+  async function runSearch() {
+    const q = searchBox.value.trim();
+    if (!q) { searching = false; drawDocs(); return; }
+    searching = true;
+    if (!indexP) {
+      indexP = fetch(S.library.url(ldp, `search/en_GB/${ldp}.json`)).then((r) => {
+        if (!r.ok) throw new Error(r.status === 503 ? 'Search needs an internet connection, or download this model for offline use.' : `Search isn’t available (${r.status}).`);
+        return r.json();
+      }).then((j) => new SearchIndex(j));
+      indexP.catch(() => { indexP = null; });
+    }
+    if (!allowed) { allowed = new Set(); Object.values(data.leaves).forEach((types) => types.forEach((t) => t.refs.forEach((r) => allowed.add(r)))); }
+    clear(docsBody, spinner('Searching…'));
+    let hits;
+    try { hits = (await indexP).search(q, allowed, 150); } catch (e) { clear(docsBody, message(e.message)); return; }
+    if (searchBox.value.trim() !== q) return; // typing moved on
+    if (!hits.length) { clear(docsBody, message(`Nothing found for “${q}”.`)); return; }
+    const dict = await S.library.dict(ldp);
+    const order = [...new Set(hits.map((x) => x.typDoc))]; // section with the best match first
+    clear(docsBody, order.map((typ) => {
+      const group = hits.filter((x) => x.typDoc === typ);
+      return [
+        h('div.result-head', `${S.library.typeLabel(dict, typ)} (${group.length})`),
+        group.map((x) => h(`button.doc-item${state.doc === x.ref ? '.on' : ''}`, { type: 'button', 'data-ref': x.ref, onclick: () => nav({ doc: x.ref }) },
+          h('span.doc-item-title', x.title), h('span.doc-item-ref', x.ref))),
+      ];
+    }));
+  }
+
   // ---- document list (tabs per type)
   let tab = 0;
   let docsFor = null;
   async function drawDocs() {
+    if (searching) return;
     const types = state.fct ? data.leaves[state.fct] || [] : [];
-    if (!state.fct) { clear(docs, message('Pick a system on the left to see its documents.')); docsFor = null; return; }
-    if (!types.length) { clear(docs, message('No documents here.')); return; }
+    if (!state.fct) { clear(docsBody, message('Pick a system on the left, or search above.')); docsFor = null; return; }
+    if (!types.length) { clear(docsBody, message('No documents here.')); return; }
     if (docsFor !== state.fct) { tab = 0; docsFor = state.fct; }
     const t = types[Math.min(tab, types.length - 1)];
     const list = h('div.doc-list', spinner());
-    clear(docs,
+    clear(docsBody,
       h('div.tabs', { role: 'tablist' }, types.map((x, i) => h(`button.tab${x === t ? '.on' : ''}`, {
         type: 'button', role: 'tab', 'aria-selected': String(x === t), onclick: () => { tab = i; drawDocs(); },
       }, `${x.label} (${x.refs.length})`))),
@@ -400,7 +475,8 @@ function carScreen(ldp, key) {
       backTo: () => go(''),
     });
     drawTree();
-  }).catch((e) => { clear(tree, message(e.message)); clear(docs); });
+    drawDocs();
+  }).catch((e) => { clear(tree, message(e.message)); clear(docsBody); });
 
   return {
     async update(q) {
@@ -410,7 +486,11 @@ function carScreen(ldp, key) {
       const fctChanged = next.fct !== state.fct;
       const docChanged = next.doc !== state.doc;
       state = next;
-      if (fctChanged) { drawTree(); drawDocs(); } else markDoc();
+      if (fctChanged) {
+        drawTree();
+        if (searching && state.fct) { searchBox.value = ''; searching = false; }
+        drawDocs();
+      } else markDoc();
       if (docChanged) {
         if (state.doc) showDoc(state.doc);
         else { frame.style.display = 'none'; placeholder.style.display = ''; loadedDoc = null; drawDocHead(); }
@@ -419,17 +499,72 @@ function carScreen(ldp, key) {
   };
 }
 
+// ----------------------------------------------------------------- downloads --
+function downloadsScreen() {
+  setBar({ title: 'Offline downloads', subtitle: 'Keep whole models on this PC, to use with no internet', actions: [
+    h('button.btn.small', { type: 'button', onclick: () => host.packs.openFolder() }, icon('folder'), 'Open folder'),
+  ] });
+  const list = h('div.dl-list');
+  const summary = h('p.muted');
+  const draw = () => {
+    const inst = S.packs.installed;
+    const used = Object.values(inst).reduce((a, b) => a + b, 0);
+    summary.textContent = Object.keys(inst).length
+      ? `${Object.keys(inst).length} model${Object.keys(inst).length === 1 ? '' : 's'} downloaded, using ${mb(used)}.`
+      : 'Nothing downloaded yet. A downloaded model works with no internet, and keeps working even if the online backup disappears.';
+    const mine = new Set(S.garage.cars.map((c) => c.ldp));
+    const models = [...S.catalog.models].sort((a, b) =>
+      (isOffline(b) - isOffline(a)) || (!!S.packs.jobs[b.repo] - !!S.packs.jobs[a.repo]) || (mine.has(b.ldp) - mine.has(a.ldp)) || a.name.localeCompare(b.name));
+    clear(list, models.map((m) => {
+      const job = S.packs.jobs[m.repo];
+      const err = S.packs.errors[m.repo];
+      const pct = job && job.total ? Math.min(100, (job.bytes / job.total) * 100) : 0;
+      return h('div.dl-row',
+        h('div.dl-text',
+          h('div.dl-name', m.name, mine.has(m.ldp) ? h('span.chip.small', 'In My garage') : null),
+          h('div.dl-sub', isOffline(m) ? `Downloaded · ${mb(inst[m.repo])}` : job ? (job.phase === 'unpacking' ? 'Unpacking…' : `${mb(job.bytes)} of about ${mb(job.total)}`) : `About ${mb(m.bytes)} · ${m.documents.toLocaleString()} documents`),
+          err ? h('div.dl-error', `Download failed: ${err}`) : null,
+          job ? h('div.progress', h('div.progress-bar', { style: { width: `${job.phase === 'unpacking' ? 100 : pct}%` } })) : null),
+        h('div.dl-actions',
+          job ? h('button.btn', { type: 'button', onclick: () => host.packs.cancel(m.repo) }, 'Cancel')
+            : isOffline(m) ? [
+              h('button.btn', { type: 'button', onclick: () => startDownload(m), title: 'Download again to get the latest copy' }, 'Update'),
+              h('button.btn', { type: 'button', onclick: async () => {
+                const ok = await dialog({ title: `Delete ${m.name}?`, body: `This frees ${mb(inst[m.repo])}. You can still read it online, or download it again.`, buttons: [{ label: 'Cancel', value: false }, { label: 'Delete', value: true, primary: true }] });
+                if (ok) host.packs.remove(m.repo);
+              } }, 'Delete')]
+              : h('button.btn.primary', { type: 'button', onclick: () => startDownload(m) }, 'Download')));
+    }));
+  };
+  draw();
+  onPacks(draw);
+  clear(view, h('div.page.narrow', summary, list));
+}
+
 // --------------------------------------------------------------------- start --
 async function start() {
   try {
-    const [catalog, vin, garage, settings, info] = await Promise.all([
-      Catalog.load(), VinDecoder.load(), new Garage().load(), new Settings().load(), host.info(),
+    const [catalog, vin, garage, settings, info, packs] = await Promise.all([
+      Catalog.load(), VinDecoder.load(), new Garage().load(), new Settings().load(), host.info(), host.packs.state(),
     ]);
-    Object.assign(S, { catalog, vin, garage, settings, info, library: new Library(catalog) });
+    Object.assign(S, { catalog, vin, garage, settings, info, packs, library: new Library(catalog) });
   } catch (e) {
     clear(view, message(`ServiceBook couldn’t start: ${e.message}`));
     return;
   }
+  let lastInstalled = JSON.stringify(Object.keys(S.packs.installed).sort());
+  host.packs.onState((st) => {
+    const prevErrors = S.packs.errors || {};
+    S.packs = st;
+    packWatchers.forEach((fn) => fn(st));
+    const nowInstalled = JSON.stringify(Object.keys(st.installed).sort());
+    if (nowInstalled !== lastInstalled) {
+      const added = Object.keys(st.installed).filter((r) => !JSON.parse(lastInstalled).includes(r));
+      lastInstalled = nowInstalled;
+      added.forEach((r) => { const m = S.catalog.models.find((x) => x.repo === r); if (m) toast(`${m.name} is downloaded and works offline.`); });
+    }
+    Object.entries(st.errors).forEach(([r, e]) => { if (prevErrors[r] !== e) { const m = S.catalog.models.find((x) => x.repo === r); toast(`Download of ${m ? m.name : r} failed: ${e}`); } });
+  });
   host.update.onState(showUpdate);
   host.update.state().then(showUpdate);
   window.addEventListener('hashchange', route);

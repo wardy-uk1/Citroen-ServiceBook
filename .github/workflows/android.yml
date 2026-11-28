@@ -80,7 +80,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           # "What's new" = the subject line of every commit since the previous Android release.
-          PREV=$(git tag --list 'android-v*' --sort=-v:refname | grep -vx "android-v${{ steps.apk.outputs.version }}" | head -1)
+          PREV=$( (git tag --list 'android-v*' --sort=-v:refname | grep -vx "android-v${{ steps.apk.outputs.version }}" || true) | head -1) # none yet is fine
           if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; else RANGE="-n 10 HEAD"; fi
           {
             echo "### What's new"

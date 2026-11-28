@@ -4,6 +4,7 @@
 const { app, BrowserWindow, protocol, net, ipcMain, dialog, shell, Menu } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { Packs } = require('./packs');
 
 const APP_DIR = path.join(__dirname, 'app');
 const OWNER = 'citroen-documentation-modern-backup';
@@ -31,6 +32,7 @@ const fileResponse = (file) => new Response(fs.createReadStream(file), {
 const notFound = (msg = 'Not found') => new Response(msg, { status: 404, headers: { 'content-type': 'text/plain' } });
 
 /** Offline copy of a data file, if that model has been downloaded. */
+let packs = null;
 function packFile(repo, p) {
   const root = path.join(packsDir(), repo);
   if (!fs.existsSync(path.join(root, '.complete'))) return null;
@@ -48,6 +50,7 @@ async function serve(request) {
     const local = packFile(repo, rel);
     if (local) return fileResponse(local);
     try {
+      if (process.env.SB_OFFLINE) throw new Error('offline (test)');
       const r = await net.fetch(dataUrl(repo, rel));
       if (!r.ok) return notFound(`HTTP ${r.status}`);
       return new Response(r.body, { headers: { 'content-type': MIME[path.extname(rel).toLowerCase()] || 'application/octet-stream' } });
@@ -104,6 +107,14 @@ ipcMain.handle('doc:pdf', async (e, o) => {
     off.destroy();
   }
 });
+
+// ------------------------------------------------------------ offline packs --
+const broadcast = (channel, value) => BrowserWindow.getAllWindows().forEach((w) => w.webContents.send(channel, value));
+ipcMain.handle('packs:state', () => packs.state());
+ipcMain.handle('packs:download', (_e, repo, estimate) => packs.download(repo, estimate));
+ipcMain.handle('packs:cancel', (_e, repo) => packs.cancel(repo));
+ipcMain.handle('packs:delete', (_e, repo) => packs.delete(repo));
+ipcMain.handle('packs:folder', () => shell.openPath(packsDir()));
 
 ipcMain.handle('open:external', (_e, url) => {
   if (/^https:\/\//.test(url)) shell.openExternal(url);
@@ -164,6 +175,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  packs = new Packs(packsDir(), (s) => broadcast('packs:state', s));
   protocol.handle('sb', serve);
   Menu.setApplicationMenu(null);
   createWindow();

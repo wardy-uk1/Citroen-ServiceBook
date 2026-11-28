@@ -1,7 +1,7 @@
 {
   "name": "servicebook",
   "productName": "ServiceBook",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Citroën workshop documentation in English, with VIN search",
   "author": "ServiceBook",
   "license": "UNLICENSED",
@@ -14,7 +14,8 @@
     "dist": "npm run prepare-assets && electron-builder --win nsis --publish never"
   },
   "dependencies": {
-    "electron-updater": "6.8.12"
+    "electron-updater": "6.8.12",
+    "yauzl": "3.4.0"
   },
   "devDependencies": {
     "electron": "45.3.2",
@@ -28,6 +29,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "packs.js",
       "app/**/*",
       "package.json"
     ],

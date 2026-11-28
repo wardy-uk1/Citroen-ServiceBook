@@ -8,19 +8,64 @@ const os = require('os');
 
 const out = path.join(__dirname, '..', 'test-out');
 const VIN = process.env.SB_TEST_VIN || 'VF73A9HC8EJ825012';
+const OWNER = 'citroen-documentation-modern-backup';
+const http = require('http');
+const { execFileSync } = require('child_process');
+
+// The offline test downloads a whole model. In CI (SB_DATA=pages) that's the real, smallest pack
+// from GitHub; elsewhere a small pack is built from real files and served locally.
+const REAL = process.env.SB_DATA === 'pages';
+const PACK_LDP = REAL ? '2CX2' : '1CS9';
+
+const raw = (repo, p) => execFileSync('curl', ['-sfL', `https://raw.githubusercontent.com/${OWNER}/${repo}/main/data/${p}`], { maxBuffer: 64 << 20 });
+
+/** Refs of the first system the car screen offers (same rules as the app), for the local pack. */
+function firstLeafRefs(v) {
+  const has = (d) => (v.leaves[d.id] && v.leaves[d.id].types.length) || (d.children || []).some(has);
+  const top = v.domains.find(has);
+  const mid = top.children.find(has);
+  const leafOf = (d) => (!d.children || !d.children.length ? d : leafOf(d.children.find(has)));
+  const leaf = (v.leaves[mid.id] && !mid.children.length) ? mid : leafOf(mid.children.find(has));
+  return v.leaves[leaf.id].types.flatMap((t) => t.refs);
+}
+
+async function servePack(dir) {
+  const repo = 'ds-1cs9';
+  const files = ['vehicles/1CS9.json', 'variants/1CS9/default.json', 'dict/en_GB.json', 'dict/fr_FR.json', 'search/en_GB/1CS9.json'];
+  const variant = JSON.parse(raw(repo, 'variants/1CS9/default.json'));
+  for (const r of firstLeafRefs(variant)) files.push(`docs/${r}.json`);
+  const root = path.join(dir, 'pack');
+  for (const f of files) {
+    const target = path.join(root, `${repo}-main`, 'data', f);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, raw(repo, f));
+  }
+  const zip = path.join(dir, `${repo}.zip`);
+  execFileSync('python3', ['-c', 'import shutil,sys; shutil.make_archive(sys.argv[1][:-4], "zip", sys.argv[2])', zip, root]);
+  const server = http.createServer((req, res) => {
+    const f = path.join(dir, path.basename(req.url));
+    if (!fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': 'application/zip', 'content-length': fs.statSync(f).size });
+    fs.createReadStream(f).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  return { server, url: `http://127.0.0.1:${server.address().port}/{repo}.zip` };
+}
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-test-'));
+  const local = REAL ? null : await servePack(fs.mkdtempSync(path.join(os.tmpdir(), 'sb-pack-')));
   const app = await electron.launch({
     executablePath: require('electron'),
     args: [path.join(__dirname, '..'), '--no-sandbox'],
-    env: { ...process.env, SB_DATA: process.env.SB_DATA || 'raw', SB_USER_DATA: userData },
+    env: { ...process.env, SB_DATA: process.env.SB_DATA || 'raw', SB_USER_DATA: userData, ...(local ? { SB_PACK_URL: local.url } : {}) },
   });
   const errors = [];
   const win = await app.firstWindow();
   win.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  win.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
+  let offline = false; // while offline, files missing from the pack are expected to be unavailable (503)
+  win.on('console', (m) => { if (m.type() === 'error' && !(offline && /status of 503/.test(m.text()))) errors.push(`console: ${m.text()}`); });
   await win.setViewportSize({ width: 1400, height: 900 });
   const shot = (name) => win.screenshot({ path: path.join(out, `${name}.png`) });
   const step = (s) => console.log(`• ${s}`);
@@ -98,6 +143,54 @@ const VIN = process.env.SB_TEST_VIN || 'VF73A9HC8EJ825012';
     if (!(await win.evaluate(() => location.hash)).startsWith('#/car/1CS9/')) throw new Error('AX did not open directly');
     await shot('7-single-version');
 
+    step('search this car');
+    await win.evaluate(() => { location.hash = '#/'; });
+    await win.click('.car-card');
+    await win.waitForSelector('.search-input');
+    await win.fill('.search-input', 'timming belt');
+    await win.waitForSelector('.result-head', { timeout: 60000 });
+    const firstHit = await win.textContent('.docs-body .doc-item .doc-item-title');
+    console.log(`  "timming belt" → ${await win.locator('.docs-body .doc-item').count()} results, first: ${firstHit}`);
+    if (!/timing belt/i.test(firstHit)) throw new Error('Search did not find the timing belt');
+    await win.click('.docs-body .doc-item >> nth=0');
+    await win.waitForFunction(() => { const n = document.querySelector('.doc-name'); return n && /timing belt/i.test(n.textContent); }, null, { timeout: 60000 });
+    await shot('8-search');
+
+    step(`download ${PACK_LDP} for offline use`);
+    await win.evaluate(() => { location.hash = '#/downloads'; });
+    const model = await win.evaluate((ldp) => new Promise((r) => {
+      import('./js/lib.js').then(async ({ Catalog }) => { const c = await Catalog.load(); r(c.byLdp(ldp)); });
+    }), PACK_LDP);
+    const target = win.locator('.dl-row').filter({ hasText: model.name }).first();
+    await target.locator('button:has-text("Download")').click();
+    await win.waitForTimeout(800);
+    await shot('9-downloading');
+    await target.locator('text=/Downloaded ·/').waitFor({ timeout: 300000 });
+    await shot('10-downloaded');
+    if (!fs.existsSync(path.join(userData, 'packs', model.repo, '.complete'))) throw new Error('Pack not installed');
+
+    step('read it with no internet');
+    await app.evaluate(() => { process.env.SB_OFFLINE = '1'; });
+    offline = true;
+    await win.evaluate((ldp) => { location.hash = `#/model/${ldp}`; }, PACK_LDP);
+    await win.waitForSelector('.tree-item, .choice', { timeout: 60000 });
+    if (await win.locator('.choice').count() && !(await win.locator('.tree-item').count())) await win.click('.choice >> nth=0');
+    await win.waitForSelector('.tree-item', { timeout: 60000 });
+    if (!(await win.locator('.badge.ok').count())) throw new Error('Car screen does not say "Available offline"');
+    const g = win.locator('.tree-item.group').first();
+    if (await g.count()) { await g.click(); await win.click('.tree-item.leaf >> nth=0'); } else await win.click('.tree-item >> nth=0');
+    await win.waitForSelector('.doc-item', { timeout: 60000 });
+    await win.click('.doc-item >> nth=0');
+    await win.waitForFunction(() => { const n = document.querySelector('.doc-name'); return n && n.textContent && !/Loading|Not available/.test(n.textContent); }, null, { timeout: 60000 });
+    console.log(`  offline document: ${await win.textContent('.doc-name')}`);
+    await shot('11-offline-document');
+    const offlineTitle = (await win.textContent('.doc-name')).split(/\s+/)[0];
+    await win.fill('.search-input', offlineTitle);
+    await win.waitForSelector('.result-head', { timeout: 60000 });
+    console.log(`  offline search "${offlineTitle}" → ${await win.locator('.docs-body .doc-item').count()} results`);
+    await app.evaluate(() => { delete process.env.SB_OFFLINE; });
+    offline = false;
+
     step('dark mode');
     await win.emulateMedia({ colorScheme: 'dark' });
     await win.evaluate(() => { location.hash = '#/'; });
@@ -115,6 +208,7 @@ const VIN = process.env.SB_TEST_VIN || 'VF73A9HC8EJ825012';
     process.exitCode = 1;
   } finally {
     await app.close();
+    if (local) local.server.close();
     fs.rmSync(userData, { recursive: true, force: true });
   }
 })();

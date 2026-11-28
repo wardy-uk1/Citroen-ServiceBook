@@ -124,6 +124,22 @@ async function servePack(dir) {
     console.log(`  PDF: ${fs.statSync(pdfPath).size} bytes, starts ${head}`);
     if (head !== '%PDF-') throw new Error('Not a PDF');
 
+    step('print opens a preview of the pages');
+    await win.click('button[title="Print"]');
+    let preview = null;
+    for (let i = 0; i < 180 && !preview; i++) {
+      preview = app.windows().find((w) => /\.pdf$/.test(w.url())) || null;
+      if (!preview) await win.waitForTimeout(500);
+    }
+    if (!preview) throw new Error('Print preview window did not open');
+    await win.waitForTimeout(3000);
+    const pv = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((w) => ({ url: w.webContents.getURL(), title: w.getTitle(), visible: w.isVisible() })));
+    const p = pv.find((w) => /\.pdf$/.test(w.url));
+    if (!p || !p.visible) throw new Error(`No print preview window: ${JSON.stringify(pv)}`);
+    console.log(`  preview: "${p.title}"`);
+    await preview.screenshot({ path: path.join(out, '4b-print-preview.png') });
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().filter((w) => /\.pdf$/.test(w.webContents.getURL())).forEach((w) => w.close()));
+
     step('My garage has the car');
     await win.evaluate(() => { location.hash = '#/'; });
     await win.waitForSelector('.car-card');

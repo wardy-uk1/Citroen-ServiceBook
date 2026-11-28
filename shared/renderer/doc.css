@@ -69,14 +69,15 @@ img { max-width: 100%; height: auto; }
 .sb-partlist table.tablepr { border-top: 1px solid var(--sb-line); margin-top: 0; }
 .sb-partlist td { padding: 6px 4px; vertical-align: top; font-size: .9rem; }
 .sb-partlist td.colrepere { width: 2.4em; text-align: center; font-weight: 700; color: var(--sb-accent); }
-.sb-partlist td.colref { width: 7.5em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+/* part numbers stay on one line ("98 047 468 80", not "98 047 468" / "80") */
+.sb-partlist td.colref { width: 8.6em; white-space: nowrap; padding-right: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
 .sb-partlist td.colcoef { width: 2.2em; text-align: center; }
 .sb-partlist .desi { font-weight: 700; }
 .sb-partlist .desi:empty, .sb-partlist .desi br:only-child { display: none; }
 .sb-partlist .prremp, .sb-partlist .obsnfp { font-size: .8rem; color: var(--sb-muted); }
 .sb-partlist .descomp, .sb-partlist .monte, .sb-partlist .matiere, .sb-partlist .reffour, .sb-partlist .obsligne, .sb-partlist .cote { font-size: .85rem; color: var(--sb-muted); }
 .sb-partlist tr.sb-hl td { background: var(--sb-hl); }
-@media (max-width: 480px) { .sb-partlist td.colref { width: 6.2em; font-size: .78rem; } }
+@media (max-width: 480px) { .sb-partlist td.colref { font-size: .74rem; padding-right: 6px; } }
 
 /* Labour times */
 .sb-times { width: 100%; border-collapse: collapse; }

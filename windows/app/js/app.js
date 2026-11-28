@@ -373,7 +373,11 @@ function carScreen(ldp, key) {
         jobDraft = { ldp, variantKey: key, ref, title: (loadedDoc && loadedDoc.title) || ref };
         go(`job/${encodeURIComponent(logCar.vin)}/new`);
       } }, icon('wrench'), 'Log this job') : null,
-      iconButton('print', 'Print', () => frame.contentWindow.print()),
+      iconButton('print', 'Print', async () => {
+        toast('Preparing the print preview…', 2500);
+        try { await host.printDoc({ base: dataBase(model.repo), ldp, variant: key, ref, title: loadedDoc && loadedDoc.title }); }
+        catch (e) { toast(`Couldn’t print: ${e.message}`); }
+      }),
       iconButton('pdf', 'Save as PDF', async () => {
         toast('Making the PDF…', 2500);
         try {

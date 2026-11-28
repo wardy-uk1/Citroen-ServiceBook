@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('sbHost', {
     set: (name, value) => ipcRenderer.invoke('store:set', name, value),
   },
   savePdf: (o) => ipcRenderer.invoke('doc:pdf', o),
+  printDoc: (o) => ipcRenderer.invoke('doc:print', o),
   packs: {
     state: () => ipcRenderer.invoke('packs:state'),
     download: (repo, estimate) => ipcRenderer.invoke('packs:download', repo, estimate),

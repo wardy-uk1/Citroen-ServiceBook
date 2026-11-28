@@ -10,12 +10,12 @@ import java.io.IOException
 import java.time.LocalDate
 
 /**
- * Backs up everything you've entered (My garage) to a JSON file you choose,
- * and restores it. Restoring adds to what's there; cars with the same VIN are updated.
+ * Backs up everything you've entered (My garage and service history) to a JSON file you choose,
+ * and restores it. Restoring adds to what's there; cars with the same VIN and jobs already saved are updated.
  */
-class Backup(private val context: Context, private val garage: Garage) {
+class Backup(private val context: Context, private val garage: Garage, private val services: ServiceLog) {
 
-    data class Restored(val cars: Int, val newCars: Int)
+    data class Restored(val cars: Int, val newCars: Int, val jobs: Int, val newJobs: Int)
 
     fun suggestedName() = "ServiceBook-backup-${LocalDate.now()}.json"
 
@@ -25,6 +25,7 @@ class Backup(private val context: Context, private val garage: Garage) {
         put("appVersion", BuildConfig.VERSION_NAME)
         put("exported", java.time.Instant.now().toString())
         put("cars", Garage.toJson(garage.cars.value))
+        put("services", ServiceLog.toJson(services.records.value))
     }
 
     suspend fun write(uri: Uri) = withContext(Dispatchers.IO) {
@@ -39,8 +40,10 @@ class Backup(private val context: Context, private val garage: Garage) {
         if (json.optString("app") != APP) throw IOException("That isn’t a ServiceBook backup.")
         if (json.optInt("format") > FORMAT) throw IOException("This backup is from a newer ServiceBook. Update the app first.")
         val cars = Garage.fromJson(json.optJSONArray("cars") ?: org.json.JSONArray())
-        val added = withContext(Dispatchers.Main) { garage.merge(cars) }
-        Restored(cars.size, added)
+        val jobs = ServiceLog.fromJson(json.optJSONArray("services") ?: org.json.JSONArray())
+        val added = garage.merge(cars)
+        val addedJobs = services.merge(jobs)
+        Restored(cars.size, added, jobs.size, addedJobs)
     }
 
     companion object {

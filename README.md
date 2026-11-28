@@ -16,6 +16,8 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 - **Search** your car's documents (titles and full text), grouped into parts, repair procedures and labour times. Works offline once the model is downloaded.
 - **Print / save as PDF** from any document.
 - Tablet layout: the systems list and documents sit side by side.
+- **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (Log this job on any document), with a reminder when the next service is due.
+- **Back up / restore** My garage and service history to a file (⋮ menu).
 - **Updates in the app**: it checks GitHub for a newer release when you open it (or from ⋮ → Check for updates), downloads it and opens Android's installer.
 
 The app is in [`android/`](android). GitHub Actions builds it and publishes a release on every change. The APK is signed with the key in the repository secrets `SB_KEYSTORE_BASE64`, `SB_KEYSTORE_PASSWORD`, `SB_KEY_ALIAS` and `SB_KEY_PASSWORD`. Without them, builds use a temporary key and can't update an installed copy.

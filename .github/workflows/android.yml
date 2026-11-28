@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths: ["android/**", "shared/**", "data/**", ".github/workflows/android.yml"]
+  # Pull requests are built (and signed) to check them, but nothing is published.
+  pull_request:
+    paths: ["android/**", "shared/**", "data/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
@@ -74,6 +77,7 @@ jobs:
           path: out/*.apk
 
       - name: Release notes
+        if: github.event_name != 'pull_request'
         run: |
           # "What's new" = the subject line of every commit since the previous Android release.
           PREV=$(git tag --list 'android-v*' --sort=-v:refname | grep -vx "android-v${{ steps.apk.outputs.version }}" | head -1)
@@ -92,6 +96,7 @@ jobs:
           cat notes.md
 
       - name: Publish release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v${{ steps.apk.outputs.version }}

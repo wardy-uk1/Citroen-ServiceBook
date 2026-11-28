@@ -16,11 +16,13 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Print
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -134,6 +136,9 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String) {
     val model = app.catalog.byLdp(ldp)
     var title by remember(ref) { mutableStateOf<String?>(null) }
     var subtitle by remember(ref) { mutableStateOf<String?>(null) }
+    val cars by app.garage.cars.collectAsState()
+    // "Log this job" adds the procedure to the service history of a saved car of this version.
+    val car = cars.firstOrNull { it.ldp == ldp && it.variantKey == key } ?: cars.firstOrNull { it.ldp == ldp }
 
     DisposableEffect(ref) {
         val handler: (JSONObject) -> Unit = { m ->
@@ -153,6 +158,12 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String) {
 
     Scaffold(topBar = {
         Bar(title ?: "Loading…", subtitle, onBack = { nav.popBackStack() }) {
+            if (car != null) {
+                IconButton(onClick = {
+                    dev.vantara.servicebook.ui.ServiceDraft.doc = dev.vantara.servicebook.data.DocLink(ldp, key, ref, title ?: ref)
+                    nav.navigate(Routes.service(car.vin, "new"))
+                }) { Icon(Icons.Filled.Build, "Log this job in ${car.name}’s service history") }
+            }
             IconButton(onClick = { web.print(context, title ?: ref) }) { Icon(Icons.Filled.Print, "Print or save as PDF") }
         }
     }) { pad ->

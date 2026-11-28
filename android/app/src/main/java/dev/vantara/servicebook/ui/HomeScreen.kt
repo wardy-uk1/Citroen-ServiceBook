@@ -66,6 +66,7 @@ import kotlinx.coroutines.launch
 fun HomeScreen(nav: NavHostController) {
     val cars by app.garage.cars.collectAsState()
     val installed by app.packs.installed.collectAsState()
+    val services by app.services.records.collectAsState()
     var vin by rememberSaveable { mutableStateOf("") }
     val context = androidx.compose.ui.platform.LocalContext.current
     var crash by remember { mutableStateOf(dev.vantara.servicebook.CrashLog.read(context)) }
@@ -87,7 +88,10 @@ fun HomeScreen(nav: NavHostController) {
         if (uri != null) scope.launch {
             try {
                 val r = app.backup.restore(uri)
-                toast(if (r.cars == 0) "That backup has no cars in it." else "Restored ${r.cars} car${if (r.cars == 1) "" else "s"} (${r.newCars} new).")
+                toast(
+                    if (r.cars == 0 && r.jobs == 0) "That backup is empty."
+                    else "Restored ${r.cars} car${if (r.cars == 1) "" else "s"} (${r.newCars} new) and ${r.jobs} service job${if (r.jobs == 1) "" else "s"} (${r.newJobs} new).",
+                )
             } catch (e: Exception) { toast("Couldn’t restore: ${friendly(e)}") }
         }
     }
@@ -171,7 +175,9 @@ fun HomeScreen(nav: NavHostController) {
                     items(cars, key = { it.vin }) { car ->
                         val repo = app.catalog.byLdp(car.ldp)?.repo
                         CarCard(car, offline = repo != null && installed.containsKey(repo),
+                            due = app.services.due(car.vin, services),
                             onOpen = { nav.navigate(Routes.variant(car.ldp, car.variantKey)) },
+                            onHistory = { nav.navigate(Routes.history(car.vin)) },
                             onDownload = { nav.navigate(Routes.DOWNLOADS) })
                     }
                 }
@@ -200,7 +206,7 @@ fun HomeScreen(nav: NavHostController) {
 }
 
 @Composable
-private fun CarCard(car: Car, offline: Boolean, onOpen: () -> Unit, onDownload: () -> Unit) {
+private fun CarCard(car: Car, offline: Boolean, due: dev.vantara.servicebook.data.Due?, onOpen: () -> Unit, onHistory: () -> Unit, onDownload: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf(false) }
@@ -216,10 +222,13 @@ private fun CarCard(car: Car, offline: Boolean, onOpen: () -> Unit, onDownload: 
                 Text(car.variantLabel + (car.year?.let { " · $it" } ?: ""), style = MaterialTheme.typography.bodySmall)
                 Text(car.vin, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                 if (offline) Text("Available offline", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                if (due != null) Text(dueLine(due), style = MaterialTheme.typography.labelMedium, color = dueColor(due), fontWeight = FontWeight.SemiBold)
+                TextButton(onClick = onHistory, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text("Service history") }
             }
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "More") }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(text = { Text("Service history") }, onClick = { menu = false; onHistory() })
                     DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; renaming = true })
                     if (!offline) DropdownMenuItem(text = { Text("Download for offline") }, onClick = { menu = false; onDownload() })
                     DropdownMenuItem(text = { Text("Remove from garage") }, onClick = { menu = false; removing = true })
@@ -241,7 +250,7 @@ private fun CarCard(car: Car, offline: Boolean, onOpen: () -> Unit, onDownload: 
         AlertDialog(
             onDismissRequest = { removing = false },
             title = { Text("Remove ${car.name}?") },
-            text = { Text("It’s only removed from My garage. Any offline download stays until you delete it in Downloads.") },
+            text = { Text("It’s only removed from My garage. Its service history is kept (and comes back if you add the car again), and any offline download stays until you delete it in Downloads.") },
             confirmButton = { TextButton(onClick = { app.garage.remove(car.vin); removing = false }) { Text("Remove") } },
             dismissButton = { TextButton(onClick = { removing = false }) { Text("Cancel") } },
         )

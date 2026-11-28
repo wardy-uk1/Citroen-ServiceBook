@@ -1,1 +1,60 @@
-# Citroen-ServiceBook
+# Citroën ServiceBook
+
+Workshop documentation for older Citroën cars and vans, **in English**, with a **VIN search** that takes you straight to the pages for your car.
+
+**Open it:** https://wardy-uk1.github.io/citroen-servicebook/
+
+It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7), DS3/DS4/DS5, Berlingo, Dispatch and Relay. It includes repair procedures, parts diagrams and labour times, which all come from the same library that Citroën's dealer *Service Box* used.
+
+## Search by VIN
+
+1. Type your 17-character VIN into **Search by VIN** at the top of the home page. You'll find it on your V5C logbook, at the bottom of the windscreen and on the driver's door pillar.
+2. Press **Find my car**. ServiceBook works out the model, the model year and the engine.
+3. If the VIN can't tell two versions apart (for example 5-seat C4 Picasso vs 7-seat Grand C4 Picasso), tap the one you've got.
+4. You land on the documentation for exactly that car.
+
+Your VIN is remembered on your device for next time. It is decoded entirely in your browser and never sent anywhere.
+
+If your model or engine code isn't recognised yet, ServiceBook still says so and lets you pick from a list.
+
+### How the VIN is read
+
+| Characters | Meaning | Example (`VF73A9HC8EJ825012`) |
+|---|---|---|
+| 1–3 | Manufacturer (`VF7` / `VR7` = Citroën) | `VF7` |
+| 4–5 | Model family | `3A` → C4 Picasso (B78) |
+| 6–8 | PSA engine type code | `9HC` → 1.6 HDi (DV6C) |
+| 10 | Model year | `E` → 2014 |
+| 12–17 | Serial number | `825012` |
+
+### Adding more cars
+
+All the decoding rules are at the top of [`vin.js`](vin.js):
+
+- `MODEL_CODES`: VIN characters 4–5 → model
+- `ENGINE_CODES`: VIN characters 6–8 → words to look for in that model's engine list
+- `BODY_HINTS`: friendlier names for versions the VIN can't tell apart
+
+Add a line, commit, and the site updates itself within a minute or two.
+
+## English
+
+The whole site, documents included, opens in English. Other languages (French, German, Spanish, Italian) are still in the language menu if you need them.
+
+## How it works
+
+- This repo holds only the app: the home page, the VIN search and the English settings.
+- The documentation itself (about 6 GB of pages and images) is loaded on demand from the [Citroën documentation backup](https://citroen-documentation-modern-backup.github.io/), so nothing large is stored here.
+- It's a static site hosted free on GitHub Pages (Settings → Pages → *Deploy from a branch* → `main` / root).
+
+Files added or changed compared to the original:
+
+| File | What it does |
+|---|---|
+| `vin.js`, `vin.css` | VIN search panel |
+| `index.html` | English title and fallback page, English by default, loads the VIN search |
+| `assets/index-*.js` | Works from this repo's address; English labels and defaults; space on the home page for the VIN search |
+
+## Credits
+
+Based on [citroen-documentation-modern-backup](https://github.com/citroen-documentation-modern-backup/citroen-documentation-modern-backup.github.io). All documentation content belongs to Citroën / Stellantis. This is an unofficial, non-commercial project and isn't affiliated with Citroën.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citroën ServiceBook</title>
+    <script>
+      // Apply a saved theme before the first paint. With nothing saved we leave data-theme unset
+      // so daisyUI's `dim --prefersdark` can follow the operating system.
+      try { var t = localStorage.getItem('sb-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* storage unavailable */ }
+      // ServiceBook is English by default; a language picked in the app is still remembered.
+      try { if (!localStorage.getItem('sb.lang')) localStorage.setItem('sb.lang', 'en_GB'); } catch (e) { /* storage unavailable */ }
+    </script>
+    <script type="module" crossorigin src="./assets/index-D6OGfvh2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CJ4NduGv.css">
+    <link rel="stylesheet" href="./vin.css">
+    <script defer src="./vin.js"></script>
+  </head>
+  <body>
+    <div id="root"><main class="sb-static"><h1>Citroën ServiceBook</h1><h2>Private vehicles</h2><ul><li><a href="#/v/1CS9">AX</a></li><li><a href="#/v/1CS8">SAXO</a></li><li><a href="#/v/1CMS">C-ZERO</a></li><li><a href="#/v/1CB0">C1</a></li><li><a href="#/v/1CA6">C2</a></li><li><a href="#/v/1CYA">DS3</a></li><li><a href="#/v/1CA8">C3</a></li><li><a href="#/v/1CA3">C3 II</a></li><li><a href="#/v/1CXA">C3 (A51)</a></li><li><a href="#/v/1CA4">C3 PLURIEL</a></li><li><a href="#/v/1CWA">C3 PICASSO</a></li><li><a href="#/v/1CA9">NEMO PRIVATE VEHICLE</a></li><li><a href="#/v/2CM4">BERLINGO</a></li><li><a href="#/v/1CM5">BERLINGO II VP</a></li><li><a href="#/v/1CB9">BERLINGO PRIVATE VEHICLE (B9)</a></li><li><a href="#/v/1CN2">ZX</a></li><li><a href="#/v/1CN6">XSARA</a></li><li><a href="#/v/1CN7">XSARA II</a></li><li><a href="#/v/1C6N">XSARA PICASSO</a></li><li><a href="#/v/1CM3">C-ELYSEE</a></li><li><a href="#/v/1CB5">C4</a></li><li><a href="#/v/1C58">C4 PICASSO</a></li><li><a href="#/v/1CH5">C4 PICASSO (B78)</a></li><li><a href="#/v/1CB7">C4 (B7) DS4</a></li><li><a href="#/v/1CMJ">C4 AIRCROSS</a></li><li><a href="#/v/1CXB">BX</a></li><li><a href="#/v/1CX1">XANTIA</a></li><li><a href="#/v/1C2X">XANTIA II</a></li><li><a href="#/v/1CX4">C5</a></li><li><a href="#/v/1CX3">C5 II</a></li><li><a href="#/v/1CX7">C5 (X7)</a></li><li><a href="#/v/1CB8">DS5</a></li><li><a href="#/v/1CVX">XM</a></li><li><a href="#/v/1CV8">XM II</a></li><li><a href="#/v/1CX6">C6</a></li><li><a href="#/v/1CU6">SYNERGIE</a></li><li><a href="#/v/1CVV">C8</a></li><li><a href="#/v/1CMP">C-CROSSER</a></li><li><a href="#/v/2CG9">DISPATCH III</a></li></ul><h2>Commercial vehicles</h2><ul><li><a href="#/v/1CVD">C15</a></li><li><a href="#/v/2CX2">C25</a></li><li><a href="#/v/2CA9">NEMO UTILITY VEHICLE</a></li><li><a href="#/v/2CM4">BERLINGO</a></li><li><a href="#/v/2CM5">BERLINGO II VU</a></li><li><a href="#/v/2CB9">BERLINGO UTILITY VEHICLE (B9)</a></li><li><a href="#/v/2CU6">DISPATCH</a></li><li><a href="#/v/2CG9">DISPATCH III</a></li><li><a href="#/v/2CU3">RELAY</a></li><li><a href="#/v/2CU5">RELAY II</a></li><li><a href="#/v/2CU9">RELAY III</a></li></ul></main></div>
+  </body>
+</html>

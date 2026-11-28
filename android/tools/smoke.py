@@ -74,7 +74,11 @@ sh("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
 step("01-home", 10)
 
 # VIN flow
-tap("VIN"); time.sleep(1)
+for n in nodes():
+    if n.get("class") == "android.widget.EditText":
+        b = list(map(int, re.findall(r"\d+", n.get("bounds"))))
+        sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); note("tapped VIN box"); break
+time.sleep(1)
 sh("shell", "input", "text", "VF73A9HC8EJ825012"); time.sleep(1)
 sh("shell", "input", "keyevent", "111")  # hide keyboard (ESC)
 tap("Find my car"); step("02-vin", 12)

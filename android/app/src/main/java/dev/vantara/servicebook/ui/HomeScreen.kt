@@ -33,6 +33,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -40,6 +41,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,6 +58,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import dev.vantara.servicebook.data.Car
+import dev.vantara.servicebook.data.Updater
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -64,10 +69,24 @@ fun HomeScreen(nav: NavHostController) {
     var vin by rememberSaveable { mutableStateOf("") }
     val context = androidx.compose.ui.platform.LocalContext.current
     var crash by remember { mutableStateOf(dev.vantara.servicebook.CrashLog.read(context)) }
+    val update by app.updater.state.collectAsState()
+    val scope = rememberCoroutineScope()
+    var menu by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { app.updater.check(manual = false) }
 
     Scaffold(topBar = {
         Bar("Citroën ServiceBook") {
             IconButton(onClick = { nav.navigate(Routes.DOWNLOADS) }) { Icon(Icons.Filled.Download, "Offline downloads") }
+            Box {
+                IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, "More") }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Check for updates") },
+                        onClick = { menu = false; scope.launch { app.updater.check(manual = true) } },
+                    )
+                    DropdownMenuItem(text = { Text("Version ${app.updater.currentVersion}") }, onClick = { menu = false }, enabled = false)
+                }
+            }
         }
     }) { pad ->
         Box(Modifier.fillMaxSize().padding(pad), contentAlignment = Alignment.TopCenter) {
@@ -76,6 +95,20 @@ fun HomeScreen(nav: NavHostController) {
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                if (update !is Updater.State.Idle) {
+                    item(key = "update") {
+                        UpdateCard(
+                            update,
+                            onDownload = { scope.launch { app.updater.download(it) } },
+                            onInstall = { apk ->
+                                try { app.updater.install(apk) } catch (e: Exception) {
+                                    android.widget.Toast.makeText(context, "Couldn’t open the installer: ${e.message}", android.widget.Toast.LENGTH_LONG).show()
+                                }
+                            },
+                            onDismiss = { app.updater.dismiss() },
+                        )
+                    }
+                }
                 crash?.let { report ->
                     item(key = "crash") {
                         CrashCard(report, onDismiss = { dev.vantara.servicebook.CrashLog.clear(context); crash = null })
@@ -214,6 +247,67 @@ private fun CrashCard(report: String, onDismiss: () -> Unit) {
                     context.startActivity(android.content.Intent.createChooser(send, "Share crash report"))
                 }) { Text("Share") }
                 TextButton(onClick = onDismiss) { Text("Dismiss") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdateCard(
+    state: Updater.State,
+    onDownload: (Updater.Release) -> Unit,
+    onInstall: (java.io.File) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            when (state) {
+                is Updater.State.Idle -> {}
+                is Updater.State.Checking -> {
+                    Text("Checking for updates…", style = MaterialTheme.typography.titleMedium)
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+                is Updater.State.UpToDate -> {
+                    Text("You’re up to date", style = MaterialTheme.typography.titleMedium)
+                    Text("ServiceBook ${app.updater.currentVersion} is the latest version.", style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = onDismiss) { Text("OK") }
+                }
+                is Updater.State.Available -> {
+                    val r = state.release
+                    Text("ServiceBook ${r.version} is available", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "You have ${app.updater.currentVersion}." + (if (r.size > 0) " Download size ${mb(r.size)}." else ""),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { onDownload(r) }) { Text("Update") }
+                        TextButton(onClick = onDismiss) { Text("Later") }
+                    }
+                }
+                is Updater.State.Downloading -> {
+                    Text("Downloading ServiceBook ${state.release.version}…", style = MaterialTheme.typography.titleMedium)
+                    LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
+                    Text("${(state.progress * 100).toInt()}%", style = MaterialTheme.typography.bodySmall)
+                }
+                is Updater.State.Ready -> {
+                    Text("ServiceBook ${state.release.version} is ready to install", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Tap Install, then Update on the next screen. If Android asks, allow ServiceBook to install apps.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { onInstall(state.apk) }) { Text("Install") }
+                        TextButton(onClick = onDismiss) { Text("Later") }
+                    }
+                }
+                is Updater.State.Failed -> {
+                    Text("Update problem", style = MaterialTheme.typography.titleMedium)
+                    Text(state.message, style = MaterialTheme.typography.bodySmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        state.release?.let { r -> Button(onClick = { onDownload(r) }) { Text("Try again") } }
+                        TextButton(onClick = onDismiss) { Text("Close") }
+                    }
+                }
             }
         }
     }

@@ -80,10 +80,13 @@ jobs:
         run: |
           V=${{ steps.v.outputs.version }}
           PREV=$( (git tag --list 'windows-v*' --sort=-v:refname | grep -vx "windows-v$V" || true) | head -1) # none yet is fine
-          if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; else RANGE="-n 10 HEAD"; fi
+          # Paths are from the repository root (this step runs inside windows/). With no earlier
+          # Windows release, list only changes to the Windows program itself.
+          if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; PATHS=":(top)windows :(top)shared :(top)data :(top).github/workflows/windows.yml"
+          else RANGE="-n 10 HEAD"; PATHS=":(top)windows"; fi
           {
             echo "### What's new"
-            git log $RANGE --no-merges --pretty='- %s' -- windows shared data .github/workflows/windows.yml \
+            git log $RANGE --no-merges --pretty='- %s' -- $PATHS \
               | sed -E 's/^- Windows [0-9.]+: (.)/- \u\1/' || true
             echo
             echo "---"

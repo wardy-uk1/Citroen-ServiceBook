@@ -107,6 +107,13 @@ sh("shell", "input", "keyevent", "4"); step("07-back", 3)
 for _ in range(4): sh("shell", "input", "keyevent", "4"); time.sleep(1)
 sh("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"); step("08-home-again", 4)
 tap("Offline downloads"); step("09-downloads", 5)
+tap(r"^Download\|", contains=False)
+for i in range(12):
+    time.sleep(10)
+    if crashed(f"09b-downloading-{i}"): finish(1)
+    t = screen_text()
+    if "Downloaded ·" in t: break
+step("09c-download-done", 1)
 sh("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("Scan VIN with camera"); step("10-scan", 6)
 note("finished without crash")

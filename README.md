@@ -22,7 +22,19 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 
 The app is in [`android/`](android). GitHub Actions builds it and publishes a release on every change. The APK is signed with the key in the repository secrets `SB_KEYSTORE_BASE64`, `SB_KEYSTORE_PASSWORD`, `SB_KEY_ALIAS` and `SB_KEY_PASSWORD`. Without them, builds use a temporary key and can't update an installed copy.
 
-A Windows program is planned next.
+## Windows program
+
+**Download:** `ServiceBook-Setup-x.y.z.exe` from the newest **ServiceBook for Windows** release in [Releases](https://github.com/wardy-uk1/Citroen-ServiceBook/releases), and run it. The installer isn't code-signed, so Windows may say it "protected your PC": click **More info → Run anyway**. After that the program updates itself.
+
+- **Search by VIN**, or pick your model and version.
+- Three panes: systems, documents, and the open document (parts diagrams with clickable part numbers, repair procedures, labour times).
+- **My garage**: your saved cars.
+- **Print**, or **save any document as a PDF**.
+- Light and dark, following Windows.
+
+Coming next: offline downloads and search (0.2), then service history and backup (0.3).
+
+The program is in [`windows/`](windows) (Electron). GitHub Actions tests it and builds the installer on every change. `cd windows && npm install && npm start` runs it from source; `xvfb-run -a npm test` runs the end-to-end smoke test.
 
 ### Shared parts
 

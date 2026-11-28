@@ -1,0 +1,121 @@
+name: Windows app
+
+on:
+  push:
+    branches: [main]
+    paths: ["windows/**", "shared/**", "data/**", ".github/workflows/windows.yml"]
+  # Pull requests are tested and built, but nothing is published.
+  pull_request:
+    paths: ["windows/**", "shared/**", "data/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: windows
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - name: Smoke test (real app, real documentation)
+        run: xvfb-run -a npm test
+        env:
+          SB_DATA: pages
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-smoke-screenshots
+          path: windows/test-out/
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags, for the release notes
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Build installer
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Version
+        id: v
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ServiceBook-windows-${{ steps.v.outputs.version }}
+          path: |
+            windows/dist/*.exe
+            windows/dist/latest.yml
+
+      - name: Release notes
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          V=${{ steps.v.outputs.version }}
+          PREV=$(git tag --list 'windows-v*' --sort=-v:refname | grep -vx "windows-v$V" | head -1)
+          if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; else RANGE="-n 10 HEAD"; fi
+          {
+            echo "### What's new"
+            git log $RANGE --no-merges --pretty='- %s' -- windows shared data .github/workflows/windows.yml \
+              | sed -E 's/^- Windows [0-9.]+: (.)/- \u\1/' || true
+            echo
+            echo "---"
+            echo
+            echo "**ServiceBook for Windows** (Windows 10 and 11, 64-bit). If you already have it, it updates itself."
+            echo
+            echo "Otherwise download \`ServiceBook-Setup-$V.exe\` below and run it. Windows may say it \"protected your PC\" because the installer isn't code-signed: click **More info → Run anyway**."
+          } > notes.md
+          cat notes.md
+
+      - name: Publish release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-v${{ steps.v.outputs.version }}
+          name: ServiceBook for Windows ${{ steps.v.outputs.version }}
+          body_path: windows/notes.md
+          make_latest: false
+          files: windows/dist/ServiceBook-Setup-${{ steps.v.outputs.version }}.exe
+
+      # The installed app looks for updates at a fixed address: the "windows-latest" release,
+      # which always holds the newest installer and its latest.yml.
+      - name: Update the auto-update feed
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.v.outputs.version }}
+          gh release delete windows-latest --cleanup-tag -y || true
+          gh release create windows-latest \
+            "dist/ServiceBook-Setup-$V.exe" "dist/ServiceBook-Setup-$V.exe.blockmap" dist/latest.yml \
+            --title "ServiceBook for Windows – update feed" \
+            --notes "Used by the installed Windows app to update itself. To install, use the newest **ServiceBook for Windows** release instead." \
+            --target "$GITHUB_SHA" --latest=false --prerelease

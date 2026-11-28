@@ -1,0 +1,173 @@
+// ServiceBook for Windows – main process.
+// Serves the app and the documentation through a private sb:// scheme, so documents
+// come from an offline download when there is one and from the online backup otherwise.
+const { app, BrowserWindow, protocol, net, ipcMain, dialog, shell, Menu } = require('electron');
+const path = require('path');
+const fs = require('fs');
+
+const APP_DIR = path.join(__dirname, 'app');
+const OWNER = 'citroen-documentation-modern-backup';
+// SB_DATA=raw reads the backup through raw.githubusercontent.com (used by tests where github.io is blocked).
+const dataUrl = (repo, p) => process.env.SB_DATA === 'raw'
+  ? `https://raw.githubusercontent.com/${OWNER}/${repo}/main/data/${p}`
+  : `https://${OWNER}.github.io/${repo}/data/${p}`;
+
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'sb', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
+]);
+
+if (process.env.SB_USER_DATA) app.setPath('userData', process.env.SB_USER_DATA);
+const userDir = () => app.getPath('userData');
+const packsDir = () => path.join(userDir(), 'packs');
+
+const MIME = {
+  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.gif': 'image/gif',
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.ico': 'image/x-icon',
+};
+const fileResponse = (file) => new Response(fs.createReadStream(file), {
+  headers: { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' },
+});
+const notFound = (msg = 'Not found') => new Response(msg, { status: 404, headers: { 'content-type': 'text/plain' } });
+
+/** Offline copy of a data file, if that model has been downloaded. */
+function packFile(repo, p) {
+  const root = path.join(packsDir(), repo);
+  if (!fs.existsSync(path.join(root, '.complete'))) return null;
+  const f = path.join(root, p);
+  return f.startsWith(root + path.sep) && fs.existsSync(f) ? f : null;
+}
+
+async function serve(request) {
+  const url = new URL(request.url);
+  const p = decodeURIComponent(url.pathname);
+  // sb://app/data/<repo>/data/<path> → documentation
+  const m = p.match(/^\/data\/([a-z0-9-]+)\/data\/(.+)$/);
+  if (m) {
+    const [, repo, rel] = m;
+    const local = packFile(repo, rel);
+    if (local) return fileResponse(local);
+    try {
+      const r = await net.fetch(dataUrl(repo, rel));
+      if (!r.ok) return notFound(`HTTP ${r.status}`);
+      return new Response(r.body, { headers: { 'content-type': MIME[path.extname(rel).toLowerCase()] || 'application/octet-stream' } });
+    } catch (e) {
+      return new Response('Offline', { status: 503, headers: { 'content-type': 'text/plain' } });
+    }
+  }
+  // Everything else is the app itself.
+  const file = path.normalize(path.join(APP_DIR, p === '/' ? 'index.html' : p));
+  if (!file.startsWith(APP_DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return notFound();
+  return fileResponse(file);
+}
+
+// ------------------------------------------------------------------- storage --
+// Small JSON files in the user's app-data folder (My garage, settings…).
+const storeFile = (name) => path.join(userDir(), `${name.replace(/[^a-z0-9-]/gi, '')}.json`);
+ipcMain.handle('store:get', (_e, name) => {
+  try { return JSON.parse(fs.readFileSync(storeFile(name), 'utf8')); } catch { return null; }
+});
+ipcMain.handle('store:set', (_e, name, value) => {
+  const f = storeFile(name);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f + '.tmp', JSON.stringify(value, null, 1));
+  fs.renameSync(f + '.tmp', f);
+  return true;
+});
+
+// ---------------------------------------------------------------- documents --
+ipcMain.handle('doc:pdf', async (e, o) => {
+  const win = BrowserWindow.fromWebContents(e.sender);
+  const safe = String(o.title || o.ref).replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 100) || 'document';
+  const res = await dialog.showSaveDialog(win, {
+    title: 'Save as PDF', defaultPath: path.join(app.getPath('documents'), `${safe}.pdf`),
+    filters: [{ name: 'PDF', extensions: ['pdf'] }],
+  });
+  if (res.canceled || !res.filePath) return null;
+  // Render the document on its own, in light colours, into an invisible window and print that.
+  const off = new BrowserWindow({ show: false, width: 900, height: 1200 });
+  try {
+    const q = new URLSearchParams({ base: o.base, ldp: o.ldp, variant: o.variant || '', ref: o.ref, theme: 'light', lang: 'en_GB' });
+    await off.loadURL(`sb://app/shared/renderer/doc.html?${q}`);
+    const ready = off.webContents.executeJavaScript(`new Promise(resolve => {
+      const pics = () => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(x => { i.onload = i.onerror = x; })));
+      const check = () => document.querySelector('.sb-status') ? setTimeout(check, 200) : pics().then(resolve);
+      check();
+    })`);
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('The document took too long to load.')), 60000));
+    await Promise.race([ready, timeout]);
+    const pdf = await off.webContents.printToPDF({ printBackground: true, pageSize: 'A4' });
+    fs.writeFileSync(res.filePath, pdf);
+    shell.showItemInFolder(res.filePath);
+    return res.filePath;
+  } finally {
+    off.destroy();
+  }
+});
+
+ipcMain.handle('open:external', (_e, url) => {
+  if (/^https:\/\//.test(url)) shell.openExternal(url);
+});
+
+// ------------------------------------------------------------------ updates --
+let updater = null;
+let updateState = { state: 'idle' };
+function sendUpdate(win, s) {
+  updateState = s;
+  if (win && !win.isDestroyed()) win.webContents.send('update:state', s);
+}
+function setupUpdates(win) {
+  if (!app.isPackaged) { updateState = { state: 'dev' }; return; }
+  try {
+    updater = require('electron-updater').autoUpdater;
+  } catch (e) {
+    return;
+  }
+  updater.autoDownload = true;
+  updater.autoInstallOnAppQuit = true;
+  updater.on('checking-for-update', () => sendUpdate(win, { state: 'checking' }));
+  updater.on('update-not-available', () => sendUpdate(win, { state: 'none' }));
+  updater.on('update-available', (i) => sendUpdate(win, { state: 'downloading', version: i.version, percent: 0 }));
+  updater.on('download-progress', (p) => sendUpdate(win, { state: 'downloading', version: updateState.version, percent: Math.round(p.percent) }));
+  updater.on('update-downloaded', (i) => sendUpdate(win, { state: 'ready', version: i.version, notes: typeof i.releaseNotes === 'string' ? i.releaseNotes : '' }));
+  updater.on('error', (e) => sendUpdate(win, { state: 'error', message: String((e && e.message) || e).split('\n')[0] }));
+  setTimeout(() => updater.checkForUpdates().catch(() => {}), 5000);
+}
+ipcMain.handle('update:state', () => updateState);
+ipcMain.handle('update:check', () => {
+  if (!updater) return updateState;
+  updater.checkForUpdates().catch(() => {});
+  return { state: 'checking' };
+});
+ipcMain.handle('update:install', () => { if (updater) updater.quitAndInstall(); });
+ipcMain.handle('app:info', () => ({ version: app.getVersion(), packaged: app.isPackaged, userData: userDir() }));
+
+// ------------------------------------------------------------------- window --
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1400, height: 900, minWidth: 820, minHeight: 560,
+    title: 'ServiceBook',
+    backgroundColor: '#f6f7f9',
+    icon: path.join(__dirname, 'build', 'icon.png'),
+    autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
+  });
+  // Links to the web open in the browser, not inside the app.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https:\/\//.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('sb://app/')) e.preventDefault(); });
+  win.loadURL('sb://app/index.html');
+  setupUpdates(win);
+  return win;
+}
+
+app.whenReady().then(() => {
+  protocol.handle('sb', serve);
+  Menu.setApplicationMenu(null);
+  createWindow();
+  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+});
+
+app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

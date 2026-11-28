@@ -1,0 +1,18 @@
+// The small, fixed set of things the app page may ask the main process to do.
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('sbHost', {
+  info: () => ipcRenderer.invoke('app:info'),
+  store: {
+    get: (name) => ipcRenderer.invoke('store:get', name),
+    set: (name, value) => ipcRenderer.invoke('store:set', name, value),
+  },
+  savePdf: (o) => ipcRenderer.invoke('doc:pdf', o),
+  openExternal: (url) => ipcRenderer.invoke('open:external', url),
+  update: {
+    state: () => ipcRenderer.invoke('update:state'),
+    check: () => ipcRenderer.invoke('update:check'),
+    install: () => ipcRenderer.invoke('update:install'),
+    onState: (fn) => ipcRenderer.on('update:state', (_e, s) => fn(s)),
+  },
+});

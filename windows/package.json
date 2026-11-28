@@ -1,0 +1,64 @@
+{
+  "name": "servicebook",
+  "productName": "ServiceBook",
+  "version": "0.1.0",
+  "description": "Citroën workshop documentation in English, with VIN search",
+  "author": "ServiceBook",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-assets": "node scripts/copy-shared.js",
+    "start": "npm run prepare-assets && electron .",
+    "test": "npm run prepare-assets && node scripts/smoke.js",
+    "dist": "npm run prepare-assets && electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12"
+  },
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.1",
+    "playwright": "1.63.0"
+  },
+  "build": {
+    "appId": "dev.vantara.servicebook",
+    "productName": "ServiceBook",
+    "copyright": "Unofficial. Documentation © Citroën / Stellantis.",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "ServiceBook-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "ServiceBook"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/wardy-uk1/Citroen-ServiceBook/releases/download/windows-latest"
+      }
+    ]
+  }
+}

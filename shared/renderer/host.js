@@ -6,7 +6,8 @@
  *             variant: 'B0D=B0DAF&B0F=B0FBM', ref: 'B1BB015UP0', lang: 'en_GB' })
  * or open doc.html?base=…&ldp=…&variant=…&ref=… directly.
  *
- * Messages back to the app (Android: SBNative.post, Windows: chrome.webview.postMessage):
+ * Messages back to the app (Android: SBNative.post; Windows: parent.postMessage when shown in an
+ * iframe, or chrome.webview.postMessage in WebView2):
  *   { type: 'loaded', ref, title, applicability, nature, kind }
  *   { type: 'openDoc', ref }      – a link to another document was tapped
  *   { type: 'error', ref, message }
@@ -30,6 +31,7 @@
     try {
       if (window.SBNative && window.SBNative.post) window.SBNative.post(JSON.stringify(msg));
       else if (window.chrome && window.chrome.webview) window.chrome.webview.postMessage(msg);
+      else if (window.parent && window.parent !== window) window.parent.postMessage({ sb: msg }, '*');
     } catch (e) { /* no host */ }
   }
 

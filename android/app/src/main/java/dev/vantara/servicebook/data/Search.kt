@@ -109,8 +109,9 @@ class SearchIndex private constructor(
                 add(lo, if (terms[lo].length == word.length) 1.0 else PREFIX_WEIGHT * word.length / terms[lo].length)
                 lo++
             }
-            // small typos for longer words (about one wrong letter in five)
-            if (word.length >= 4) {
+            // small typos for longer words (about one wrong letter in five); short words
+            // are left exact, or "glow" would also find "flow" and "blow"
+            if (word.length >= 5) {
                 val maxEd = max(1, (word.length * 0.2).toInt())
                 for (ti in terms.indices) {
                     val t = terms[ti]
@@ -124,17 +125,16 @@ class SearchIndex private constructor(
                 matched[d] = (matched[d] ?: 0) + 1
             }
         }
-        // Documents containing every word rank above those matching only some.
-        return score.entries.asSequence()
-            .mapNotNull { (d, s) ->
-                val ref = refs.getOrNull(d) ?: return@mapNotNull null
-                if (allowed != null && ref !in allowed) return@mapNotNull null
-                val all = matched[d] ?: 0
-                SearchHit(ref, titles[d].ifBlank { ref }, types[d], natures[d], s * all * all / (q.size * q.size).toDouble())
-            }
-            .sortedByDescending { it.score }
-            .take(limit)
-            .toList()
+        var candidates = score.keys.filter { d -> refs.getOrNull(d)?.let { allowed == null || it in allowed } == true }
+        // If some documents contain every word typed, show only those.
+        if (q.size > 1 && candidates.any { matched[it] == q.size }) candidates = candidates.filter { matched[it] == q.size }
+        val hits = candidates.map { d ->
+            val all = matched[d] ?: 0
+            SearchHit(refs[d]!!, titles[d].ifBlank { refs[d]!! }, types[d], natures[d], score[d]!! * all * all / (q.size * q.size).toDouble())
+        }.sortedByDescending { it.score }
+        // Drop weak matches: anything scoring under a quarter of the best result.
+        val top = hits.firstOrNull()?.score ?: return emptyList()
+        return hits.filter { it.score >= top * 0.25 }.take(limit)
     }
 
     private fun lowerBound(word: String): Int {

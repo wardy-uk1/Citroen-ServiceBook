@@ -77,7 +77,8 @@ fun SearchScreen(nav: NavHostController, ldp: String, key: String) {
         try {
             val index = app.library.searchIndex(ldp)
             val hits = withContext(Dispatchers.Default) { index.search(query, s.second, limit = 150) }
-            val order = s.third + hits.map { it.typDoc }.distinct().filterNot { it in s.third }
+            // Section with the best match first (hits are already best-first).
+            val order = hits.map { it.typDoc }.distinct()
             results = order.mapNotNull { typ ->
                 val group = hits.filter { it.typDoc == typ }
                 if (group.isEmpty()) null else Section(app.library.typeLabel(ldp, typ), group)

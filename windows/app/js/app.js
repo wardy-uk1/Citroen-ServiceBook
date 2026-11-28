@@ -98,6 +98,8 @@ function menuButton() {
       item('Back up…', backUp),
       item('Restore from backup…', restore),
       item('Check for updates', checkUpdates),
+      h('button.menu-item.menu-check', { type: 'button', role: 'menuitemcheckbox', 'aria-checked': String(S.background), onclick: toggleBackground },
+        h('span.menu-tick', S.background ? icon('check') : null), 'Start with Windows'),
       item('About ServiceBook', about));
     wrap.appendChild(menu);
     setTimeout(() => document.addEventListener('click', closeMenu, { once: true }), 0);
@@ -105,6 +107,13 @@ function menuButton() {
   const closeMenu = () => { const m = wrap.querySelector('.menu'); if (m) m.remove(); };
   wrap.appendChild(btn);
   return wrap;
+}
+
+async function toggleBackground() {
+  S.background = await host.background.set(!S.background);
+  toast(S.background
+    ? 'ServiceBook will start with Windows, hidden in the system tray, so service reminders always arrive. Closing the window keeps it in the tray.'
+    : 'ServiceBook won’t start with Windows any more, and closing the window quits it. Reminders only appear while it’s open.', 7000);
 }
 
 async function about() {
@@ -732,7 +741,7 @@ async function start() {
     const [catalog, vin, garage, services, settings, info, packs] = await Promise.all([
       Catalog.load(), VinDecoder.load(), new Garage().load(), new ServiceLog().load(), new Settings().load(), host.info(), host.packs.state(),
     ]);
-    Object.assign(S, { catalog, vin, garage, services, settings, info, packs, library: new Library(catalog) });
+    Object.assign(S, { catalog, vin, garage, services, settings, info, packs, library: new Library(catalog), background: await host.background.get() });
   } catch (e) {
     clear(view, message(`ServiceBook couldn’t start: ${e.message}`));
     return;

@@ -185,10 +185,61 @@ ipcMain.handle('update:install', () => { if (updater) updater.quitAndInstall(); 
 ipcMain.handle('app:info', () => ({ version: app.getVersion(), packaged: app.isPackaged, userData: userDir() }));
 
 // ------------------------------------------------------------------- window --
-function createWindow() {
+// ServiceBook can start with Windows, hidden in the system tray, so service reminders arrive
+// even when it hasn't been opened. Closing the window then hides it to the tray; Quit is in
+// the tray menu. Both are controlled by one setting ("Start with Windows"), on by default.
+const HIDDEN_ARG = '--hidden';
+const startedHidden = process.argv.includes(HIDDEN_ARG) || process.env.SB_START_HIDDEN === '1';
+const bgFile = () => path.join(userDir(), 'background.json');
+function background() {
+  try { return JSON.parse(fs.readFileSync(bgFile(), 'utf8')).enabled !== false; } catch { return true; }
+}
+function setBackground(enabled) {
+  fs.mkdirSync(userDir(), { recursive: true });
+  fs.writeFileSync(bgFile(), JSON.stringify({ enabled }));
+  applyLoginItem(enabled);
+  if (enabled) createTray(); else if (tray) { tray.destroy(); tray = null; }
+  return enabled;
+}
+function applyLoginItem(enabled) {
+  // Only the installed program registers itself (not a copy run from source).
+  if (process.platform !== 'win32' || !app.isPackaged) return;
+  app.setLoginItemSettings({ openAtLogin: enabled, path: process.execPath, args: [HIDDEN_ARG] });
+}
+ipcMain.handle('background:get', () => background());
+ipcMain.handle('background:set', (_e, enabled) => setBackground(!!enabled));
+
+let mainWindow = null;
+let tray = null;
+let quitting = false;
+let toldAboutTray = false;
+
+function showWindow() {
+  if (!mainWindow || mainWindow.isDestroyed()) mainWindow = createWindow(true);
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+}
+
+function createTray() {
+  if (tray) return;
+  const { Tray, nativeImage } = require('electron');
+  const img = nativeImage.createFromPath(path.join(__dirname, 'build', 'icon.png')).resize({ width: 16, height: 16 });
+  tray = new Tray(img);
+  tray.setToolTip('ServiceBook');
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Open ServiceBook', click: showWindow },
+    { type: 'separator' },
+    { label: 'Quit ServiceBook', click: () => { quitting = true; app.quit(); } },
+  ]));
+  tray.on('click', showWindow);
+}
+
+function createWindow(show) {
   const win = new BrowserWindow({
     width: 1400, height: 900, minWidth: 820, minHeight: 560,
     title: 'ServiceBook',
+    show,
     backgroundColor: '#f6f7f9',
     icon: path.join(__dirname, 'build', 'icon.png'),
     autoHideMenuBar: true,
@@ -200,18 +251,39 @@ function createWindow() {
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('sb://app/')) e.preventDefault(); });
+  // With "Start with Windows" on, closing only hides the window so reminders keep coming.
+  win.on('close', (e) => {
+    if (quitting || !background()) return;
+    e.preventDefault();
+    win.hide();
+    if (!toldAboutTray && Notification.isSupported()) {
+      toldAboutTray = true;
+      new Notification({ title: 'ServiceBook is still running', body: 'It’s in the system tray, so service reminders still arrive. Right-click its icon to quit.', icon: path.join(__dirname, 'build', 'icon.png') }).show();
+    }
+  });
   win.loadURL('sb://app/index.html');
   setupUpdates(win);
   return win;
 }
 
-app.whenReady().then(() => {
-  packs = new Packs(packsDir(), (s) => broadcast('packs:state', s));
-  if (process.platform === 'win32') app.setAppUserModelId('dev.vantara.servicebook'); // for notifications
-  protocol.handle('sb', serve);
-  Menu.setApplicationMenu(null);
-  createWindow();
-  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
-});
+// One copy at a time: starting it again just brings the window back.
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', showWindow);
+  app.on('before-quit', () => { quitting = true; });
 
-app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+  app.whenReady().then(() => {
+    packs = new Packs(packsDir(), (s) => broadcast('packs:state', s));
+    if (process.platform === 'win32') app.setAppUserModelId('dev.vantara.servicebook'); // for notifications
+    protocol.handle('sb', serve);
+    Menu.setApplicationMenu(null);
+    const bg = background();
+    applyLoginItem(bg); // keeps the Windows start-up entry in step (and pointing at the current version)
+    if (bg) createTray();
+    mainWindow = createWindow(!(startedHidden && bg));
+    app.on('activate', showWindow);
+  });
+
+  app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+}

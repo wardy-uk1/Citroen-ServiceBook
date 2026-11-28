@@ -22,6 +22,10 @@ contextBridge.exposeInMainWorld('sbHost', {
     open: () => ipcRenderer.invoke('backup:open'),
   },
   notify: (title, body) => ipcRenderer.invoke('notify', title, body),
+  background: {
+    get: () => ipcRenderer.invoke('background:get'),
+    set: (enabled) => ipcRenderer.invoke('background:set', enabled),
+  },
   update: {
     state: () => ipcRenderer.invoke('update:state'),
     check: () => ipcRenderer.invoke('update:check'),

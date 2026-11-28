@@ -32,9 +32,9 @@ The app is in [`android/`](android). GitHub Actions builds it and publishes a re
 - **Print**, or **save any document as a PDF**.
 - **Offline downloads**: keep whole models on your PC (Offline downloads on the home screen, or the button on any car), to use with no internet.
 - **Search** each car's documents (titles and full text, typo-tolerant), online or offline.
+- **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (**Log this job** on any document), with a Windows notification two weeks before the next service and on the day (while ServiceBook is open).
+- **Back up / restore** My garage and service history (⋯ menu). The backup file is the same as the Android app's, so you can move your cars and history between phone and PC.
 - Light and dark, following Windows.
-
-Coming next: service history with reminders, and backup (0.3).
 
 The program is in [`windows/`](windows) (Electron). GitHub Actions tests it and builds the installer on every change. `cd windows && npm install && npm start` runs it from source; `xvfb-run -a npm test` runs the end-to-end smoke test.
 

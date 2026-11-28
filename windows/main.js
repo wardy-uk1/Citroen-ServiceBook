@@ -1,7 +1,7 @@
 // ServiceBook for Windows – main process.
 // Serves the app and the documentation through a private sb:// scheme, so documents
 // come from an offline download when there is one and from the online backup otherwise.
-const { app, BrowserWindow, protocol, net, ipcMain, dialog, shell, Menu } = require('electron');
+const { app, BrowserWindow, protocol, net, ipcMain, dialog, shell, Menu, Notification } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { Packs } = require('./packs');
@@ -18,6 +18,8 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 if (process.env.SB_USER_DATA) app.setPath('userData', process.env.SB_USER_DATA);
+// UK English throughout (dates as day/month/year), to match miles, £ and the V5C wording.
+app.commandLine.appendSwitch('lang', 'en-GB');
 const userDir = () => app.getPath('userData');
 const packsDir = () => path.join(userDir(), 'packs');
 
@@ -116,6 +118,35 @@ ipcMain.handle('packs:cancel', (_e, repo) => packs.cancel(repo));
 ipcMain.handle('packs:delete', (_e, repo) => packs.delete(repo));
 ipcMain.handle('packs:folder', () => shell.openPath(packsDir()));
 
+// ------------------------------------------------------------------- backup --
+ipcMain.handle('backup:save', async (e, json, name) => {
+  const res = await dialog.showSaveDialog(BrowserWindow.fromWebContents(e.sender), {
+    title: 'Back up ServiceBook', defaultPath: path.join(app.getPath('documents'), name),
+    filters: [{ name: 'ServiceBook backup', extensions: ['json'] }],
+  });
+  if (res.canceled || !res.filePath) return null;
+  fs.writeFileSync(res.filePath, JSON.stringify(json, null, 2));
+  return res.filePath;
+});
+ipcMain.handle('backup:open', async (e) => {
+  const res = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), {
+    title: 'Restore from backup', properties: ['openFile'],
+    filters: [{ name: 'ServiceBook backup', extensions: ['json'] }, { name: 'All files', extensions: ['*'] }],
+  });
+  if (res.canceled || !res.filePaths.length) return null;
+  try { return JSON.parse(fs.readFileSync(res.filePaths[0], 'utf8')); } catch { throw new Error('That isn’t a ServiceBook backup.'); }
+});
+
+// ------------------------------------------------------------ notifications --
+ipcMain.handle('notify', (e, title, body) => {
+  if (!Notification.isSupported()) return false;
+  const win = BrowserWindow.fromWebContents(e.sender);
+  const n = new Notification({ title, body, icon: path.join(__dirname, 'build', 'icon.png') });
+  n.on('click', () => { if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  n.show();
+  return true;
+});
+
 ipcMain.handle('open:external', (_e, url) => {
   if (/^https:\/\//.test(url)) shell.openExternal(url);
 });
@@ -176,6 +207,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
   packs = new Packs(packsDir(), (s) => broadcast('packs:state', s));
+  if (process.platform === 'win32') app.setAppUserModelId('dev.vantara.servicebook'); // for notifications
   protocol.handle('sb', serve);
   Menu.setApplicationMenu(null);
   createWindow();

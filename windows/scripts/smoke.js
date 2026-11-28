@@ -131,6 +131,66 @@ async function servePack(dir) {
     const saved = JSON.parse(fs.readFileSync(path.join(userData, 'garage.json'), 'utf8'));
     if (!saved.length || saved[0].vin !== VIN) throw new Error('Car was not saved to My garage');
 
+    step('service history: add a job with the next service due in a week');
+    await win.click('.car-card .link:has-text("Service history")');
+    await win.waitForSelector('.next-card');
+    await win.click('button:has-text("Add job")');
+    await win.waitForSelector('.job-form');
+    await win.click('.job-form .chip:has-text("Full service")');
+    await win.fill('.job-form input[inputmode="numeric"] >> nth=0', '85000');
+    const inAWeek = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    await win.fill('.job-form input[type="date"] >> nth=1', inAWeek);
+    await shot('6a-job-form');
+    await win.click('.job-form button[type="submit"]');
+    await win.waitForSelector('.job-title:has-text("Full service")');
+    await win.waitForSelector('.due-big.soon');
+    console.log(`  next service: ${await win.textContent('.due-big')}`);
+    await shot('6b-history');
+    await win.waitForFunction(() => true);
+    for (let i = 0; i < 20; i++) {
+      const st = JSON.parse(fs.readFileSync(path.join(userData, 'settings.json'), 'utf8'));
+      if ((st.remindersSent || []).length) { console.log(`  reminder shown: ${st.remindersSent[0]}`); break; }
+      if (i === 19) console.log('  (no notification service in this environment – reminder not marked as shown)');
+      await win.waitForTimeout(250);
+    }
+    await win.evaluate(() => { location.hash = '#/'; });
+    await win.waitForSelector('.car-card .due.soon');
+
+    step('log a job from a document');
+    await win.click('.car-card');
+    await win.waitForSelector('.tree-item');
+    await win.fill('.search-input', 'timing belt');
+    await win.waitForSelector('.docs-body .doc-item');
+    await win.click('.docs-body .doc-item >> nth=0');
+    await win.waitForSelector('button:has-text("Log this job")');
+    await win.waitForFunction(() => { const n = document.querySelector('.doc-name'); return n && !/Loading/.test(n.textContent); });
+    await win.click('button:has-text("Log this job")');
+    await win.waitForSelector('.doc-link');
+    await win.click('.job-form button[type="submit"]');
+    await win.waitForSelector('.job-sub:has-text("procedure attached")');
+    const jobs = JSON.parse(fs.readFileSync(path.join(userData, 'services.json'), 'utf8'));
+    if (jobs.length !== 2 || !jobs.some((j) => j.doc && j.doc.ref)) throw new Error('Jobs not saved as expected');
+
+    step('back up, remove the car, restore');
+    const backupPath = path.join(out, 'backup.json');
+    await app.evaluate(({ dialog }, file) => {
+      dialog.showSaveDialog = async () => ({ canceled: false, filePath: file });
+      dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
+    }, backupPath);
+    await win.click('button[title="More"]');
+    await win.click('.menu-item:has-text("Back up")');
+    for (let i = 0; i < 40 && !fs.existsSync(backupPath); i++) await win.waitForTimeout(250);
+    const backup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
+    if (backup.app !== 'ServiceBook' || backup.cars.length !== 1 || backup.services.length !== 2) throw new Error('Backup content wrong');
+    await win.evaluate(() => { location.hash = '#/'; });
+    await win.click('.car-card button[title="Remove from My garage"]');
+    await win.click('.dialog button:has-text("Remove")');
+    await win.waitForFunction(() => !document.querySelector('.car-card'));
+    await win.click('button[title="More"]');
+    await win.click('.menu-item:has-text("Restore")');
+    await win.waitForSelector('.car-card .due.soon');
+    console.log(`  restored: ${await win.textContent('.toast')}`);
+
     step('model screen filters');
     await win.click('.model-grid .model:has-text("C4 PICASSO (B78)")');
     await win.waitForSelector('.filters .chip', { timeout: 60000 });

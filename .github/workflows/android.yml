@@ -33,8 +33,21 @@ jobs:
         run: |
           KS="$RUNNER_TEMP/servicebook.jks"
           if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$KS"
+            echo "$KS_B64" | tr -d ' \r\n' | base64 -d > "$KS"
+            # Stray spaces or line breaks from copy-pasting the secrets
+            KS_PASS=$(printf '%s' "$KS_PASS" | tr -d '\r\n'); KEY_ALIAS=$(printf '%s' "$KEY_ALIAS" | tr -d ' \r\n'); KEY_PASS=$(printf '%s' "$KEY_PASS" | tr -d '\r\n')
+            if ! INFO=$(keytool -list -keystore "$KS" -storepass "$KS_PASS" -alias "$KEY_ALIAS" 2>&1); then
+              echo "::error::Can't open the signing key. Check SB_KEYSTORE_BASE64, SB_KEYSTORE_PASSWORD and SB_KEY_ALIAS. keytool said: $(echo "$INFO" | grep keytool | head -1)"
+              exit 1
+            fi
+            # A PKCS12 keystore (keytool's default) uses the store password for its keys too,
+            # so SB_KEY_PASSWORD only matters for old JKS keystores.
+            if keytool -list -keystore "$KS" -storepass "$KS_PASS" 2>/dev/null | grep -qi "Keystore type: PKCS12"; then
+              [ "$KEY_PASS" = "$KS_PASS" ] || echo "::notice::PKCS12 keystore: signing with SB_KEYSTORE_PASSWORD (SB_KEY_PASSWORD differs and is ignored)."
+              KEY_PASS="$KS_PASS"
+            fi
             { echo "SB_KEYSTORE_FILE=$KS"; echo "SB_KEYSTORE_PASSWORD=$KS_PASS"; echo "SB_KEY_ALIAS=$KEY_ALIAS"; echo "SB_KEY_PASSWORD=$KEY_PASS"; } >> "$GITHUB_ENV"
+            echo "Signing with key '$KEY_ALIAS'"
           else
             echo "::warning::No signing secrets set - this APK uses a temporary key, so it can't update an installed copy."
             keytool -genkeypair -keystore "$KS" -storepass temporary -keypass temporary -alias temp \

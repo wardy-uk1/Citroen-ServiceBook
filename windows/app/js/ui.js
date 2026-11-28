@@ -51,6 +51,9 @@ const ICONS = {
   chevronRight: 'M9 6l6 6-6 6',
   refresh: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5',
   info: 'M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z',
+  wrench: 'M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5zM14.5 6.5l3-3a4 4 0 0 0-5 5',
+  plus: 'M12 5v14M5 12h14',
+  history: 'M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4M12 8v4l3 2',
 };
 export function icon(name, label) {
   const ns = 'http://www.w3.org/2000/svg';

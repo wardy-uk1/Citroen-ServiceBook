@@ -8,7 +8,20 @@ contextBridge.exposeInMainWorld('sbHost', {
     set: (name, value) => ipcRenderer.invoke('store:set', name, value),
   },
   savePdf: (o) => ipcRenderer.invoke('doc:pdf', o),
+  packs: {
+    state: () => ipcRenderer.invoke('packs:state'),
+    download: (repo, estimate) => ipcRenderer.invoke('packs:download', repo, estimate),
+    cancel: (repo) => ipcRenderer.invoke('packs:cancel', repo),
+    remove: (repo) => ipcRenderer.invoke('packs:delete', repo),
+    openFolder: () => ipcRenderer.invoke('packs:folder'),
+    onState: (fn) => ipcRenderer.on('packs:state', (_e, s) => fn(s)),
+  },
   openExternal: (url) => ipcRenderer.invoke('open:external', url),
+  backup: {
+    save: (json, name) => ipcRenderer.invoke('backup:save', json, name),
+    open: () => ipcRenderer.invoke('backup:open'),
+  },
+  notify: (title, body) => ipcRenderer.invoke('notify', title, body),
   update: {
     state: () => ipcRenderer.invoke('update:state'),
     check: () => ipcRenderer.invoke('update:check'),

@@ -1,10 +1,39 @@
 // ServiceBook for Windows – screens and navigation.
 import { Catalog, Library, VinDecoder, Keys, dataBase } from './lib.js';
-import { Garage, Settings } from './store.js';
-import { h, clear, icon, iconButton, spinner, message, toast, dialog } from './ui.js';
+import { Garage, Settings, ServiceLog, today, makeBackup, restoreBackup } from './store.js';
+import { h, clear, icon, iconButton, spinner, message, toast, dialog, mb } from './ui.js';
+import { SearchIndex } from './search.js';
 
 const host = window.sbHost;
-const S = {}; // app-wide singletons: catalog, library, vin, garage, settings, info
+const S = {}; // app-wide singletons: catalog, library, vin, garage, services, settings, info, packs
+
+// Offline packs: { installed: {repo: bytes}, jobs: {repo: {bytes,total,phase}}, errors: {repo: msg} }
+const packWatchers = new Set();
+const onPacks = (fn) => { packWatchers.add(fn); view.addEventListener('detach', () => packWatchers.delete(fn), { once: true }); };
+const isOffline = (m) => !!(S.packs.installed[m.repo]);
+function startDownload(m) {
+  host.packs.download(m.repo, m.bytes);
+  toast(`Downloading ${m.name} (about ${mb(m.bytes)}). You can keep using ServiceBook.`);
+}
+/** "Download for offline" / progress / "Available offline" button for one model. */
+function packButton(m) {
+  const el = h('span.pack-btn');
+  const draw = () => {
+    const job = S.packs.jobs[m.repo];
+    if (job) {
+      const pct = job.total ? Math.min(99, Math.round((job.bytes / job.total) * 100)) : 0;
+      clear(el, h('button.btn.small', { type: 'button', title: 'Cancel download', onclick: () => host.packs.cancel(m.repo) },
+        job.phase === 'unpacking' ? 'Unpacking…' : `Downloading ${pct}%`, ' ✕'));
+    } else if (isOffline(m)) {
+      clear(el, h('span.badge.ok', icon('check'), 'Available offline'));
+    } else {
+      clear(el, h('button.btn.small', { type: 'button', onclick: () => startDownload(m) }, icon('download'), `Download for offline (${mb(m.bytes)})`));
+    }
+  };
+  draw();
+  onPacks(draw);
+  return el;
+}
 
 // -------------------------------------------------------------------- router --
 // #/                     home
@@ -40,6 +69,9 @@ function route() {
   window.scrollTo(0, 0);
   if (name === 'vin') return vinScreen(a || '');
   if (name === 'model') return modelScreen(a);
+  if (name === 'downloads') return downloadsScreen();
+  if (name === 'history') return historyScreen(a);
+  if (name === 'job') return jobScreen(a, b || 'new');
   if (name === 'car') {
     current = { name: 'car', ldp: a, key: b, screen: carScreen(a, Keys.fromFile(b)) };
     current.screen.update(q);
@@ -63,6 +95,8 @@ function menuButton() {
     if (wrap.querySelector('.menu')) return closeMenu();
     const item = (label, fn) => h('button.menu-item', { type: 'button', onclick: () => { closeMenu(); fn(); } }, label);
     const menu = h('div.menu', { role: 'menu' },
+      item('Back up…', backUp),
+      item('Restore from backup…', restore),
       item('Check for updates', checkUpdates),
       item('About ServiceBook', about));
     wrap.appendChild(menu);
@@ -111,7 +145,8 @@ async function checkUpdates() {
 
 // ---------------------------------------------------------------------- home --
 function homeScreen() {
-  setBar({ title: 'ServiceBook', subtitle: 'Citroën workshop documentation', backTo: false });
+  setBar({ title: 'ServiceBook', subtitle: 'Citroën workshop documentation', backTo: false,
+    actions: [h('button.btn.small', { type: 'button', onclick: () => go('downloads') }, icon('download'), 'Offline downloads')] });
   const vinInput = h('input.field.vin-input', {
     type: 'text', placeholder: 'e.g. VF73A9HC8EJ825012', maxlength: 24, spellcheck: 'false', autocomplete: 'off',
     'aria-label': 'VIN', value: S.settings.get('lastVin', ''),
@@ -132,7 +167,8 @@ function homeScreen() {
   };
   drawGarage();
   const unsub = S.garage.subscribe(drawGarage);
-  view.addEventListener('detach', unsub, { once: true });
+  const unsub2 = S.services.subscribe(drawGarage);
+  view.addEventListener('detach', () => { unsub(); unsub2(); }, { once: true });
 
   clear(view, h('div.page',
     h('section.hero',
@@ -144,7 +180,7 @@ function homeScreen() {
       h('h2', g.name),
       h('div.model-grid', g.models.map((m) => h('button.model', { type: 'button', onclick: () => go(`model/${m.ldp}`) },
         h('span.model-name', m.name),
-        h('span.model-meta', `${m.documents.toLocaleString()} documents`)))))),
+        h('span.model-meta', isOffline(m) ? h('span.offline', icon('check'), 'Offline') : null, `${m.documents.toLocaleString()} documents`)))))),
   ));
   setTimeout(() => vinInput.focus(), 0);
 }
@@ -156,14 +192,16 @@ function carCard(car) {
     h('div.car-text',
       h('div.car-name', car.name),
       h('div.car-sub', [car.variantLabel, car.year].filter(Boolean).join(' · ')),
-      h('div.car-vin', car.vin)),
+      h('div.car-vin', car.vin),
+      dueBadge(S.services.due(car.vin)),
+      h('button.link', { type: 'button', onclick: (e) => { e.stopPropagation(); go(`history/${encodeURIComponent(car.vin)}`); } }, 'Service history')),
     h('div.car-actions', { onclick: (e) => e.stopPropagation() },
       iconButton('edit', 'Rename', async () => {
         const name = await dialog({ title: 'Rename car', input: { value: car.name, label: 'Name' }, buttons: [{ label: 'Cancel', value: null }, { label: 'Save', value: true, primary: true }] });
         if (name && name.trim()) S.garage.rename(car.vin, name.trim());
       }),
       iconButton('trash', 'Remove from My garage', async () => {
-        const ok = await dialog({ title: `Remove ${car.name}?`, body: 'It’s only removed from My garage – you can add it again with its VIN.', buttons: [{ label: 'Cancel', value: false }, { label: 'Remove', value: true, primary: true }] });
+        const ok = await dialog({ title: `Remove ${car.name}?`, body: 'It’s only removed from My garage – its service history is kept, and comes back if you add the car again with its VIN.', buttons: [{ label: 'Cancel', value: false }, { label: 'Remove', value: true, primary: true }] });
         if (ok) S.garage.remove(car.vin);
       })));
 }
@@ -235,7 +273,7 @@ async function vinScreen(raw) {
 // --------------------------------------------------------------------- model --
 async function modelScreen(ldp) {
   const model = S.catalog.byLdp(ldp);
-  setBar({ title: model ? model.name : ldp, subtitle: 'Choose your version' });
+  setBar({ title: model ? model.name : ldp, subtitle: 'Choose your version', actions: model ? [packButton(model)] : [] });
   const page = h('div.page.narrow');
   clear(view, h('div.page', spinner()));
   let info;
@@ -320,7 +358,12 @@ function carScreen(ldp, key) {
   function drawDocHead() {
     const ref = state.doc;
     clear(docTitle, ref ? h('div', h('div.doc-name', loadedDoc ? loadedDoc.title : 'Loading…'), loadedDoc && loadedDoc.nature ? h('div.doc-nature', loadedDoc.nature) : null) : null);
+    const logCar = S.garage.cars.find((c) => c.ldp === ldp && c.variantKey === key) || S.garage.cars.find((c) => c.ldp === ldp);
     clear(docTools, ref ? [
+      logCar ? h('button.btn.small', { type: 'button', title: `Add this job to ${logCar.name}’s service history`, onclick: () => {
+        jobDraft = { ldp, variantKey: key, ref, title: (loadedDoc && loadedDoc.title) || ref };
+        go(`job/${encodeURIComponent(logCar.vin)}/new`);
+      } }, icon('wrench'), 'Log this job') : null,
       iconButton('print', 'Print', () => frame.contentWindow.print()),
       iconButton('pdf', 'Save as PDF', async () => {
         toast('Making the PDF…', 2500);
@@ -336,6 +379,7 @@ function carScreen(ldp, key) {
   const hasDocs = (d) => (data.leaves[d.id] || []).length > 0 || d.children.some(hasDocs);
   const leavesUnder = (d) => d.children.flatMap((c) => (c.children.length ? leavesUnder(c) : [c])).filter((x) => (data.leaves[x.id] || []).length);
   const expanded = new Map(); // group → open/closed chosen by the user
+  const packEl = packButton(model);
   function drawTree() {
     const items = [];
     data.domains.filter(hasDocs).forEach((top, ti) => {
@@ -362,22 +406,65 @@ function carScreen(ldp, key) {
     const scroll = tree.scrollTop;
     clear(tree, h('div.tree-head',
       h('button.btn.small', { type: 'button', onclick: () => go(`model/${ldp}`) }, 'Change version'),
+      packEl,
     ), items);
     tree.scrollTop = scroll;
   }
   const countLine = (types) => (types || []).map((t) => `${t.label} ${t.refs.length}`).join(' · ');
 
+  // ---- search (this car's documents only)
+  const searchBox = h('input.field.search-input', {
+    type: 'search', placeholder: 'Search this car – e.g. timing belt, glow plug', 'aria-label': 'Search this car',
+    oninput: () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 200); },
+    onkeydown: (e) => { if (e.key === 'Escape') { searchBox.value = ''; runSearch(); } },
+  });
+  const docsBody = h('div.docs-body');
+  clear(docs, h('div.search-bar', icon('search'), searchBox), docsBody);
+  let searchTimer = null;
+  let indexP = null;
+  let allowed = null;
+  let searching = false;
+  async function runSearch() {
+    const q = searchBox.value.trim();
+    if (!q) { searching = false; drawDocs(); return; }
+    searching = true;
+    if (!indexP) {
+      indexP = fetch(S.library.url(ldp, `search/en_GB/${ldp}.json`)).then((r) => {
+        if (!r.ok) throw new Error(r.status === 503 ? 'Search needs an internet connection, or download this model for offline use.' : `Search isn’t available (${r.status}).`);
+        return r.json();
+      }).then((j) => new SearchIndex(j));
+      indexP.catch(() => { indexP = null; });
+    }
+    if (!allowed) { allowed = new Set(); Object.values(data.leaves).forEach((types) => types.forEach((t) => t.refs.forEach((r) => allowed.add(r)))); }
+    clear(docsBody, spinner('Searching…'));
+    let hits;
+    try { hits = (await indexP).search(q, allowed, 150); } catch (e) { clear(docsBody, message(e.message)); return; }
+    if (searchBox.value.trim() !== q) return; // typing moved on
+    if (!hits.length) { clear(docsBody, message(`Nothing found for “${q}”.`)); return; }
+    const dict = await S.library.dict(ldp);
+    const order = [...new Set(hits.map((x) => x.typDoc))]; // section with the best match first
+    clear(docsBody, order.map((typ) => {
+      const group = hits.filter((x) => x.typDoc === typ);
+      return [
+        h('div.result-head', `${S.library.typeLabel(dict, typ)} (${group.length})`),
+        group.map((x) => h(`button.doc-item${state.doc === x.ref ? '.on' : ''}`, { type: 'button', 'data-ref': x.ref, onclick: () => nav({ doc: x.ref }) },
+          h('span.doc-item-title', x.title), h('span.doc-item-ref', x.ref))),
+      ];
+    }));
+  }
+
   // ---- document list (tabs per type)
   let tab = 0;
   let docsFor = null;
   async function drawDocs() {
+    if (searching) return;
     const types = state.fct ? data.leaves[state.fct] || [] : [];
-    if (!state.fct) { clear(docs, message('Pick a system on the left to see its documents.')); docsFor = null; return; }
-    if (!types.length) { clear(docs, message('No documents here.')); return; }
+    if (!state.fct) { clear(docsBody, message('Pick a system on the left, or search above.')); docsFor = null; return; }
+    if (!types.length) { clear(docsBody, message('No documents here.')); return; }
     if (docsFor !== state.fct) { tab = 0; docsFor = state.fct; }
     const t = types[Math.min(tab, types.length - 1)];
     const list = h('div.doc-list', spinner());
-    clear(docs,
+    clear(docsBody,
       h('div.tabs', { role: 'tablist' }, types.map((x, i) => h(`button.tab${x === t ? '.on' : ''}`, {
         type: 'button', role: 'tab', 'aria-selected': String(x === t), onclick: () => { tab = i; drawDocs(); },
       }, `${x.label} (${x.refs.length})`))),
@@ -400,7 +487,8 @@ function carScreen(ldp, key) {
       backTo: () => go(''),
     });
     drawTree();
-  }).catch((e) => { clear(tree, message(e.message)); clear(docs); });
+    drawDocs();
+  }).catch((e) => { clear(tree, message(e.message)); clear(docsBody); });
 
   return {
     async update(q) {
@@ -410,7 +498,11 @@ function carScreen(ldp, key) {
       const fctChanged = next.fct !== state.fct;
       const docChanged = next.doc !== state.doc;
       state = next;
-      if (fctChanged) { drawTree(); drawDocs(); } else markDoc();
+      if (fctChanged) {
+        drawTree();
+        if (searching && state.fct) { searchBox.value = ''; searching = false; }
+        drawDocs();
+      } else markDoc();
       if (docChanged) {
         if (state.doc) showDoc(state.doc);
         else { frame.style.display = 'none'; placeholder.style.display = ''; loadedDoc = null; drawDocHead(); }
@@ -419,21 +511,251 @@ function carScreen(ldp, key) {
   };
 }
 
+// ----------------------------------------------------------- service history --
+let jobDraft = null; // a document waiting to be attached to the next new job ("Log this job")
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const fmtMiles = (n) => `${Number(n).toLocaleString('en-GB')} miles`;
+const addMonths = (iso, n) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const t = new Date(y, m - 1 + n, 1);
+  const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+  t.setDate(Math.min(d, last));
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+};
+const SOON_DAYS = 14;
+
+function dueText(due) {
+  const parts = [];
+  if (due.date) {
+    parts.push(due.days < 0 ? `overdue since ${fmtDate(due.date)}` : due.days === 0 ? 'due today'
+      : due.days <= 60 ? `due ${fmtDate(due.date)} (in ${due.days} day${due.days === 1 ? '' : 's'})` : `due ${fmtDate(due.date)}`);
+  }
+  if (due.mileage) parts.push(`${due.date ? 'or at' : 'due at'} ${fmtMiles(due.mileage)}`);
+  return parts.join(' ');
+}
+const dueLevel = (due) => (due.days != null && due.days < 0 ? 'overdue' : due.days != null && due.days <= SOON_DAYS ? 'soon' : 'later');
+function dueBadge(due) {
+  return due ? h(`div.due.${dueLevel(due)}`, `Service ${dueText(due)}`) : null;
+}
+
+function historyScreen(vin) {
+  const car = S.garage.byVin(vin);
+  setBar({ title: car ? car.name : vin, subtitle: 'Service history', backTo: () => go(''),
+    actions: [h('button.btn.primary.small', { type: 'button', onclick: () => { jobDraft = null; go(`job/${encodeURIComponent(vin)}/new`); } }, icon('plus'), 'Add job')] });
+  const page = h('div.page.narrow');
+  const draw = () => {
+    const list = S.services.forCar(vin);
+    const due = S.services.due(vin);
+    const last = S.services.lastMileage(vin);
+    clear(page,
+      h('section.next-card',
+        h('h2', 'Next service'),
+        due ? [h(`div.due-big.${dueLevel(due)}`, cap1(dueText(due))), h('p.small', `Set by “${due.from.title}” on ${fmtDate(due.from.date)}.`)]
+          : h('p.muted', 'Not set. When you log a job, add when the next service is due and ServiceBook will remind you.'),
+        last ? h('p.small', `Last recorded mileage: ${fmtMiles(last)}`) : null),
+      list.length ? h('div.job-list', list.map((r) => h('button.job', { type: 'button', onclick: () => go(`job/${encodeURIComponent(vin)}/${r.id}`) },
+        h('div.job-date', fmtDate(r.date)),
+        h('div.job-text',
+          h('div.job-title', r.title),
+          h('div.job-sub', [r.mileage ? fmtMiles(r.mileage) : null, r.cost || null, r.doc ? 'procedure attached' : null].filter(Boolean).join(' · ')),
+          r.notes ? h('div.job-notes', r.notes) : null))))
+        : h('p.muted.empty', 'No jobs yet. Click Add job to record a service, MOT or repair – or click Log this job on any repair procedure.'));
+  };
+  draw();
+  const unsub = S.services.subscribe(draw);
+  view.addEventListener('detach', unsub, { once: true });
+  clear(view, page);
+}
+const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const COMMON_JOBS = ['Full service', 'Interim service', 'Oil & filter change', 'MOT', 'Brake pads', 'Tyres', 'Timing belt', 'Battery'];
+
+function jobScreen(vin, id) {
+  const car = S.garage.byVin(vin);
+  const existing = id === 'new' ? null : S.services.get(id);
+  const doc = existing ? existing.doc || null : jobDraft;
+  jobDraft = null;
+  setBar({ title: existing ? 'Edit job' : 'Add job', subtitle: car ? car.name : vin, backTo: () => go(`history/${encodeURIComponent(vin)}`, true) });
+
+  const field = (label, input, hint) => h('label.form-field', h('span.form-label', label), input, hint ? h('span.form-hint', hint) : null);
+  const digits = (e) => { e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 7); };
+  const title = h('input.field', { type: 'text', value: existing ? existing.title : doc ? doc.title : '', placeholder: 'e.g. Full service' });
+  const date = h('input.field', { type: 'date', value: existing ? existing.date : today(), max: '2100-12-31' });
+  const mileage = h('input.field', { type: 'text', inputmode: 'numeric', value: existing && existing.mileage ? existing.mileage : '', oninput: (e) => { digits(e); drawMileChips(); } });
+  const cost = h('input.field', { type: 'text', value: existing ? existing.cost || '' : '', placeholder: '£' });
+  const notes = h('textarea.field', { rows: 4, placeholder: 'Parts used, garage, oil grade…' }, existing ? existing.notes || '' : '');
+  const nextDate = h('input.field', { type: 'date', value: existing ? existing.nextDate || '' : '' });
+  const nextMileage = h('input.field', { type: 'text', inputmode: 'numeric', value: existing && existing.nextMileage ? existing.nextMileage : '', oninput: digits });
+  const last = S.services.lastMileage(vin);
+  const mileChips = h('div.chips');
+  const drawMileChips = () => {
+    const m = Number(mileage.value);
+    clear(mileChips, m ? [6000, 10000, 12500, 20000].map((add) => h('button.chip.toggle', { type: 'button', onclick: () => { nextMileage.value = m + add; } }, `+${add.toLocaleString('en-GB')}`)) : null);
+  };
+  drawMileChips();
+
+  const save = async () => {
+    if (!date.value) { toast('Pick the date the job was done.'); date.focus(); return; }
+    const r = {
+      id: existing ? existing.id : crypto.randomUUID(),
+      vin,
+      date: date.value,
+      title: title.value.trim() || 'Service',
+    };
+    if (Number(mileage.value)) r.mileage = Number(mileage.value);
+    if (notes.value.trim()) r.notes = notes.value.trim();
+    if (cost.value.trim()) r.cost = cost.value.trim();
+    if (nextDate.value) r.nextDate = nextDate.value;
+    if (Number(nextMileage.value)) r.nextMileage = Number(nextMileage.value);
+    if (doc) r.doc = doc;
+    await S.services.put(r);
+    toast(existing ? 'Job saved.' : 'Job added to the service history.');
+    go(`history/${encodeURIComponent(vin)}`, true);
+    checkReminders();
+  };
+  const del = async () => {
+    const ok = await dialog({ title: 'Delete this job?', body: `“${existing.title}” on ${fmtDate(existing.date)} will be removed from the service history.`, buttons: [{ label: 'Cancel', value: false }, { label: 'Delete', value: true, primary: true }] });
+    if (!ok) return;
+    await S.services.remove(existing.id);
+    go(`history/${encodeURIComponent(vin)}`, true);
+  };
+
+  clear(view, h('div.page.narrow', h('form.job-form', { onsubmit: (e) => { e.preventDefault(); save(); } },
+    field('What was done', title),
+    !existing && !doc ? h('div.chips', COMMON_JOBS.map((j) => h('button.chip.toggle', { type: 'button', onclick: () => { title.value = j; } }, j))) : null,
+    h('div.form-row',
+      field('Date', date),
+      field('Mileage', mileage, last ? `Last recorded: ${fmtMiles(last)}` : null),
+      field('Cost', cost)),
+    field('Notes', notes),
+    doc ? h('div.doc-link', h('div', h('div.form-label', 'Procedure followed'), h('div', doc.title)),
+      h('button.btn.small', { type: 'button', onclick: () => go(`car/${doc.ldp}/${Keys.toFile(doc.variantKey)}?doc=${encodeURIComponent(doc.ref)}`) }, 'Open')) : null,
+    h('h2.form-section', 'Next service'),
+    h('p.small', 'Optional. ServiceBook reminds you two weeks before the date, and on the day.'),
+    h('div.form-row',
+      h('div.form-field', h('span.form-label', 'Due on'), nextDate,
+        h('div.chips', [[6, 'In 6 months'], [12, 'In 1 year'], [24, 'In 2 years']].map(([n, l]) =>
+          h('button.chip.toggle', { type: 'button', onclick: () => { nextDate.value = addMonths(date.value || today(), n); } }, l)),
+          h('button.chip.toggle', { type: 'button', onclick: () => { nextDate.value = ''; } }, 'Clear'))),
+      h('div.form-field', h('span.form-label', 'Or at mileage'), nextMileage, mileChips)),
+    h('div.form-buttons',
+      existing ? h('button.btn', { type: 'button', onclick: del }, icon('trash'), 'Delete') : null,
+      h('span.spacer'),
+      h('button.btn', { type: 'button', onclick: () => go(`history/${encodeURIComponent(vin)}`, true) }, 'Cancel'),
+      h('button.btn.primary', { type: 'submit' }, 'Save')))));
+  title.focus();
+}
+
+// ------------------------------------------------------------------ reminders --
+// While ServiceBook is open (checked at start and every few hours): a Windows notification two weeks
+// before a car's next service date, and again on the day. Each is shown once.
+async function checkReminders() {
+  const sent = new Set(S.settings.get('remindersSent', []));
+  let changed = false;
+  for (const car of S.garage.cars) {
+    const due = S.services.due(car.vin);
+    if (!due || due.days == null || due.days > SOON_DAYS) continue;
+    const stage = due.days <= 0 ? 'due' : 'soon';
+    const tag = `${due.from.id}:${stage}`;
+    if (sent.has(tag)) continue;
+    const ok = await host.notify(car.name, `Service ${dueText(due)}`);
+    if (ok) { sent.add(tag); changed = true; }
+  }
+  if (changed) S.settings.set('remindersSent', [...sent]);
+}
+
+// -------------------------------------------------------------------- backup --
+async function backUp() {
+  try {
+    const f = await host.backup.save(makeBackup(S.garage, S.services, S.info.version), `ServiceBook-backup-${today()}.json`);
+    if (f) toast('Backup saved.');
+  } catch (e) { toast(`Backup failed: ${e.message}`); }
+}
+async function restore() {
+  try {
+    const json = await host.backup.open();
+    if (!json) return;
+    const r = await restoreBackup(json, S.garage, S.services);
+    toast(r.cars || r.jobs
+      ? `Restored ${r.cars} car${r.cars === 1 ? '' : 's'} (${r.newCars} new) and ${r.jobs} service job${r.jobs === 1 ? '' : 's'} (${r.newJobs} new).`
+      : 'That backup is empty.', 6000);
+    route();
+  } catch (e) { toast(`Couldn’t restore: ${e.message}`); }
+}
+
+// ----------------------------------------------------------------- downloads --
+function downloadsScreen() {
+  setBar({ title: 'Offline downloads', subtitle: 'Keep whole models on this PC, to use with no internet', actions: [
+    h('button.btn.small', { type: 'button', onclick: () => host.packs.openFolder() }, icon('folder'), 'Open folder'),
+  ] });
+  const list = h('div.dl-list');
+  const summary = h('p.muted');
+  const draw = () => {
+    const inst = S.packs.installed;
+    const used = Object.values(inst).reduce((a, b) => a + b, 0);
+    summary.textContent = Object.keys(inst).length
+      ? `${Object.keys(inst).length} model${Object.keys(inst).length === 1 ? '' : 's'} downloaded, using ${mb(used)}.`
+      : 'Nothing downloaded yet. A downloaded model works with no internet, and keeps working even if the online backup disappears.';
+    const mine = new Set(S.garage.cars.map((c) => c.ldp));
+    const models = [...S.catalog.models].sort((a, b) =>
+      (isOffline(b) - isOffline(a)) || (!!S.packs.jobs[b.repo] - !!S.packs.jobs[a.repo]) || (mine.has(b.ldp) - mine.has(a.ldp)) || a.name.localeCompare(b.name));
+    clear(list, models.map((m) => {
+      const job = S.packs.jobs[m.repo];
+      const err = S.packs.errors[m.repo];
+      const pct = job && job.total ? Math.min(100, (job.bytes / job.total) * 100) : 0;
+      return h('div.dl-row',
+        h('div.dl-text',
+          h('div.dl-name', m.name, mine.has(m.ldp) ? h('span.chip.small', 'In My garage') : null),
+          h('div.dl-sub', isOffline(m) ? `Downloaded · ${mb(inst[m.repo])}` : job ? (job.phase === 'unpacking' ? 'Unpacking…' : `${mb(job.bytes)} of about ${mb(job.total)}`) : `About ${mb(m.bytes)} · ${m.documents.toLocaleString()} documents`),
+          err ? h('div.dl-error', `Download failed: ${err}`) : null,
+          job ? h('div.progress', h('div.progress-bar', { style: { width: `${job.phase === 'unpacking' ? 100 : pct}%` } })) : null),
+        h('div.dl-actions',
+          job ? h('button.btn', { type: 'button', onclick: () => host.packs.cancel(m.repo) }, 'Cancel')
+            : isOffline(m) ? [
+              h('button.btn', { type: 'button', onclick: () => startDownload(m), title: 'Download again to get the latest copy' }, 'Update'),
+              h('button.btn', { type: 'button', onclick: async () => {
+                const ok = await dialog({ title: `Delete ${m.name}?`, body: `This frees ${mb(inst[m.repo])}. You can still read it online, or download it again.`, buttons: [{ label: 'Cancel', value: false }, { label: 'Delete', value: true, primary: true }] });
+                if (ok) host.packs.remove(m.repo);
+              } }, 'Delete')]
+              : h('button.btn.primary', { type: 'button', onclick: () => startDownload(m) }, 'Download')));
+    }));
+  };
+  draw();
+  onPacks(draw);
+  clear(view, h('div.page.narrow', summary, list));
+}
+
 // --------------------------------------------------------------------- start --
 async function start() {
   try {
-    const [catalog, vin, garage, settings, info] = await Promise.all([
-      Catalog.load(), VinDecoder.load(), new Garage().load(), new Settings().load(), host.info(),
+    const [catalog, vin, garage, services, settings, info, packs] = await Promise.all([
+      Catalog.load(), VinDecoder.load(), new Garage().load(), new ServiceLog().load(), new Settings().load(), host.info(), host.packs.state(),
     ]);
-    Object.assign(S, { catalog, vin, garage, settings, info, library: new Library(catalog) });
+    Object.assign(S, { catalog, vin, garage, services, settings, info, packs, library: new Library(catalog) });
   } catch (e) {
     clear(view, message(`ServiceBook couldn’t start: ${e.message}`));
     return;
   }
+  let lastInstalled = JSON.stringify(Object.keys(S.packs.installed).sort());
+  host.packs.onState((st) => {
+    const prevErrors = S.packs.errors || {};
+    S.packs = st;
+    packWatchers.forEach((fn) => fn(st));
+    const nowInstalled = JSON.stringify(Object.keys(st.installed).sort());
+    if (nowInstalled !== lastInstalled) {
+      const added = Object.keys(st.installed).filter((r) => !JSON.parse(lastInstalled).includes(r));
+      lastInstalled = nowInstalled;
+      added.forEach((r) => { const m = S.catalog.models.find((x) => x.repo === r); if (m) toast(`${m.name} is downloaded and works offline.`); });
+    }
+    Object.entries(st.errors).forEach(([r, e]) => { if (prevErrors[r] !== e) { const m = S.catalog.models.find((x) => x.repo === r); toast(`Download of ${m ? m.name : r} failed: ${e}`); } });
+  });
   host.update.onState(showUpdate);
   host.update.state().then(showUpdate);
   window.addEventListener('hashchange', route);
   route();
+  setTimeout(checkReminders, 3000);
+  setInterval(checkReminders, 4 * 60 * 60 * 1000);
 }
 
 start();

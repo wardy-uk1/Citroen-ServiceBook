@@ -79,7 +79,7 @@ jobs:
         shell: bash
         run: |
           V=${{ steps.v.outputs.version }}
-          PREV=$(git tag --list 'windows-v*' --sort=-v:refname | grep -vx "windows-v$V" | head -1)
+          PREV=$( (git tag --list 'windows-v*' --sort=-v:refname | grep -vx "windows-v$V" || true) | head -1) # none yet is fine
           if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; else RANGE="-n 10 HEAD"; fi
           {
             echo "### What's new"

@@ -137,3 +137,61 @@ button { font: inherit; color: inherit; }
 .dialog h2 { margin-bottom: 12px; }
 .dialog .field { width: 100%; margin: 4px 0 12px; }
 .dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+/* offline downloads */
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+.badge.ok { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.badge .icon, .btn .icon { width: 16px; height: 16px; vertical-align: -3px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; }
+.offline { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); font-weight: 600; margin-right: 6px; }
+.offline .icon { width: 13px; height: 13px; }
+.tree-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dl-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.dl-row { display: flex; align-items: center; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+.dl-text { flex: 1; min-width: 0; }
+.dl-name { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dl-sub { font-size: 13px; color: var(--muted); }
+.dl-error { font-size: 13px; color: var(--danger); }
+.dl-actions { display: flex; gap: 8px; }
+.chip.small { font-size: 11px; padding: 1px 8px; font-weight: 500; }
+.progress { height: 6px; background: var(--surface-2); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--accent); transition: width .3s; }
+
+/* search */
+.docs { display: flex; flex-direction: column; overflow: hidden; }
+.docs-body { flex: 1; overflow: auto; min-height: 0; }
+.search-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.search-input { flex: 1; padding: 7px 10px; }
+.result-head { padding: 12px 14px 4px; font-weight: 600; font-size: 13px; color: var(--accent); }
+
+/* service history */
+.link { border: 0; background: none; padding: 2px 0; color: var(--accent); cursor: pointer; font-size: 13px; font-weight: 600; }
+.link:hover { text-decoration: underline; }
+.due { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.due.later { color: var(--muted); }
+.due.soon, .due-big.soon { color: #b45309; }
+.due.overdue, .due-big.overdue { color: var(--danger); }
+@media (prefers-color-scheme: dark) { .due.soon, .due-big.soon { color: #fbbf24; } }
+.next-card { background: var(--accent-soft); border-radius: 14px; padding: 18px 20px; }
+.due-big { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.job-list { display: flex; flex-direction: column; gap: 8px; }
+.job { display: flex; gap: 16px; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 12px 16px; cursor: pointer; }
+.job:hover { border-color: var(--accent); }
+.job-date { width: 96px; flex: none; font-weight: 600; color: var(--muted); }
+.job-text { flex: 1; min-width: 0; }
+.job-title { font-weight: 600; }
+.job-sub { font-size: 13px; color: var(--muted); }
+.job-notes { font-size: 13px; margin-top: 4px; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.empty { padding: 24px 0; }
+.job-form { display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.form-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.form-field .chips { margin: 6px 0 0; }
+.form-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.form-hint { font-size: 12px; color: var(--muted); }
+.form-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.form-row > * { min-width: 180px; }
+.form-section { margin: 8px 0 0; }
+textarea.field { resize: vertical; font: inherit; }
+.doc-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface-2); }
+.form-buttons { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.spacer { flex: 1; }

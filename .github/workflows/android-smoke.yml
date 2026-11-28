@@ -6,6 +6,9 @@ on:
     workflows: ["Android app"]
     types: [completed]
 
+permissions:
+  contents: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -31,6 +34,13 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
           script: python3 android/tools/smoke.py "$(ls apk/*.apk | head -1)" smoke-out
+      - name: Save results to the smoke-results branch
+        if: always()
+        run: |
+          cd smoke-out
+          git init -q -b smoke-results && git add -A
+          git -c user.name=smoke -c user.email=smoke@users.noreply.github.com commit -qm "Smoke results ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" smoke-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

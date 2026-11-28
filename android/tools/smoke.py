@@ -47,12 +47,24 @@ def tap(pattern, contains=True):
     note(f"(could not find '{pattern}')")
     return False
 
+def screen_text():
+    seen = []
+    for n in nodes():
+        t = (n.get("text") or n.get("content-desc") or "").strip()
+        if t and t not in seen: seen.append(t)
+    return " | ".join(seen)[:900]
+
 def step(name, wait=6):
     time.sleep(wait); shot(name)
     if crashed(name): finish(1)
+    note(f"[{name}] {screen_text()}")
 
 def finish(code):
-    open(os.path.join(OUT, "logcat-app.txt"), "w").write(sh("logcat", "-d", "-t", "2000"))
+    lc = sh("logcat", "-d", "-t", "3000")
+    open(os.path.join(OUT, "logcat-app.txt"), "w").write(lc)
+    interesting = [l for l in lc.splitlines() if (" E " in l or " W " in l) and any(k in l for k in ("servicebook", "AndroidRuntime", "chromium", "Console", "WebView", "System.err"))]
+    note("---- app warnings/errors ----\n" + "\n".join(interesting[-80:]))
+    if os.path.exists(os.path.join(OUT, "crash.txt")): note("---- crash ----\n" + open(os.path.join(OUT, "crash.txt")).read()[:6000])
     log.close(); sys.exit(0)  # never fail the job; results are in the artifact
 
 sh("install", "-r", sys.argv[1])

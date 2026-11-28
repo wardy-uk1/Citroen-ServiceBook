@@ -402,8 +402,10 @@
           });
           var alsoHtml = also.length ? '<div class="monte"> ' + esc(d.word('REPERE')) + ' ' + esc(also.join(' ')) + '</div>' : '';
           var gap = first && i === 0 ? '<div class="desi"><br></div>' : '';
-          var refCol = i === 0 ? gap + '<div class="' + (repl.length ? 'pravecprremp' : 'prsansprremp') + '">' + esc(pr.attrs.refpg || '') + '</div>' +
-            repl.map(function (r, j) { return '<div class="prremp">' + (j === 0 ? 'RP ' : '') + esc(r.attrs.refpg || '') + '</div>'; }).join('') +
+          // data-pn: the part number without spaces, for copying and shop searches
+          var pnAttr = function (v) { var n = String(v || '').replace(/\s+/g, ''); return n ? ' data-pn="' + esc(n) + '" title="Click to copy"' : ''; };
+          var refCol = i === 0 ? gap + '<div class="' + (repl.length ? 'pravecprremp' : 'prsansprremp') + '"' + pnAttr(pr.attrs.refpg) + '>' + esc(pr.attrs.refpg || '') + '</div>' +
+            repl.map(function (r, j) { return '<div class="prremp"' + pnAttr(r.attrs.refpg) + '>' + (j === 0 ? 'RP ' : '') + esc(r.attrs.refpg || '') + '</div>'; }).join('') +
             (pr.attrs.obsnfp ? '<div class="obsnfp">' + esc(pr.attrs.obsnfp) + '</div>' : '') : '';
           var qtyCol = gap + '<div class="coef">' + esc(pm.attrs.coef || '') + '</div>' +
             repl.map(function (r) { return '<div class="coef">' + esc(r.attrs.coef || '') + '</div>'; }).join('');

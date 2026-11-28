@@ -11,6 +11,7 @@
  *   { type: 'loaded', ref, title, applicability, nature, kind }
  *   { type: 'openDoc', ref }      – a link to another document was tapped
  *   { type: 'error', ref, message }
+ *   { type: 'openUrl', url }      – open a shop search in the browser
  */
 (function () {
   'use strict';
@@ -105,7 +106,7 @@
     v.className = 'open';
   }
 
-  function highlight(rep) {
+  function highlight(rep, noScroll) {
     var rows = document.querySelectorAll('.sb-partlist tr');
     var first = null;
     Array.prototype.forEach.call(rows, function (tr) {
@@ -113,11 +114,123 @@
       tr.classList.toggle('sb-hl', on);
       if (on && !first) first = tr;
     });
-    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (first && !noScroll) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+
+  // ------------------------------------------------- part numbers and shops --
+  var SHOPS = [
+    { name: 'eBay UK', url: function (pn) { return 'https://www.ebay.co.uk/sch/i.html?_nkw=' + encodeURIComponent(pn); } },
+    { name: 'Google', url: function (pn) { return 'https://www.google.com/search?q=' + encodeURIComponent('Citroën ' + pn); } },
+    { name: 'Autodoc', url: function (pn) { return 'https://www.autodoc.co.uk/search?keyword=' + encodeURIComponent(pn); } },
+    { name: 'Euro Car Parts', url: function (pn) { return 'https://www.google.com/search?q=' + encodeURIComponent('site:eurocarparts.com ' + pn); } },
+  ];
+
+  function openUrl(url) {
+    if (window.SBNative || (window.chrome && window.chrome.webview) || (window.parent && window.parent !== window)) post({ type: 'openUrl', url: url });
+    else window.open(url, '_blank', 'noopener');
+  }
+
+  var toastTimer = null;
+  function toast(text) {
+    var t = document.getElementById('sb-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'sb-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = text;
+    t.className = 'show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 1800);
+  }
+
+  function copy(text) {
+    var done = function () { toast('Copied ' + text); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Couldn’t copy'); }
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  /** The parts behind one diagram number: name, part numbers and quantity, from the list rows. */
+  function partsFor(rep) {
+    var out = [];
+    var lastName = '';
+    Array.prototype.forEach.call(document.querySelectorAll('.sb-partlist tr[data-repere="' + rep.replace(/"/g, '') + '"]'), function (tr) {
+      var desi = tr.querySelector('.coldesi .desi');
+      var name = desi ? desi.textContent.trim() : '';
+      if (name) lastName = name;
+      var pns = Array.prototype.map.call(tr.querySelectorAll('[data-pn]'), function (el) {
+        return { pn: el.getAttribute('data-pn'), shown: el.textContent.replace(/^RP\s*/, '').trim(), replacement: el.classList.contains('prremp') };
+      });
+      if (!pns.length) return;
+      var coef = tr.querySelector('.coef');
+      var details = ['.cote', '.descomp', '.microappl'].map(function (q) { var el = tr.querySelector(q); return el ? el.textContent.trim() : ''; })
+        .filter(Boolean).join(' ').replace(/\s+/g, ' ');
+      out.push({ name: name || lastName, pns: pns, qty: coef ? coef.textContent.trim() : '', details: details });
+    });
+    return out;
+  }
+
+  function closeCard() {
+    var c = document.getElementById('sb-card');
+    if (c) c.remove();
+  }
+
+  function showCard(rep, x, y) {
+    closeCard();
+    var parts = partsFor(rep);
+    var card = document.createElement('div');
+    card.id = 'sb-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', 'Part ' + rep);
+    var html = '<button type="button" class="sb-card-close" aria-label="Close">✕</button><div class="sb-card-rep">' + esc(rep) + '</div>';
+    if (!parts.length) html += '<div class="sb-card-empty">No part listed for this number on this version.</div>';
+    parts.forEach(function (p) {
+      html += '<div class="sb-card-part"><div class="sb-card-name">' + esc(p.name || 'Part') + (p.qty ? ' <span class="sb-card-qty">× ' + esc(p.qty) + '</span>' : '') + '</div>' +
+        (p.details ? '<div class="sb-card-details">' + esc(p.details) + '</div>' : '');
+      p.pns.forEach(function (n) {
+        html += '<div class="sb-card-pn"><span class="sb-card-num" data-pn="' + esc(n.pn) + '" title="Click to copy">' + (n.replacement ? '<em>Replaced by</em> ' : '') + esc(n.shown) + '</span>' +
+          '<button type="button" class="sb-btn" data-copy="' + esc(n.pn) + '">Copy</button></div>' +
+          '<div class="sb-card-shops">' + SHOPS.map(function (s, i) {
+            return '<button type="button" class="sb-btn sb-shop" data-shop="' + i + '" data-for="' + esc(n.pn) + '">' + esc(s.name) + '</button>';
+          }).join('') + '</div>';
+      });
+      html += '</div>';
+    });
+    card.innerHTML = html;
+    document.body.appendChild(card);
+    // Place it beside the click, kept inside the window.
+    var w = card.offsetWidth, hgt = card.offsetHeight;
+    var left = Math.min(Math.max(8, x + 12), window.innerWidth - w - 8);
+    var top = y + 12 + hgt > window.innerHeight ? Math.max(8, y - hgt - 12) : y + 12;
+    card.style.left = left + window.scrollX + 'px';
+    card.style.top = top + window.scrollY + 'px';
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   document.addEventListener('click', function (e) {
     var t = e.target;
+    // the pop-up card's own buttons
+    var inCard = t.closest && t.closest('#sb-card');
+    if (inCard) {
+      if (t.classList.contains('sb-card-close')) closeCard();
+      else if (t.getAttribute('data-copy')) copy(t.getAttribute('data-copy'));
+      else if (t.getAttribute('data-shop') != null) openUrl(SHOPS[Number(t.getAttribute('data-shop'))].url(t.getAttribute('data-for')));
+      else if (t.closest('[data-pn]')) copy(t.closest('[data-pn]').getAttribute('data-pn'));
+      return;
+    }
+    closeCard();
+    // a part number in the list: copy it
+    var pnEl = t.closest && t.closest('.sb-partlist [data-pn]');
+    if (pnEl) {
+      copy(pnEl.getAttribute('data-pn'));
+      var r = pnEl.closest('tr[data-repere]');
+      if (r) highlight(r.getAttribute('data-repere'));
+      return;
+    }
     var viewer = t.closest && t.closest('#sb-viewer');
     if (viewer) {
       if (t.tagName === 'BUTTON') viewer.className = '';
@@ -130,14 +243,19 @@
     var link = t.closest && t.closest('a[data-docref]');
     if (link) { e.preventDefault(); post({ type: 'openDoc', ref: link.getAttribute('data-docref') }); return; }
     var area = t.closest && t.closest('area[data-repere]');
-    if (area) { e.preventDefault(); highlight(area.getAttribute('data-repere')); return; }
+    if (area) {
+      e.preventDefault();
+      highlight(area.getAttribute('data-repere'), true); // the card shows the part, so stay on the picture
+      showCard(area.getAttribute('data-repere'), e.clientX, e.clientY);
+      return;
+    }
     if (t.id === 'idImage') { openViewer(t.src); return; }
     var row = t.closest && t.closest('.sb-partlist tr[data-repere]');
     if (row) highlight(row.getAttribute('data-repere'));
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.getElementById('sb-viewer').className = '';
+    if (e.key === 'Escape') { document.getElementById('sb-viewer').className = ''; closeCard(); }
   });
 
   window.SB = { show: show };

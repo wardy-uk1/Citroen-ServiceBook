@@ -15,6 +15,7 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 - **Offline downloads**: download a whole model (documents, diagrams, labour times) so it works with no signal and keeps working even if the online backup disappears.
 - **Search** your car's documents (titles and full text), grouped into parts, repair procedures and labour times. Works offline once the model is downloaded.
 - **Print / save as PDF** from any document.
+- **Parts diagrams**: tap a number for a card with the part's name, number and quantity, **Copy**, and a search on eBay UK, Google, Autodoc or Euro Car Parts. Tap any part number in the list to copy it.
 - Tablet layout: the systems list and documents sit side by side.
 - **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (Log this job on any document), with a reminder when the next service is due.
 - **Back up / restore** My garage and service history to a file (⋮ menu).
@@ -29,7 +30,8 @@ The app is in [`android/`](android). GitHub Actions builds it and publishes a re
 - **Search by VIN**, or pick your model and version.
 - Three panes: systems, documents, and the open document (parts diagrams with clickable part numbers, repair procedures, labour times).
 - **My garage**: your saved cars.
-- **Print**, or **save any document as a PDF**.
+- **Print** (with a page preview), or **save any document as a PDF**.
+- **Parts diagrams**: click a number for a card with the part's name, number and quantity, **Copy**, and a search on eBay UK, Google, Autodoc or Euro Car Parts. Click any part number in the list to copy it.
 - **Offline downloads**: keep whole models on your PC (Offline downloads on the home screen, or the button on any car), to use with no internet.
 - **Search** each car's documents (titles and full text, typo-tolerant), online or offline.
 - **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (**Log this job** on any document), with a Windows notification two weeks before the next service and on the day.

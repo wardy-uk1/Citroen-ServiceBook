@@ -349,6 +349,7 @@ function carScreen(ldp, key) {
     if (m.type === 'ready') { frameReady = true; if (pendingShow) { frame.contentWindow.SB.show(pendingShow); pendingShow = null; } }
     else if (m.type === 'loaded') { loadedDoc = { ref: m.ref, title: m.title, nature: m.nature }; drawDocHead(); }
     else if (m.type === 'openDoc' && m.ref) nav({ doc: m.ref });
+    else if (m.type === 'openUrl' && /^https:\/\//.test(m.url || '')) host.openExternal(m.url); // shop search, in the browser
     else if (m.type === 'error') { loadedDoc = { ref: m.ref, title: 'Not available' }; drawDocHead(); }
   };
   window.addEventListener('message', onMessage);

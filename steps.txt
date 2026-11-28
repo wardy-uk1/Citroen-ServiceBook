@@ -1,0 +1,24 @@
+[01-home] Find your car by VIN | It’s on your V5C logbook, at the bottom of the windscreen and on the door pillar. | VIN | Scan VIN with camera | Find my car | Scan | Private vehicles | AX | SAXO | C-ZERO | C1 | C2 | DS3 | C3 | C3 II | C3 (A51) | C3 PLURIEL | C3 PICASSO | NEMO PRIVATE VEHICLE | Citroën ServiceBook | Offline downloads
+tapped VIN box
+tapped 'Find my car'
+[02-vin] Citroën | Model year 2014 | C4 PICASSO (B78) | 1.6 HDi (DV6C) | Nearly there – the VIN doesn’t say which of these it is: | Save to My garage | C4 Picasso – 5 seats | FAMILY SALOON · 1.6 HDi (DV6C) | Open | Grand C4 Picasso – 7 seats | ESTATE - LEISURE · 1.6 HDi (DV6C) | VF73A9HC8EJ825012 | Back | Your car
+tapped '5 seats'
+[03-variant] Mechanical | Engine | Gearbox assembly | Transmission | Suspension assembly | Steering | Braking | Bodywork | Front section | Rear section | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C)
+screen 320x640
+[03b-scrolled-bottom] Engine electricity | Electrical harnesses | Lighting - signalling | Driver information | Washing and wiping | Protections and doors | Instruments and controls | Driving assistance | Comfort and convenience | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C)
+tapped 'Engine'
+[04-engine-open] Mechanical | Engine | Engine assembly | Parts 4 · Repair procedures 9 · Invoicing times 11 | Engine block | Parts 1 | Crankshaft | Parts 3 · Repair procedures 3 · Invoicing times 4 | Cylinder head | Parts 2 · Repair procedures 6 · Invoicing times 9 | Timing gear | Parts 2 · Repair procedures 5 · Invoicing times 12 | Lubrication | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C)
+tapped 'Engine assembly'
+[05-doclist] Parts (4) | Repair procedures (9) | Invoicing times (11) | ENGINE COVER | 0570 01 002260A | ENGINE | 0570 01 002060A | FIXING POWER UNIT | 0570 01 348060A | 0570 01 348055A | Back | Engine assembly | C4 PICASSO (B78)
+tapped first document
+[06-document] Back | ENGINE COVER | C4 PICASSO (B78) | Print or save as PDF
+[07-back] Parts (4) | Repair procedures (9) | Invoicing times (11) | ENGINE COVER | 0570 01 002260A | ENGINE | 0570 01 002060A | FIXING POWER UNIT | 0570 01 348060A | 0570 01 348055A | Back | Engine assembly | C4 PICASSO (B78)
+[08-home-again] Find your car by VIN | It’s on your V5C logbook, at the bottom of the windscreen and on the door pillar. | VIN | Scan VIN with camera | Find my car | Scan | My garage | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C) · 2014 | VF73A9HC8EJ825012 | More | Private vehicles | AX | SAXO | C-ZERO | C1 | C2 | DS3 | Citroën ServiceBook | Offline downloads
+tapped 'Offline downloads'
+[09-downloads] Download a model to keep its documents, diagrams and labour times on this device. It then works with no signal, and keeps working even if the online backup ever disappears. Downloads come straight from GitHub; use Wi-Fi, as most models are 50–150 MB. | Your cars | C4 PICASSO (B78) | About 103 MB · 2101 documents | Download | All models | AX | About 82 MB · 2935 documents | BERLINGO | About 150 MB · 3837 documents | Back | Offline downloads | 1 MB used · 5.0 GB free
+tapped 'Scan VIN with camera'
+[10-scan] Allow ServiceBook to take pictures and record video? | While using the app | Only this time | Don’t allow
+finished without crash
+---- app warnings/errors ----
+11-28 10:09:20.621   519  1771 W InputManager-JNI: Input channel object 'e5d9f97 dev.vantara.servicebook/dev.vantara.servicebook.MainActivity (client)' was disposed without first being removed with the input manager!
+11-28 10:09:20.834   519  1895 W InputManager-JNI: Input channel object '8a78f15 Splash Screen dev.vantara.servicebook (client)' was disposed without first being removed with the input manager!

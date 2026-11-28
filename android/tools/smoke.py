@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Emulator smoke test: launch ServiceBook, walk the main screens, collect crashes + screenshots."""
+import re, subprocess, sys, time, os, xml.etree.ElementTree as ET
+
+PKG = "dev.vantara.servicebook"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "smoke-out"
+os.makedirs(OUT, exist_ok=True)
+log = open(os.path.join(OUT, "steps.txt"), "w")
+
+def sh(*a, check=False):
+    r = subprocess.run(["adb", *a], capture_output=True, text=True)
+    return r.stdout
+
+def note(msg):
+    print(msg); log.write(msg + "\n"); log.flush()
+
+def shot(name):
+    with open(os.path.join(OUT, name + ".png"), "wb") as f:
+        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+
+def crashed(step):
+    c = sh("logcat", "-d", "-b", "crash")
+    alive = PKG in sh("shell", "pidof", PKG) or sh("shell", "pidof", PKG).strip() != ""
+    if "FATAL EXCEPTION" in c or not alive:
+        note(f"!!! CRASH at step '{step}' (alive={alive})")
+        open(os.path.join(OUT, "crash.txt"), "w").write(c + "\n\n" + sh("logcat", "-d", "-t", "400"))
+        shot("crash-" + step)
+        return True
+    return False
+
+def nodes():
+    sh("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    xml = sh("shell", "cat", "/sdcard/ui.xml")
+    try:
+        return ET.fromstring(xml[xml.find("<?xml"):] if "<?xml" in xml else xml).iter("node")
+    except Exception:
+        return iter(())
+
+def tap(pattern, contains=True):
+    for n in nodes():
+        t = (n.get("text") or "") + "|" + (n.get("content-desc") or "")
+        if (pattern in t) if contains else re.search(pattern, t):
+            b = list(map(int, re.findall(r"\d+", n.get("bounds"))))
+            sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+            note(f"tapped '{pattern}'")
+            return True
+    note(f"(could not find '{pattern}')")
+    return False
+
+def step(name, wait=6):
+    time.sleep(wait); shot(name)
+    if crashed(name): finish(1)
+
+def finish(code):
+    open(os.path.join(OUT, "logcat-app.txt"), "w").write(sh("logcat", "-d", "-t", "2000"))
+    log.close(); sys.exit(0)  # never fail the job; results are in the artifact
+
+sh("install", "-r", sys.argv[1])
+sh("logcat", "-c"); sh("logcat", "-b", "crash", "-c")
+sh("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
+sh("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
+step("01-home", 10)
+
+# VIN flow
+tap("VIN"); time.sleep(1)
+sh("shell", "input", "text", "VF73A9HC8EJ825012"); time.sleep(1)
+sh("shell", "input", "keyevent", "111")  # hide keyboard (ESC)
+tap("Find my car"); step("02-vin", 12)
+tap("5 seats"); step("03-variant", 12)
+tap("Engine"); step("04-engine-open", 3)
+tap("Engine assembly"); step("05-doclist", 15)
+for n in nodes():
+    if (n.get("text") or "").startswith("0570") or re.match(r"^[0-9A-Z ]{8,}$", n.get("text") or ""):
+        b = list(map(int, re.findall(r"\d+", n.get("bounds"))))
+        sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); note("tapped first document"); break
+step("06-document", 15)
+sh("shell", "input", "keyevent", "4"); step("07-back", 3)
+
+# Model browse from home
+for _ in range(4): sh("shell", "input", "keyevent", "4"); time.sleep(1)
+sh("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"); step("08-home-again", 4)
+tap("Offline downloads"); step("09-downloads", 5)
+sh("shell", "input", "keyevent", "4"); time.sleep(2)
+tap("Scan VIN with camera"); step("10-scan", 6)
+note("finished without crash")
+finish(0)

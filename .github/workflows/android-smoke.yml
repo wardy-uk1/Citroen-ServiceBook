@@ -1,0 +1,38 @@
+name: Android smoke test
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Android app"]
+    types: [completed]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Get latest APK
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG=$(gh api repos/${{ github.repository }}/releases -q '[.[]|select(.tag_name|startswith("android-v"))][0].tag_name')
+          gh release download "$TAG" -R ${{ github.repository }} -p '*.apk' -D apk
+          ls -la apk
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          script: python3 android/tools/smoke.py "$(ls apk/*.apk | head -1)" smoke-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-results
+          path: smoke-out

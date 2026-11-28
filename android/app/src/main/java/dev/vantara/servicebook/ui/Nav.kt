@@ -22,6 +22,8 @@ object Routes {
     fun docs(ldp: String, key: String, fct: String) = "docs/$ldp/${Keys.toFile(key)}/$fct"
     fun search(ldp: String, key: String) = "search/$ldp/${Keys.toFile(key)}"
     fun doc(ldp: String, key: String, ref: String) = "doc/$ldp/${Keys.toFile(key)}/${Uri.encode(ref)}"
+    fun history(vin: String) = "history/${Uri.encode(vin)}"
+    fun service(vin: String, id: String) = "service/${Uri.encode(vin)}/${Uri.encode(id)}"
 }
 
 @Composable
@@ -55,6 +57,11 @@ private fun Graph(nav: NavHostController) {
         composable("search/{ldp}/{key}") {
             val a = it.arguments!!
             SearchScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!))
+        }
+        composable("history/{vin}") { ServiceHistoryScreen(nav, Uri.decode(it.arguments?.getString("vin") ?: "")) }
+        composable("service/{vin}/{id}") {
+            val a = it.arguments!!
+            ServiceEditScreen(nav, Uri.decode(a.getString("vin")!!), Uri.decode(a.getString("id")!!))
         }
         composable("doc/{ldp}/{key}/{ref}") {
             val a = it.arguments!!

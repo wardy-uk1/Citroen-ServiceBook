@@ -21,31 +21,41 @@ class Garage(context: Context) {
     private val _cars = MutableStateFlow(load())
     val cars: StateFlow<List<Car>> = _cars
 
-    private fun load(): List<Car> {
-        val arr = JSONArray(prefs.getString("cars", "[]"))
-        return (0 until arr.length()).map {
-            val o = arr.getJSONObject(it)
-            Car(
-                o.optString("vin"), o.optString("name"), o.optString("ldp"), o.optString("variantKey"),
-                o.optString("variantLabel"), if (o.has("year")) o.optInt("year") else null,
-            )
-        }
-    }
+    private fun load(): List<Car> = fromJson(JSONArray(prefs.getString("cars", "[]")))
 
     private fun save(list: List<Car>) {
-        val arr = JSONArray()
-        list.forEach { c ->
-            arr.put(JSONObject().apply {
-                put("vin", c.vin); put("name", c.name); put("ldp", c.ldp); put("variantKey", c.variantKey)
-                put("variantLabel", c.variantLabel); c.year?.let { put("year", it) }
-            })
-        }
-        prefs.edit().putString("cars", arr.toString()).apply()
+        prefs.edit().putString("cars", toJson(list).toString()).apply()
         _cars.value = list
+    }
+
+    /** Adds or updates (by VIN) every car in [list]; returns how many were new. */
+    fun merge(list: List<Car>): Int {
+        val known = _cars.value.map { it.vin }.toSet()
+        save(_cars.value.filterNot { c -> list.any { it.vin == c.vin } } + list)
+        return list.count { it.vin !in known }
     }
 
     /** Adds the car, or updates it if that VIN is already saved. */
     fun put(car: Car) = save(_cars.value.filterNot { it.vin == car.vin } + car)
     fun rename(vin: String, name: String) = save(_cars.value.map { if (it.vin == vin) it.copy(name = name) else it })
     fun remove(vin: String) = save(_cars.value.filterNot { it.vin == vin })
+
+    companion object {
+        fun toJson(list: List<Car>) = JSONArray().apply {
+            list.forEach { c ->
+                put(JSONObject().apply {
+                    put("vin", c.vin); put("name", c.name); put("ldp", c.ldp); put("variantKey", c.variantKey)
+                    put("variantLabel", c.variantLabel); c.year?.let { put("year", it) }
+                })
+            }
+        }
+
+        fun fromJson(arr: JSONArray): List<Car> = (0 until arr.length()).map {
+            val o = arr.getJSONObject(it)
+            Car(
+                o.optString("vin"), o.optString("name"), o.optString("ldp"), o.optString("variantKey"),
+                o.optString("variantLabel"), if (o.has("year")) o.optInt("year") else null,
+            )
+        }.filter { it.vin.isNotBlank() }
+    }
 }

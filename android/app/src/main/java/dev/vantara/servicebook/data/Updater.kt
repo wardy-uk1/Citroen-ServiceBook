@@ -21,7 +21,18 @@ import java.io.IOException
  */
 class Updater(private val context: Context, private val net: Net) {
 
-    data class Release(val version: String, val notes: String, val apkUrl: String, val size: Long, val page: String)
+    data class Release(val version: String, val notes: String, val apkUrl: String, val size: Long, val page: String) {
+        /** The bullet points under "What's new" in the release notes. */
+        val whatsNew: List<String>
+            get() = notes.lineSequence()
+                .dropWhile { !it.trim().startsWith("### What") }.drop(1)
+                .takeWhile { !it.trim().startsWith("---") && !it.trim().startsWith("#") }
+                .map { it.trim() }
+                .filter { it.startsWith("- ") || it.startsWith("* ") }
+                .map { it.drop(2).trim() }
+                .filter { it.isNotEmpty() }
+                .toList()
+    }
 
     sealed interface State {
         data object Idle : State

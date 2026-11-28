@@ -114,6 +114,19 @@ class Library(private val data: DataSource, private val catalog: Catalog) {
     private val dictLock = Mutex()
     private val infos = HashMap<String, ModelInfo>()
     private val summaries = LruCache<String, DocSummary>(3000)
+    private val indexes = LruCache<String, SearchIndex>(1)
+    private val indexLock = Mutex()
+
+    /** The model's search index (loaded once, ~2 MB). */
+    suspend fun searchIndex(ldp: String): SearchIndex = indexLock.withLock {
+        indexes.get(ldp) ?: withContext(Dispatchers.Default) {
+            SearchIndex.parse(JSONObject(data.text(repoOf(ldp), "search/en_GB/$ldp.json")))
+        }.also { indexes.put(ldp, it) }
+    }
+
+    /** Label for a document type ("Parts", "Repair procedures", "Labour times"…). */
+    suspend fun typeLabel(ldp: String, typDoc: String): String =
+        dict(ldp).get(Dict.UI, "LIBTYPDOC$typDoc") ?: when (typDoc) { "1" -> "Parts"; "2" -> "Repair procedures"; "6" -> "Labour times"; else -> "Documents" }
 
     private fun repoOf(ldp: String) = catalog.byLdp(ldp)?.repo ?: error("Unknown model $ldp")
 

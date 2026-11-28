@@ -13,6 +13,7 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 - **Search by VIN** (typed in, or **scanned with the camera**). Text is read on the phone; no pictures are sent anywhere.
 - **My garage**: save your cars, rename them, open them with one tap.
 - **Offline downloads**: download a whole model (documents, diagrams, labour times) so it works with no signal and keeps working even if the online backup disappears.
+- **Search** your car's documents (titles and full text), grouped into parts, repair procedures and labour times. Works offline once the model is downloaded.
 - **Print / save as PDF** from any document.
 - Tablet layout: the systems list and documents sit side by side.
 

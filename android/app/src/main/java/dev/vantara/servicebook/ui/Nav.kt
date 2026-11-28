@@ -20,6 +20,7 @@ object Routes {
     fun model(ldp: String) = "model/$ldp"
     fun variant(ldp: String, key: String) = "variant/$ldp/${Keys.toFile(key)}"
     fun docs(ldp: String, key: String, fct: String) = "docs/$ldp/${Keys.toFile(key)}/$fct"
+    fun search(ldp: String, key: String) = "search/$ldp/${Keys.toFile(key)}"
     fun doc(ldp: String, key: String, ref: String) = "doc/$ldp/${Keys.toFile(key)}/${Uri.encode(ref)}"
 }
 
@@ -50,6 +51,10 @@ private fun Graph(nav: NavHostController) {
         composable("docs/{ldp}/{key}/{fct}") {
             val a = it.arguments!!
             DocListScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!), a.getString("fct")!!)
+        }
+        composable("search/{ldp}/{key}") {
+            val a = it.arguments!!
+            SearchScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!))
         }
         composable("doc/{ldp}/{key}/{ref}") {
             val a = it.arguments!!

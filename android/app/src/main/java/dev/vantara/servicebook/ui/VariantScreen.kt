@@ -17,6 +17,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -51,7 +53,11 @@ fun VariantScreen(nav: NavHostController, ldp: String, key: String) {
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     val title = (state as? Load.Ok)?.value?.label
 
-    Scaffold(topBar = { Bar(model?.name ?: ldp, title, onBack = { nav.popBackStack() }) }) { pad ->
+    Scaffold(topBar = {
+        Bar(model?.name ?: ldp, title, onBack = { nav.popBackStack() }) {
+            IconButton(onClick = { nav.navigate(Routes.search(ldp, key)) }) { Icon(Icons.Filled.Search, "Search this car") }
+        }
+    }) { pad ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(pad)) {
             val wide = maxWidth >= 840.dp
             LoadBox(state) { data ->

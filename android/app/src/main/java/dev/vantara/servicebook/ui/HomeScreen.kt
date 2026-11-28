@@ -279,6 +279,12 @@ private fun UpdateCard(
                         "You have ${app.updater.currentVersion}." + (if (r.size > 0) " Download size ${mb(r.size)}." else ""),
                         style = MaterialTheme.typography.bodySmall,
                     )
+                    val news = r.whatsNew
+                    if (news.isNotEmpty()) {
+                        Text("What’s new", style = MaterialTheme.typography.labelLarge)
+                        news.take(6).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+                        if (news.size > 6) Text("…and ${news.size - 6} more", style = MaterialTheme.typography.bodySmall)
+                    }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { onDownload(r) }) { Text("Update") }
                         TextButton(onClick = onDismiss) { Text("Later") }

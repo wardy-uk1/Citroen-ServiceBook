@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history and tags, for the release notes
 
       - uses: actions/setup-java@v4
         with:
@@ -71,6 +73,24 @@ jobs:
           name: ServiceBook-android-${{ steps.apk.outputs.version }}
           path: out/*.apk
 
+      - name: Release notes
+        run: |
+          # "What's new" = the subject line of every commit since the previous Android release.
+          PREV=$(git tag --list 'android-v*' --sort=-v:refname | grep -vx "android-v${{ steps.apk.outputs.version }}" | head -1)
+          if [ -n "$PREV" ]; then RANGE="$PREV..HEAD"; else RANGE="-n 10 HEAD"; fi
+          {
+            echo "### What's new"
+            git log $RANGE --no-merges --pretty='- %s' -- android shared data .github/workflows/android.yml \
+              | sed -E 's/^- Android [0-9.]+: (.)/- \u\1/' || true
+            echo
+            echo "---"
+            echo
+            echo "**ServiceBook for Android** – phone and tablet. If you already have it, the app offers this update itself (⋮ → Check for updates)."
+            echo
+            echo "Otherwise download the \`.apk\` below on your phone and open it to install (allow \"install unknown apps\" for your browser if asked)."
+          } > notes.md
+          cat notes.md
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -78,12 +98,4 @@ jobs:
           name: ServiceBook for Android ${{ steps.apk.outputs.version }}
           files: out/*.apk
           make_latest: true
-          body: |
-            **ServiceBook for Android** – phone and tablet.
-
-            Download the `.apk` below on your phone and open it to install (allow "install unknown apps" for your browser if asked).
-
-            - Search by VIN, or scan it with the camera
-            - My garage for your saved cars
-            - Offline downloads per model
-            - Print or save any document as PDF
+          body_path: notes.md

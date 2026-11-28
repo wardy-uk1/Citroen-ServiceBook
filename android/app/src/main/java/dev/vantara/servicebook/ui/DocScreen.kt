@@ -148,6 +148,14 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String) {
                     subtitle = listOf(m.optString("nature"), model?.name ?: "").filter { it.isNotBlank() }.joinToString(" · ")
                 }
                 "openDoc" -> m.optString("ref").takeIf { it.isNotBlank() }?.let { nav.navigate(Routes.doc(ldp, key, it)) }
+                // a shop search for a part number, in the phone's browser
+                "openUrl" -> m.optString("url").takeIf { it.startsWith("https://") }?.let { url ->
+                    try {
+                        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                    } catch (e: Exception) {
+                        android.widget.Toast.makeText(context, "No browser found to open the search.", android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }
                 "error" -> title = "Not available"
             }
         }

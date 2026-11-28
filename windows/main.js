@@ -81,15 +81,8 @@ ipcMain.handle('store:set', (_e, name, value) => {
 });
 
 // ---------------------------------------------------------------- documents --
-ipcMain.handle('doc:pdf', async (e, o) => {
-  const win = BrowserWindow.fromWebContents(e.sender);
-  const safe = String(o.title || o.ref).replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 100) || 'document';
-  const res = await dialog.showSaveDialog(win, {
-    title: 'Save as PDF', defaultPath: path.join(app.getPath('documents'), `${safe}.pdf`),
-    filters: [{ name: 'PDF', extensions: ['pdf'] }],
-  });
-  if (res.canceled || !res.filePath) return null;
-  // Render the document on its own, in light colours, into an invisible window and print that.
+/** The document on its own, in light colours, as an A4 PDF (rendered in an invisible window). */
+async function renderPdf(o) {
   const off = new BrowserWindow({ show: false, width: 900, height: 1200 });
   try {
     const q = new URLSearchParams({ base: o.base, ldp: o.ldp, variant: o.variant || '', ref: o.ref, theme: 'light', lang: 'en_GB' });
@@ -101,13 +94,43 @@ ipcMain.handle('doc:pdf', async (e, o) => {
     })`);
     const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('The document took too long to load.')), 60000));
     await Promise.race([ready, timeout]);
-    const pdf = await off.webContents.printToPDF({ printBackground: true, pageSize: 'A4' });
-    fs.writeFileSync(res.filePath, pdf);
-    shell.showItemInFolder(res.filePath);
-    return res.filePath;
+    return await off.webContents.printToPDF({ printBackground: true, pageSize: 'A4' });
   } finally {
     off.destroy();
   }
+}
+const safeName = (o) => String(o.title || o.ref).replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 100) || 'document';
+
+ipcMain.handle('doc:pdf', async (e, o) => {
+  const res = await dialog.showSaveDialog(BrowserWindow.fromWebContents(e.sender), {
+    title: 'Save as PDF', defaultPath: path.join(app.getPath('documents'), `${safeName(o)}.pdf`),
+    filters: [{ name: 'PDF', extensions: ['pdf'] }],
+  });
+  if (res.canceled || !res.filePath) return null;
+  fs.writeFileSync(res.filePath, await renderPdf(o));
+  shell.showItemInFolder(res.filePath);
+  return res.filePath;
+});
+
+// Printing straight from the page gives Windows' dialog with no preview (and the screen's dark
+// colours). Instead show the exact A4 pages in a preview window, printed from its own toolbar.
+ipcMain.handle('doc:print', async (e, o) => {
+  const pdf = await renderPdf(o);
+  const dir = path.join(app.getPath('temp'), 'ServiceBook-print');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `${safeName(o)}-${Date.now()}.pdf`);
+  fs.writeFileSync(file, pdf);
+  const parent = BrowserWindow.fromWebContents(e.sender);
+  const preview = new BrowserWindow({
+    parent, width: 980, height: Math.min(1100, parent ? parent.getBounds().height : 1000),
+    title: `Print preview – ${o.title || o.ref}`, autoHideMenuBar: true, backgroundColor: '#525659',
+    icon: path.join(__dirname, 'build', 'icon.png'),
+    webPreferences: { plugins: true, contextIsolation: true, sandbox: true },
+  });
+  preview.on('page-title-updated', (ev) => ev.preventDefault());
+  preview.on('closed', () => fs.rmSync(file, { force: true }));
+  await preview.loadURL(require('url').pathToFileURL(file).href);
+  return true;
 });
 
 // ------------------------------------------------------------ offline packs --

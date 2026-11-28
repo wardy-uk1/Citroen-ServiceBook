@@ -110,6 +110,49 @@ async function servePack(dir) {
     await win.waitForTimeout(1500);
     await shot('4-document');
 
+    step('click a number on the diagram: part card, copy, shop search');
+    const docFrame = win.frameLocator('.doc-frame');
+    const spot = await docFrame.locator('body').evaluate(() => {
+      const a = document.querySelector('map[name="hotspots"] area');
+      if (!a) return null;
+      const c = a.getAttribute('coords').split(',').map(Number);
+      const shape = a.getAttribute('shape');
+      let x, y;
+      if (shape === 'circle') { [x, y] = c; } else if (shape === 'rect') { x = (c[0] + c[2]) / 2; y = (c[1] + c[3]) / 2; }
+      else { const xs = c.filter((_, i) => i % 2 === 0); const ys = c.filter((_, i) => i % 2 === 1); x = xs.reduce((p, q) => p + q) / xs.length; y = ys.reduce((p, q) => p + q) / ys.length; }
+      return { x, y, rep: a.getAttribute('data-repere') };
+    });
+    if (!spot) throw new Error('This document has no clickable diagram numbers');
+    await docFrame.locator('#idImage').click({ position: { x: spot.x, y: spot.y } });
+    await docFrame.locator('#sb-card').waitFor();
+    const cardText = (await docFrame.locator('#sb-card').innerText()).replace(/\s+/g, ' ');
+    console.log(`  number ${spot.rep} → ${cardText.slice(0, 90)}`);
+    await win.waitForTimeout(300);
+    await shot('4a-part-card');
+    await app.evaluate(({ shell }) => { global.__opened = []; shell.openExternal = async (u) => { global.__opened.push(u); }; });
+    const firstPn = await docFrame.locator('#sb-card [data-copy]').first().getAttribute('data-copy');
+    await docFrame.locator('#sb-card [data-copy]').first().click();
+    await docFrame.locator('#sb-toast.show').waitFor();
+    const clip = await app.evaluate(({ clipboard }) => clipboard.readText());
+    if (clip !== firstPn) throw new Error(`Clipboard has "${clip}", expected "${firstPn}"`);
+    await docFrame.locator('#sb-card .sb-shop:has-text("eBay")').first().click();
+    await win.waitForTimeout(500);
+    const opened = await app.evaluate(() => global.__opened);
+    if (!opened.length || !opened[0].startsWith('https://www.ebay.co.uk/') || !opened[0].includes(firstPn)) throw new Error(`eBay search not opened: ${JSON.stringify(opened)}`);
+    console.log(`  copied ${clip}; eBay search → ${opened[0]}`);
+    await win.keyboard.press('Escape');
+    await docFrame.locator('body').press('Escape');
+
+    step('click a part number in the list to copy it');
+    await app.evaluate(({ clipboard }) => clipboard.writeText(''));
+    const listPn = docFrame.locator('.sb-partlist [data-pn]').nth(1);
+    const want = await listPn.getAttribute('data-pn');
+    await listPn.click();
+    await win.waitForTimeout(400);
+    const clip2 = await app.evaluate(({ clipboard }) => clipboard.readText());
+    if (clip2 !== want) throw new Error(`Clipboard has "${clip2}", expected "${want}"`);
+    console.log(`  copied ${clip2}`);
+
     step('save the document as a PDF');
     const pdfPath = path.join(out, 'document.pdf');
     fs.rmSync(pdfPath, { force: true });
@@ -123,6 +166,22 @@ async function servePack(dir) {
     const head = fs.readFileSync(pdfPath).subarray(0, 5).toString();
     console.log(`  PDF: ${fs.statSync(pdfPath).size} bytes, starts ${head}`);
     if (head !== '%PDF-') throw new Error('Not a PDF');
+
+    step('print opens a preview of the pages');
+    await win.click('button[title="Print"]');
+    let preview = null;
+    for (let i = 0; i < 180 && !preview; i++) {
+      preview = app.windows().find((w) => /\.pdf$/.test(w.url())) || null;
+      if (!preview) await win.waitForTimeout(500);
+    }
+    if (!preview) throw new Error('Print preview window did not open');
+    await win.waitForTimeout(3000);
+    const pv = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((w) => ({ url: w.webContents.getURL(), title: w.getTitle(), visible: w.isVisible() })));
+    const p = pv.find((w) => /\.pdf$/.test(w.url));
+    if (!p || !p.visible) throw new Error(`No print preview window: ${JSON.stringify(pv)}`);
+    console.log(`  preview: "${p.title}"`);
+    await preview.screenshot({ path: path.join(out, '4b-print-preview.png') });
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().filter((w) => /\.pdf$/.test(w.webContents.getURL())).forEach((w) => w.close()));
 
     step('My garage has the car');
     await win.evaluate(() => { location.hash = '#/'; });

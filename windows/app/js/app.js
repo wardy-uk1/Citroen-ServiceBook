@@ -349,6 +349,7 @@ function carScreen(ldp, key) {
     if (m.type === 'ready') { frameReady = true; if (pendingShow) { frame.contentWindow.SB.show(pendingShow); pendingShow = null; } }
     else if (m.type === 'loaded') { loadedDoc = { ref: m.ref, title: m.title, nature: m.nature }; drawDocHead(); }
     else if (m.type === 'openDoc' && m.ref) nav({ doc: m.ref });
+    else if (m.type === 'openUrl' && /^https:\/\//.test(m.url || '')) host.openExternal(m.url); // shop search, in the browser
     else if (m.type === 'error') { loadedDoc = { ref: m.ref, title: 'Not available' }; drawDocHead(); }
   };
   window.addEventListener('message', onMessage);
@@ -373,7 +374,11 @@ function carScreen(ldp, key) {
         jobDraft = { ldp, variantKey: key, ref, title: (loadedDoc && loadedDoc.title) || ref };
         go(`job/${encodeURIComponent(logCar.vin)}/new`);
       } }, icon('wrench'), 'Log this job') : null,
-      iconButton('print', 'Print', () => frame.contentWindow.print()),
+      iconButton('print', 'Print', async () => {
+        toast('Preparing the print preview…', 2500);
+        try { await host.printDoc({ base: dataBase(model.repo), ldp, variant: key, ref, title: loadedDoc && loadedDoc.title }); }
+        catch (e) { toast(`Couldn’t print: ${e.message}`); }
+      }),
       iconButton('pdf', 'Save as PDF', async () => {
         toast('Making the PDF…', 2500);
         try {

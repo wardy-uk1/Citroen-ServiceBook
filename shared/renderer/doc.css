@@ -69,14 +69,15 @@ img { max-width: 100%; height: auto; }
 .sb-partlist table.tablepr { border-top: 1px solid var(--sb-line); margin-top: 0; }
 .sb-partlist td { padding: 6px 4px; vertical-align: top; font-size: .9rem; }
 .sb-partlist td.colrepere { width: 2.4em; text-align: center; font-weight: 700; color: var(--sb-accent); }
-.sb-partlist td.colref { width: 7.5em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+/* part numbers stay on one line ("98 047 468 80", not "98 047 468" / "80") */
+.sb-partlist td.colref { width: 8.6em; white-space: nowrap; padding-right: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
 .sb-partlist td.colcoef { width: 2.2em; text-align: center; }
 .sb-partlist .desi { font-weight: 700; }
 .sb-partlist .desi:empty, .sb-partlist .desi br:only-child { display: none; }
 .sb-partlist .prremp, .sb-partlist .obsnfp { font-size: .8rem; color: var(--sb-muted); }
 .sb-partlist .descomp, .sb-partlist .monte, .sb-partlist .matiere, .sb-partlist .reffour, .sb-partlist .obsligne, .sb-partlist .cote { font-size: .85rem; color: var(--sb-muted); }
 .sb-partlist tr.sb-hl td { background: var(--sb-hl); }
-@media (max-width: 480px) { .sb-partlist td.colref { width: 6.2em; font-size: .78rem; } }
+@media (max-width: 480px) { .sb-partlist td.colref { font-size: .74rem; padding-right: 6px; } }
 
 /* Labour times */
 .sb-times { width: 100%; border-collapse: collapse; }
@@ -106,3 +107,31 @@ img { max-width: 100%; height: auto; }
   #sb-viewer { display: none !important; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* part numbers: click to copy */
+.sb-partlist [data-pn] { cursor: copy; border-radius: 3px; }
+.sb-partlist [data-pn]:hover { background: var(--sb-hl); text-decoration: underline dotted; }
+area[data-repere] { cursor: pointer; }
+
+/* pop-up card for a diagram number */
+#sb-card { position: absolute; z-index: 30; width: min(340px, calc(100vw - 16px)); max-height: 70vh; overflow: auto;
+  background: var(--sb-bg, #fff); color: inherit; border: 1px solid var(--sb-line); border-radius: 10px; padding: 12px 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: .9rem; }
+.sb-card-close { position: absolute; top: 6px; right: 6px; border: 0; background: none; color: inherit; font-size: 1rem; cursor: pointer; padding: 4px 8px; }
+.sb-card-rep { font-weight: 700; color: var(--sb-accent); font-size: 1.1rem; margin-bottom: 4px; }
+.sb-card-part + .sb-card-part { border-top: 1px solid var(--sb-line); margin-top: 10px; padding-top: 10px; }
+.sb-card-name { font-weight: 700; }
+.sb-card-qty { font-weight: 400; color: var(--sb-muted); }
+.sb-card-details { color: var(--sb-muted); font-size: .82rem; margin-top: 2px; }
+.sb-card-pn { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.sb-card-num { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; cursor: copy; }
+.sb-card-num em { font-family: inherit; font-style: normal; font-size: .75rem; color: var(--sb-muted); }
+.sb-card-shops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sb-card-empty { color: var(--sb-muted); }
+.sb-btn { border: 1px solid var(--sb-line); background: transparent; color: inherit; border-radius: 6px; padding: 4px 10px; font: inherit; font-size: .82rem; cursor: pointer; }
+.sb-btn:hover { border-color: var(--sb-accent); }
+.sb-shop { color: var(--sb-accent); }
+#sb-toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 10px); opacity: 0; transition: .2s; z-index: 40;
+  background: #23272e; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: .9rem; pointer-events: none; }
+#sb-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media print { #sb-card, #sb-toast { display: none !important; } }

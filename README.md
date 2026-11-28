@@ -6,6 +6,27 @@ Workshop documentation for older Citroën cars and vans, **in English**, with a 
 
 It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7), DS3/DS4/DS5, Berlingo, Dispatch and Relay. It includes repair procedures, parts diagrams and labour times, which all come from the same library that Citroën's dealer *Service Box* used.
 
+## Android app (phone and tablet)
+
+**Download:** the latest `ServiceBook-x.y.z.apk` from [Releases](https://github.com/wardy-uk1/Citroen-ServiceBook/releases). Open it on your phone to install.
+
+- **Search by VIN** (typed in, or **scanned with the camera**). Text is read on the phone; no pictures are sent anywhere.
+- **My garage**: save your cars, rename them, open them with one tap.
+- **Offline downloads**: download a whole model (documents, diagrams, labour times) so it works with no signal and keeps working even if the online backup disappears.
+- **Print / save as PDF** from any document.
+- Tablet layout: the systems list and documents sit side by side.
+
+The app is in [`android/`](android). GitHub Actions builds it and publishes a release on every change. The APK is signed with the key in the repository secrets `SB_KEYSTORE_BASE64`, `SB_KEYSTORE_PASSWORD`, `SB_KEY_ALIAS` and `SB_KEY_PASSWORD`. Without them, builds use a temporary key and can't update an installed copy.
+
+A Windows program is planned next.
+
+### Shared parts
+
+| Folder | Used by |
+|---|---|
+| [`shared/renderer`](shared/renderer) | Draws repair procedures, parts diagrams (tappable hotspots), labour times and bulletins: one renderer for all the apps |
+| [`shared/vin/rules.json`](shared/vin/rules.json) | VIN decoding rules for the apps (the website's copy is in `vin.js`) |
+
 ## Search by VIN
 
 1. Type your 17-character VIN into **Search by VIN** at the top of the home page. You'll find it on your V5C logbook, at the bottom of the windscreen and on the driver's door pillar.

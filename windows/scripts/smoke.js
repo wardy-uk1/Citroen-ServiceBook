@@ -251,6 +251,32 @@ async function servePack(dir) {
     await app.evaluate(() => { delete process.env.SB_OFFLINE; });
     offline = false;
 
+    step('start with Windows: on by default; closing hides to the tray');
+    await win.evaluate(() => { location.hash = '#/'; });
+    await win.click('button[title="More"]');
+    const check = win.locator('.menu-check');
+    if ((await check.getAttribute('aria-checked')) !== 'true') throw new Error('Start with Windows is not on by default');
+    await shot('12-menu');
+    await win.keyboard.press('Escape');
+    await win.mouse.click(5, 300);
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close());
+    await win.waitForTimeout(500);
+    const afterClose = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((w) => w.isVisible()));
+    if (afterClose.length !== 1 || afterClose[0]) throw new Error(`Closing should hide the window, got ${JSON.stringify(afterClose)}`);
+    await app.evaluate(({ BrowserWindow }) => { const w = BrowserWindow.getAllWindows()[0]; w.show(); });
+    console.log('  closed → hidden in the tray, still running');
+
+    step('turn it off and on again');
+    await win.click('button[title="More"]');
+    await win.click('.menu-check');
+    await win.waitForTimeout(300);
+    if (JSON.parse(fs.readFileSync(path.join(userData, 'background.json'), 'utf8')).enabled !== false) throw new Error('Setting not saved as off');
+    await win.click('button[title="More"]');
+    if ((await win.locator('.menu-check').getAttribute('aria-checked')) !== 'false') throw new Error('Menu tick did not clear');
+    await win.click('.menu-check');
+    await win.waitForTimeout(300);
+    if (JSON.parse(fs.readFileSync(path.join(userData, 'background.json'), 'utf8')).enabled !== true) throw new Error('Setting not saved as on');
+
     step('dark mode');
     await win.emulateMedia({ colorScheme: 'dark' });
     await win.evaluate(() => { location.hash = '#/'; });
@@ -269,6 +295,29 @@ async function servePack(dir) {
   } finally {
     await app.close();
     if (local) local.server.close();
+  }
+  if (!process.exitCode) {
+    step('starting hidden (as Windows does at sign-in) shows no window but keeps running');
+    const hiddenApp = await electron.launch({
+      executablePath: require('electron'),
+      args: [path.join(__dirname, '..'), '--no-sandbox'],
+      env: { ...process.env, SB_DATA: process.env.SB_DATA || 'raw', SB_USER_DATA: userData, SB_START_HIDDEN: '1' },
+    });
+    try {
+      const w = await hiddenApp.firstWindow();
+      await w.waitForSelector('.hero');
+      const vis = await hiddenApp.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((x) => x.isVisible()));
+      if (vis.length !== 1 || vis[0]) throw new Error(`Expected one hidden window, got ${JSON.stringify(vis)}`);
+      console.log('  started hidden, page loaded (reminders run)');
+      console.log('PASS (hidden start)');
+    } catch (e) {
+      console.error('FAIL:', e.message);
+      process.exitCode = 1;
+    } finally {
+      await hiddenApp.close();
+    }
+  }
+  {
     fs.rmSync(userData, { recursive: true, force: true });
   }
 })();

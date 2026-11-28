@@ -195,3 +195,7 @@ textarea.field { resize: vertical; font: inherit; }
 .doc-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--surface-2); }
 .form-buttons { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
 .spacer { flex: 1; }
+
+.menu-check { display: flex; align-items: center; gap: 6px; padding-left: 8px; }
+.menu-tick { width: 18px; display: inline-grid; place-items: center; color: var(--accent); }
+.menu-tick .icon { width: 16px; height: 16px; }

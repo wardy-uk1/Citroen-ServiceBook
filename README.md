@@ -32,7 +32,8 @@ The app is in [`android/`](android). GitHub Actions builds it and publishes a re
 - **Print**, or **save any document as a PDF**.
 - **Offline downloads**: keep whole models on your PC (Offline downloads on the home screen, or the button on any car), to use with no internet.
 - **Search** each car's documents (titles and full text, typo-tolerant), online or offline.
-- **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (**Log this job** on any document), with a Windows notification two weeks before the next service and on the day (while ServiceBook is open).
+- **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (**Log this job** on any document), with a Windows notification two weeks before the next service and on the day.
+- **Starts with Windows**, hidden in the system tray, so reminders arrive even if you haven't opened it; closing the window keeps it in the tray (right-click the tray icon to quit). Turn this off with ⋯ → **Start with Windows**.
 - **Back up / restore** My garage and service history (⋯ menu). The backup file is the same as the Android app's, so you can move your cars and history between phone and PC.
 - Light and dark, following Windows.
 

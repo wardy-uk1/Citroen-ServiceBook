@@ -1,8 +1,8 @@
 {
   "name": "servicebook",
   "productName": "ServiceBook",
-  "version": "0.3.0",
-  "description": "Citroën workshop documentation in English, with VIN search",
+  "version": "0.4.0",
+  "description": "Citro\u00ebn workshop documentation in English, with VIN search",
   "author": "ServiceBook",
   "license": "UNLICENSED",
   "private": true,
@@ -25,13 +25,14 @@
   "build": {
     "appId": "dev.vantara.servicebook",
     "productName": "ServiceBook",
-    "copyright": "Unofficial. Documentation © Citroën / Stellantis.",
+    "copyright": "Unofficial. Documentation \u00a9 Citro\u00ebn / Stellantis.",
     "files": [
       "main.js",
       "preload.js",
       "packs.js",
       "app/**/*",
-      "package.json"
+      "package.json",
+      "build/icon.png"
     ],
     "directories": {
       "output": "dist",

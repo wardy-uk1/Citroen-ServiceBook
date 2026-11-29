@@ -17,7 +17,7 @@ const { execFileSync } = require('child_process');
 const REAL = process.env.SB_DATA === 'pages';
 const PACK_LDP = REAL ? '2CX2' : '1CS9';
 
-const raw = (repo, p) => execFileSync('curl', ['-sfL', `https://raw.githubusercontent.com/${OWNER}/${repo}/main/data/${p}`], { maxBuffer: 64 << 20 });
+const raw = (repo, p) => execFileSync('curl', ['-sfL', '--retry', '6', '--retry-delay', '5', '--retry-all-errors', `https://raw.githubusercontent.com/${OWNER}/${repo}/main/data/${p}`], { maxBuffer: 64 << 20 });
 
 /** Refs of the first system the car screen offers (same rules as the app), for the local pack. */
 function firstLeafRefs(v) {

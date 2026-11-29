@@ -275,6 +275,19 @@ async function servePack(dir) {
     await win.waitForFunction(() => { const n = document.querySelector('.doc-name'); return n && /timing belt/i.test(n.textContent); }, null, { timeout: 60000 });
     await shot('8-search');
 
+    step('recent searches: shown when the box is empty, rerun, remove');
+    await win.fill('.search-input', '');
+    await win.waitForSelector('.recent-q:has-text("timming belt")');
+    await shot('8a-recent');
+    await win.click('.recent-q:has-text("timming belt")');
+    await win.waitForSelector('.result-head', { timeout: 60000 });
+    if ((await win.inputValue('.search-input')) !== 'timming belt') throw new Error('Recent search did not fill the box');
+    const savedSearches = JSON.parse(fs.readFileSync(path.join(userData, 'settings.json'), 'utf8')).searchHistory;
+    console.log(`  saved: ${JSON.stringify(savedSearches)}`);
+    await win.fill('.search-input', '');
+    await win.click('.recent-x[title*="timming belt"]');
+    await win.waitForFunction(() => ![...document.querySelectorAll('.recent-q')].some((b) => b.textContent.includes('timming belt')));
+
     step(`download ${PACK_LDP} for offline use`);
     await win.evaluate(() => { location.hash = '#/downloads'; });
     const model = await win.evaluate((ldp) => new Promise((r) => {

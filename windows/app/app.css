@@ -211,3 +211,15 @@ textarea.field { resize: vertical; font: inherit; }
 .part-pn:hover { background: var(--accent-soft); }
 .part-hit-sub, .part-hit-where { font-size: 12px; color: var(--muted); }
 .no-docs { padding: 10px 14px; font-size: 13px; }
+
+/* recent searches */
+.recent:empty { display: none; }
+.recent { padding: 8px 10px 10px; border-bottom: 1px solid var(--line); }
+.recent-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.recent-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.recent-item { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); overflow: hidden; }
+.recent-q { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 4px 4px 4px 10px; cursor: pointer; font-size: 13px; }
+.recent-q .icon { width: 14px; height: 14px; color: var(--muted); }
+.recent-x { border: 0; background: none; padding: 2px 9px 4px 4px; cursor: pointer; color: var(--muted); font-size: 15px; line-height: 1; }
+.recent-item:hover { border-color: var(--accent); }
+.recent-x:hover { color: var(--danger); }

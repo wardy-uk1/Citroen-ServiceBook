@@ -436,11 +436,34 @@ function carScreen(ldp, key) {
   // ---- search (this car's documents only)
   const searchBox = h('input.field.search-input', {
     type: 'search', placeholder: 'Search – e.g. timing belt, oil filter, 9804746880', 'aria-label': 'Search this car: documents, parts or part numbers',
-    oninput: () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 200); },
-    onkeydown: (e) => { if (e.key === 'Escape') { searchBox.value = ''; runSearch(); } },
+    oninput: () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 200); drawRecent(); },
+    onkeydown: (e) => {
+      if (e.key === 'Escape') { searchBox.value = ''; runSearch(); drawRecent(); }
+      if (e.key === 'Enter') remember(searchBox.value);
+    },
   });
   const docsBody = h('div.docs-body');
-  clear(docs, h('div.search-bar', icon('search'), searchBox), docsBody);
+  // Recent searches for this car: shown while the box is empty; saved on Enter or when a result is opened.
+  const historyKey = `${ldp}|${keyFile}`;
+  const recentEl = h('div.recent');
+  const history = () => (S.settings.get('searchHistory', {})[historyKey] || []);
+  const saveHistory = (list) => S.settings.set('searchHistory', { ...S.settings.get('searchHistory', {}), [historyKey]: list });
+  function remember(q) {
+    q = String(q || '').trim();
+    if (q.length < 2) return;
+    saveHistory([q, ...history().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 10));
+  }
+  function drawRecent() {
+    const list = history();
+    if (searchBox.value.trim() || !list.length) { clear(recentEl); return; }
+    clear(recentEl,
+      h('div.recent-head', h('span', 'Recent searches'), h('button.link', { type: 'button', onclick: () => { saveHistory([]); drawRecent(); } }, 'Clear')),
+      h('div.recent-list', list.map((q) => h('span.recent-item',
+        h('button.recent-q', { type: 'button', title: `Search for “${q}”`, onclick: () => { searchBox.value = q; remember(q); runSearch(); drawRecent(); } }, icon('history'), q),
+        h('button.recent-x', { type: 'button', title: `Remove “${q}”`, 'aria-label': `Remove ${q}`, onclick: () => { saveHistory(history().filter((x) => x !== q)); drawRecent(); } }, '×')))));
+  }
+  clear(docs, h('div.search-bar', icon('search'), searchBox), recentEl, docsBody);
+  drawRecent();
   let searchTimer = null;
   let indexP = null;
   let allowed = null;
@@ -474,6 +497,7 @@ function carScreen(ldp, key) {
       h('div.result-head', `Part numbers${m.results.length ? ` (${m.results.length}${m.results.length >= 60 ? '+' : ''})` : ''}`),
       progress,
       m.results.map((r) => h('button.part-hit', { type: 'button', onclick: () => {
+        remember(searchBox.value);
         pendingHighlight = { ref: r.r, rep: r.p };
         if (state.doc === r.r) { showDoc(r.r); markDoc(); } else nav({ doc: r.r });
       } },
@@ -511,7 +535,7 @@ function carScreen(ldp, key) {
       const group = hits.filter((x) => x.typDoc === typ);
       return [
         h('div.result-head', `${S.library.typeLabel(dict, typ)} (${group.length})`),
-        group.map((x) => h(`button.doc-item${state.doc === x.ref ? '.on' : ''}`, { type: 'button', 'data-ref': x.ref, onclick: () => nav({ doc: x.ref }) },
+        group.map((x) => h(`button.doc-item${state.doc === x.ref ? '.on' : ''}`, { type: 'button', 'data-ref': x.ref, onclick: () => { remember(searchBox.value); nav({ doc: x.ref }); } },
           h('span.doc-item-title', x.title), h('span.doc-item-ref', x.ref))),
       ];
     }));

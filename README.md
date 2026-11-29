@@ -14,7 +14,7 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 - **My garage**: save your cars, rename them, open them with one tap.
 - **Offline downloads**: download a whole model (documents, diagrams, labour times) so it works with no signal and keeps working even if the online backup disappears.
 - **Search** your car's documents (titles and full text), grouped into parts, repair procedures and labour times. Works offline once the model is downloaded.
-- **Find part numbers**: in the same search, type a part name ("oil filter") to get its part numbers, or a part number (with or without spaces) to find its diagram – opening it highlights the part. The first search on a car indexes its parts diagrams; after that it's instant.
+- **Find part numbers**: in the same search, type a part name ("oil filter") to get its part numbers, or a part number (with or without spaces) to find its diagram – opening it highlights the part. The first search on a car indexes its parts diagrams; after that it's instant. Recent searches for each car are kept under the search box.
 - **Print / save as PDF** from any document.
 - **Parts diagrams**: tap a number for a card with the part's name, number and quantity, **Copy**, and a search on eBay UK, Google, Autodoc or Euro Car Parts. Tap any part number in the list to copy it.
 - Tablet layout: the systems list and documents sit side by side.
@@ -34,7 +34,7 @@ The app is in [`android/`](android). GitHub Actions builds it and publishes a re
 - **Print** (with a page preview), or **save any document as a PDF**.
 - **Parts diagrams**: click a number for a card with the part's name, number and quantity, **Copy**, and a search on eBay UK, Google, Autodoc or Euro Car Parts. Click any part number in the list to copy it.
 - **Offline downloads**: keep whole models on your PC (Offline downloads on the home screen, or the button on any car), to use with no internet.
-- **Search** each car's documents (titles and full text, typo-tolerant), online or offline – and **find part numbers**: a part name gives its numbers, a part number finds its diagram.
+- **Search** each car's documents (titles and full text, typo-tolerant), online or offline – and **find part numbers**: a part name gives its numbers, a part number finds its diagram. Recent searches for each car are kept under the search box.
 - **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (**Log this job** on any document), with a Windows notification two weeks before the next service and on the day.
 - **Starts with Windows**, hidden in the system tray, so reminders arrive even if you haven't opened it; closing the window keeps it in the tray (right-click the tray icon to quit). Turn this off with ⋯ → **Start with Windows**.
 - **Back up / restore** My garage and service history (⋯ menu). The backup file is the same as the Android app's, so you can move your cars and history between phone and PC.

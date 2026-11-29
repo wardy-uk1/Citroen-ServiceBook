@@ -23,6 +23,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -33,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -59,7 +62,23 @@ import dev.vantara.servicebook.data.SearchHit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
+
+/** Recent searches for one car (version): the last 10, newest first, kept on the device. */
+private class SearchHistory(context: android.content.Context, ldp: String, key: String) {
+    private val prefs = context.getSharedPreferences("search-history", android.content.Context.MODE_PRIVATE)
+    private val name = "$ldp|$key"
+    fun load(): List<String> = try {
+        val a = JSONArray(prefs.getString(name, "[]")); (0 until a.length()).map { a.getString(it) }
+    } catch (e: Exception) { emptyList() }
+    fun save(list: List<String>) = prefs.edit().putString(name, JSONArray(list).toString()).apply()
+    fun add(q: String): List<String> {
+        val t = q.trim()
+        if (t.length < 2) return load()
+        return (listOf(t) + load().filterNot { it.equals(t, ignoreCase = true) }).take(10).also { save(it) }
+    }
+}
 
 private data class Section(val label: String, val hits: List<SearchHit>)
 
@@ -102,6 +121,10 @@ fun SearchScreen(nav: NavHostController, ldp: String, key: String) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val currentQuery by rememberUpdatedState(query)
+    // Saved when Search is pressed or a result is opened, so half-typed words don't fill it.
+    val history = remember(ldp, key) { SearchHistory(context, ldp, key) }
+    var recent by remember(ldp, key) { mutableStateOf(history.load()) }
+    val rememberQuery = { recent = history.add(query) }
 
     // Documents for this version, the parts diagrams among them, and the version's label.
     val scope = rememberLoad(ldp, key) {
@@ -164,13 +187,19 @@ fun SearchScreen(nav: NavHostController, ldp: String, key: String) {
                     trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Clear, "Clear") } },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+                    keyboardActions = KeyboardActions(onSearch = { rememberQuery(); keyboard?.hide() }),
                     modifier = Modifier.fillMaxWidth().padding(16.dp, 8.dp).focusRequester(focus),
                 )
                 val p = parts?.takeIf { it.query == query.trim() }
                 val partsShown = p != null && (p.hits.isNotEmpty() || !p.done || p.failed > 0)
                 when {
                     scope is Load.Failed -> Message(scope.message)
+                    query.isBlank() && recent.isNotEmpty() -> RecentSearches(
+                        recent,
+                        onPick = { q -> query = q; recent = history.add(q) },
+                        onRemove = { q -> recent = recent.filterNot { it == q }.also { history.save(it) } },
+                        onClear = { recent = emptyList<String>().also { history.save(it) } },
+                    )
                     query.isBlank() -> Message("Searches everything for this car: procedures, labour times and parts – type a part name to get its part numbers, or a part number to find its diagram.")
                     error != null && !partsShown -> Message(error!!)
                     results == null && !partsShown -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -178,12 +207,32 @@ fun SearchScreen(nav: NavHostController, ldp: String, key: String) {
                     else -> ResultList(
                         sections = results.orEmpty(),
                         parts = if (partsShown) p else null,
-                        onOpen = { ref -> keyboard?.hide(); nav.navigate(Routes.doc(ldp, key, ref)) },
-                        onPart = { hit -> keyboard?.hide(); nav.navigate(Routes.doc(ldp, key, hit.ref, hit.rep)) },
+                        onOpen = { ref -> rememberQuery(); keyboard?.hide(); nav.navigate(Routes.doc(ldp, key, ref)) },
+                        onPart = { hit -> rememberQuery(); keyboard?.hide(); nav.navigate(Routes.doc(ldp, key, hit.ref, hit.rep)) },
                         onCopy = copy,
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun RecentSearches(list: List<String>, onPick: (String) -> Unit, onRemove: (String) -> Unit, onClear: () -> Unit) {
+    LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
+        item(key = "recent-head") {
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Recent searches", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                TextButton(onClick = onClear) { Text("Clear") }
+            }
+        }
+        itemsIndexed(list, key = { _, q -> "r:$q" }) { _, q ->
+            ListItem(
+                leadingContent = { Icon(Icons.Filled.History, null) },
+                headlineContent = { Text(q) },
+                trailingContent = { IconButton(onClick = { onRemove(q) }) { Icon(Icons.Filled.Close, "Remove “$q”") } },
+                modifier = Modifier.clickable { onPick(q) },
+            )
         }
     }
 }

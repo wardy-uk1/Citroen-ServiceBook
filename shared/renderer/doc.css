@@ -135,3 +135,12 @@ area[data-repere] { cursor: pointer; }
   background: #23272e; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: .9rem; pointer-events: none; }
 #sb-toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media print { #sb-card, #sb-toast { display: none !important; } }
+/* Paper is white: always print in the light colours, even when the screen is dark
+   (the phone's print preview shows exactly this). */
+@media print {
+  :root, :root.dark, :root:not(.light) {
+    --sb-bg: #ffffff; --sb-fg: #1d232a; --sb-muted: #5b6470; --sb-line: #d6dbe1; --sb-soft: #f3f5f7;
+    --sb-accent: #b3122e; --sb-warn: #fff4d6; --sb-warn-line: #e3b341; --sb-note: #e8f1fb; --sb-note-line: #6aa0d8;
+    --sb-link: #0b5cad; --sb-hl: #fff2a8;
+  }
+}

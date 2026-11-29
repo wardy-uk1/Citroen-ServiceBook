@@ -12,6 +12,11 @@
  *   { type: 'openDoc', ref }      – a link to another document was tapped
  *   { type: 'error', ref, message }
  *   { type: 'openUrl', url }      – open a shop search in the browser
+ *   { type: 'partsResults', query, results, indexed, total, done }  – answer to SB.findParts
+ *
+ * SB.findParts({ base, ldp, variant, refs, query }) searches the parts on this car's diagrams
+ * (refs = the car's parts documents). The first call builds a parts index from those diagrams
+ * (kept in localStorage), sending partial results as it goes.
  */
 (function () {
   'use strict';
@@ -49,6 +54,16 @@
 
   var current = 0;
 
+  /** The version's selections, so documents show only what applies to this car. */
+  function selectionFor(base, ldp, key) {
+    return key
+      ? getJSON(base + 'variants/' + ldp + '/' + variantFile(key) + '.json').then(function (v) {
+          return { ldp: ldp, lcdv: Object.keys(v.variant.selections).map(function (k) { return v.variant.selections[k]; }),
+            groups: v.variant.groups, undecided: v.variant.undecided };
+        }).catch(function () { return { ldp: ldp, lcdv: [] }; })
+      : Promise.resolve({ ldp: ldp, lcdv: [] });
+  }
+
   function show(o) {
     var token = ++current;
     var rootEl = document.getElementById('sb-root');
@@ -58,12 +73,7 @@
     if (o.theme === 'dark' || o.theme === 'light') document.documentElement.className = o.theme;
     rootEl.innerHTML = '<div class="sb-status">Loading…</div>';
 
-    var selP = key
-      ? getJSON(base + 'variants/' + o.ldp + '/' + variantFile(key) + '.json').then(function (v) {
-          return { ldp: o.ldp, lcdv: Object.keys(v.variant.selections).map(function (k) { return v.variant.selections[k]; }),
-            groups: v.variant.groups, undecided: v.variant.undecided };
-        }).catch(function () { return { ldp: o.ldp, lcdv: [] }; })
-      : Promise.resolve({ ldp: o.ldp, lcdv: [] });
+    var selP = selectionFor(base, o.ldp, key);
 
     return Promise.all([getJSON(base + 'docs/' + o.ref + '.json'), getJSON(base + 'dict/' + lang + '.json'), selP]).then(function (r) {
       if (token !== current) return;
@@ -72,6 +82,7 @@
       document.title = out.title;
       setupHotspots();
       window.scrollTo(0, 0);
+      if (o.highlight) setTimeout(function () { highlight(String(o.highlight)); }, 50); // opened from a parts search
       post({ type: 'loaded', ref: o.ref, title: out.title, applicability: out.applicability, nature: out.nature, kind: out.kind });
     }).catch(function (e) {
       if (token !== current) return;
@@ -154,10 +165,10 @@
   }
 
   /** The parts behind one diagram number: name, part numbers and quantity, from the list rows. */
-  function partsFor(rep) {
+  function partsFor(rep, root) {
     var out = [];
     var lastName = '';
-    Array.prototype.forEach.call(document.querySelectorAll('.sb-partlist tr[data-repere="' + rep.replace(/"/g, '') + '"]'), function (tr) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('.sb-partlist tr[data-repere="' + rep.replace(/"/g, '') + '"]'), function (tr) {
       var desi = tr.querySelector('.coldesi .desi');
       var name = desi ? desi.textContent.trim() : '';
       if (name) lastName = name;
@@ -258,7 +269,117 @@
     if (e.key === 'Escape') { document.getElementById('sb-viewer').className = ''; closeCard(); }
   });
 
-  window.SB = { show: show };
+  // ------------------------------------------------------------ parts search --
+  var INDEX_VERSION = 1;
+  var indexes = {}; // ldp|variant → { rows, indexed, total, done, building, waiting: [] }
+
+  /** Every part on one diagram, from the same rendering the user sees (so it fits this car). */
+  function rowsOfDoc(json, ctx, ref) {
+    var out = SBRender.render(json, ctx);
+    if (out.kind && out.kind !== 'parts' && !/sb-partlist/.test(out.html || '')) return [];
+    var docEl = new DOMParser().parseFromString('<div>' + (out.html || '') + '</div>', 'text/html'); // inert: no pictures load
+    var reps = [];
+    Array.prototype.forEach.call(docEl.querySelectorAll('.sb-partlist tr[data-repere]'), function (tr) {
+      var r = tr.getAttribute('data-repere');
+      if (reps.indexOf(r) < 0) reps.push(r);
+    });
+    var rows = [];
+    reps.forEach(function (r) {
+      partsFor(r, docEl).forEach(function (p) {
+        rows.push({ r: ref, t: out.title || ref, p: r, n: p.name, q: p.qty, d: p.details,
+          pn: p.pns.map(function (x) { return x.pn; }), rp: p.pns.filter(function (x) { return x.replacement; }).map(function (x) { return x.pn; }) });
+      });
+    });
+    return rows;
+  }
+
+  function storeKey(o) { return 'sb.parts.' + INDEX_VERSION + '.' + o.ldp + '.' + variantFile(variantKey(o.variant)); }
+
+  function ensureIndex(o, onUpdate) {
+    var key = storeKey(o);
+    var ix = indexes[key];
+    if (!ix) {
+      ix = indexes[key] = { rows: [], indexed: 0, total: o.refs.length, done: false, building: false, listeners: [] };
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || 'null');
+        if (saved && saved.total === o.refs.length) { ix.rows = saved.rows; ix.indexed = ix.total; ix.done = true; }
+      } catch (e) { /* storage unavailable */ }
+    }
+    ix.listeners = [onUpdate];
+    if (ix.done || ix.building) { onUpdate(ix); return; }
+    ix.building = true;
+    var base = o.base.replace(/\/?$/, '/');
+    Promise.all([getJSON(base + 'dict/' + (o.lang || 'en_GB') + '.json'), selectionFor(base, o.ldp, variantKey(o.variant))]).then(function (r) {
+      var ctx = { dict: r[0], selection: r[1], imageUrl: imageUrl(base) };
+      var next = 0;
+      var failed = 0;
+      var lastTell = 0;
+      var tell = function (force) {
+        var now = Date.now();
+        if (!force && now - lastTell < 400) return;
+        lastTell = now;
+        ix.listeners.forEach(function (fn) { fn(ix); });
+      };
+      var work = function () {
+        if (next >= o.refs.length) return Promise.resolve();
+        var ref = o.refs[next++];
+        return fetch(base + 'docs/' + ref + '.json').then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (json) { if (json) ix.rows = ix.rows.concat(rowsOfDoc(json, ctx, ref)); else failed++; })
+          .catch(function () { failed++; })
+          .then(function () { ix.indexed++; tell(false); return work(); });
+      };
+      var pool = [];
+      for (var i = 0; i < 6; i++) pool.push(work());
+      return Promise.all(pool).then(function () {
+        ix.building = false;
+        ix.done = true;
+        ix.failed = failed;
+        // Only keep a complete index (a model that's partly offline gets rebuilt next time).
+        if (!failed) { try { localStorage.setItem(key, JSON.stringify({ total: ix.total, rows: ix.rows })); } catch (e) { /* full */ } }
+        tell(true);
+      });
+    }).catch(function () { ix.building = false; ix.done = true; ix.failed = o.refs.length; ix.listeners.forEach(function (fn) { fn(ix); }); });
+  }
+
+  var normPn = function (s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+  /** Part number typed (or pasted)? Otherwise it's words to look for in the part names. */
+  function matchParts(rows, query, limit) {
+    var qn = normPn(query);
+    var words = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    if (!qn) return [];
+    var byNumber = /\d{4,}/.test(qn);
+    var seen = {};
+    var hits = [];
+    rows.forEach(function (row) {
+      var score = 0;
+      if (byNumber) {
+        row.pn.forEach(function (pn) { if (pn === qn) score = Math.max(score, 3); else if (pn.indexOf(qn) >= 0) score = Math.max(score, 1); });
+      } else {
+        var text = (row.n + ' ' + row.d).toLowerCase();
+        var tokens = text.split(/[^a-z0-9]+/);
+        var all = words.every(function (w) { return tokens.some(function (t) { return t.indexOf(w) === 0; }); });
+        if (all) score = row.n.toLowerCase().indexOf(words[0]) === 0 ? 2 : 1;
+      }
+      if (!score) return;
+      var k = row.pn.join(',') + '|' + row.r + '|' + row.p; // one entry per part per diagram
+      if (seen[k]) return;
+      seen[k] = 1;
+      hits.push({ score: score, row: row });
+    });
+    hits.sort(function (a, b) { return b.score - a.score || a.row.n.localeCompare(b.row.n); });
+    return hits.slice(0, limit || 100).map(function (h) { return h.row; });
+  }
+
+  var partsAsk = 0;
+  function findParts(o) {
+    var ask = ++partsAsk;
+    ensureIndex(o, function (ix) {
+      if (ask !== partsAsk) return;
+      post({ type: 'partsResults', query: o.query, results: matchParts(ix.rows, o.query, o.limit), indexed: ix.indexed, total: ix.total, done: ix.done, failed: ix.failed || 0 });
+    });
+  }
+
+  window.SB = { show: show, findParts: findParts };
 
   document.addEventListener('DOMContentLoaded', function () {
     var q = new URLSearchParams(location.search);

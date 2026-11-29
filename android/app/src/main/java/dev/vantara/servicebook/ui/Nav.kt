@@ -6,6 +6,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -21,7 +23,9 @@ object Routes {
     fun variant(ldp: String, key: String) = "variant/$ldp/${Keys.toFile(key)}"
     fun docs(ldp: String, key: String, fct: String) = "docs/$ldp/${Keys.toFile(key)}/$fct"
     fun search(ldp: String, key: String) = "search/$ldp/${Keys.toFile(key)}"
-    fun doc(ldp: String, key: String, ref: String) = "doc/$ldp/${Keys.toFile(key)}/${Uri.encode(ref)}"
+    /** [rep]: a diagram number to highlight when the document opens (from the parts search). */
+    fun doc(ldp: String, key: String, ref: String, rep: String = "") =
+        "doc/$ldp/${Keys.toFile(key)}/${Uri.encode(ref)}" + (if (rep.isNotEmpty()) "?rep=${Uri.encode(rep)}" else "")
     fun history(vin: String) = "history/${Uri.encode(vin)}"
     fun service(vin: String, id: String) = "service/${Uri.encode(vin)}/${Uri.encode(id)}"
 }
@@ -63,9 +67,12 @@ private fun Graph(nav: NavHostController) {
             val a = it.arguments!!
             ServiceEditScreen(nav, Uri.decode(a.getString("vin")!!), Uri.decode(a.getString("id")!!))
         }
-        composable("doc/{ldp}/{key}/{ref}") {
+        composable(
+            "doc/{ldp}/{key}/{ref}?rep={rep}",
+            arguments = listOf(navArgument("rep") { type = NavType.StringType; defaultValue = "" }),
+        ) {
             val a = it.arguments!!
-            DocScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!), Uri.decode(a.getString("ref")!!))
+            DocScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!), Uri.decode(a.getString("ref")!!), a.getString("rep").orEmpty())
         }
     }
 }

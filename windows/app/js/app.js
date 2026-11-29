@@ -346,7 +346,12 @@ function carScreen(ldp, key) {
   const onMessage = (e) => {
     if (e.source !== frame.contentWindow || !e.data || !e.data.sb) return;
     const m = e.data.sb;
-    if (m.type === 'ready') { frameReady = true; if (pendingShow) { frame.contentWindow.SB.show(pendingShow); pendingShow = null; } }
+    if (m.type === 'ready') {
+      frameReady = true;
+      if (pendingShow) { frame.contentWindow.SB.show(pendingShow); pendingShow = null; }
+      if (pendingParts) { const q = pendingParts; pendingParts = null; askParts(q); }
+    }
+    else if (m.type === 'partsResults') drawParts(m);
     else if (m.type === 'loaded') { loadedDoc = { ref: m.ref, title: m.title, nature: m.nature }; drawDocHead(); }
     else if (m.type === 'openDoc' && m.ref) nav({ doc: m.ref });
     else if (m.type === 'openUrl' && /^https:\/\//.test(m.url || '')) host.openExternal(m.url); // shop search, in the browser
@@ -356,13 +361,15 @@ function carScreen(ldp, key) {
   view.addEventListener('detach', () => window.removeEventListener('message', onMessage), { once: true });
 
   const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  let pendingHighlight = null; // { ref, rep } – a part chosen in the parts search, to highlight on its diagram
   function showDoc(ref) {
     const o = { base: dataBase(model.repo), ldp, variant: key, ref, lang: 'en_GB', theme: dark() ? 'dark' : 'light' };
+    if (pendingHighlight && pendingHighlight.ref === ref) { o.highlight = pendingHighlight.rep; pendingHighlight = null; }
     placeholder.style.display = 'none';
     frame.style.display = '';
     loadedDoc = null;
     drawDocHead();
-    if (frameReady && frame.contentWindow.SB) frame.contentWindow.SB.show(o); else pendingShow = o;
+    if (frameReady && frame.contentWindow && frame.contentWindow.SB) frame.contentWindow.SB.show(o); else pendingShow = o;
   }
 
   function drawDocHead() {
@@ -428,7 +435,7 @@ function carScreen(ldp, key) {
 
   // ---- search (this car's documents only)
   const searchBox = h('input.field.search-input', {
-    type: 'search', placeholder: 'Search this car – e.g. timing belt, glow plug', 'aria-label': 'Search this car',
+    type: 'search', placeholder: 'Search – e.g. timing belt, oil filter, 9804746880', 'aria-label': 'Search this car: documents, parts or part numbers',
     oninput: () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 200); },
     onkeydown: (e) => { if (e.key === 'Escape') { searchBox.value = ''; runSearch(); } },
   });
@@ -438,10 +445,53 @@ function carScreen(ldp, key) {
   let indexP = null;
   let allowed = null;
   let searching = false;
+  // Parts: names → part numbers, and part numbers → diagrams (built by the document page from this
+  // car's parts diagrams; the first search indexes them, later ones are instant).
+  const partsEl = h('div.parts-results');
+  const docResEl = h('div');
+  let pendingParts = null;
+  let partRefs = null;
+  function askParts(q) {
+    if (!partRefs) {
+      const set = new Set();
+      Object.values(data.leaves).forEach((types) => types.forEach((t) => { if (String(t.typDoc) === '1') t.refs.forEach((r) => set.add(r)); }));
+      partRefs = [...set];
+    }
+    if (!partRefs.length) { clear(partsEl); return; }
+    if (!frame.isConnected) return; // left this car
+    if (!frameReady || !frame.contentWindow || !frame.contentWindow.SB) { pendingParts = q; return; }
+    frame.contentWindow.SB.findParts({ base: dataBase(model.repo), ldp, variant: key, refs: partRefs, query: q, limit: 60, lang: 'en_GB' });
+  }
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); toast(`Copied ${text}`, 1800); } catch { toast('Couldn’t copy'); }
+  };
+  function drawParts(m) {
+    if (!searching || m.query !== searchBox.value.trim()) return;
+    const progress = !m.done ? h('div.parts-progress', h('span.spin'), `Indexing the parts on this car’s diagrams… ${m.indexed} of ${m.total}`)
+      : m.failed ? h('div.parts-progress', `${m.failed} diagram${m.failed === 1 ? '' : 's'} couldn’t be read (no internet?) – results may be incomplete.`) : null;
+    if (!m.results.length && m.done && !m.failed) { clear(partsEl); return; }
+    clear(partsEl,
+      h('div.result-head', `Part numbers${m.results.length ? ` (${m.results.length}${m.results.length >= 60 ? '+' : ''})` : ''}`),
+      progress,
+      m.results.map((r) => h('button.part-hit', { type: 'button', onclick: () => {
+        pendingHighlight = { ref: r.r, rep: r.p };
+        if (state.doc === r.r) { showDoc(r.r); markDoc(); } else nav({ doc: r.r });
+      } },
+        h('span.part-hit-name', r.n || 'Part', r.q ? h('span.part-hit-qty', ` × ${r.q}`) : null),
+        h('span.part-hit-pns', r.pn.map((pn, i) => h('span.part-pn', {
+          title: 'Click to copy', onclick: (e) => { e.stopPropagation(); copyText(pn); },
+        }, (r.rp.includes(pn) && i > 0 ? 'replaced by ' : '') + pn))),
+        r.d ? h('span.part-hit-sub', r.d) : null,
+        h('span.part-hit-where', `No. ${r.p} on ${r.t}`))));
+  }
+
   async function runSearch() {
+    if (!searchBox.isConnected) return; // the screen was left while typing paused
     const q = searchBox.value.trim();
     if (!q) { searching = false; drawDocs(); return; }
     searching = true;
+    if (!docsBody.contains(partsEl)) clear(docsBody, partsEl, docResEl);
+    askParts(q);
     if (!indexP) {
       indexP = fetch(S.library.url(ldp, `search/en_GB/${ldp}.json`)).then((r) => {
         if (!r.ok) throw new Error(r.status === 503 ? 'Search needs an internet connection, or download this model for offline use.' : `Search isn’t available (${r.status}).`);
@@ -450,14 +500,14 @@ function carScreen(ldp, key) {
       indexP.catch(() => { indexP = null; });
     }
     if (!allowed) { allowed = new Set(); Object.values(data.leaves).forEach((types) => types.forEach((t) => t.refs.forEach((r) => allowed.add(r)))); }
-    clear(docsBody, spinner('Searching…'));
+    clear(docResEl, spinner('Searching…'));
     let hits;
-    try { hits = (await indexP).search(q, allowed, 150); } catch (e) { clear(docsBody, message(e.message)); return; }
+    try { hits = (await indexP).search(q, allowed, 150); } catch (e) { clear(docResEl, message(e.message)); return; }
     if (searchBox.value.trim() !== q) return; // typing moved on
-    if (!hits.length) { clear(docsBody, message(`Nothing found for “${q}”.`)); return; }
+    if (!hits.length) { clear(docResEl, h('p.muted.no-docs', `No documents mention “${q}”.`)); return; }
     const dict = await S.library.dict(ldp);
     const order = [...new Set(hits.map((x) => x.typDoc))]; // section with the best match first
-    clear(docsBody, order.map((typ) => {
+    clear(docResEl, order.map((typ) => {
       const group = hits.filter((x) => x.typDoc === typ);
       return [
         h('div.result-head', `${S.library.typeLabel(dict, typ)} (${group.length})`),
@@ -473,7 +523,7 @@ function carScreen(ldp, key) {
   async function drawDocs() {
     if (searching) return;
     const types = state.fct ? data.leaves[state.fct] || [] : [];
-    if (!state.fct) { clear(docsBody, message('Pick a system on the left, or search above.')); docsFor = null; return; }
+    if (!state.fct) { clear(docsBody, message('Pick a system on the left, or search above – for documents, part names or part numbers.')); docsFor = null; return; }
     if (!types.length) { clear(docsBody, message('No documents here.')); return; }
     if (docsFor !== state.fct) { tab = 0; docsFor = state.fct; }
     const t = types[Math.min(tab, types.length - 1)];

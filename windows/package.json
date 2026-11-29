@@ -1,7 +1,7 @@
 {
   "name": "servicebook",
   "productName": "ServiceBook",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Citroën workshop documentation in English, with VIN search",
   "author": "ServiceBook",
   "license": "UNLICENSED",

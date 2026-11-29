@@ -59,6 +59,7 @@ class DocWeb(context: Context) {
     var onMessage: ((JSONObject) -> Unit)? = null
     private var ready = false
     private var pending: String? = null
+    private var pendingParts: String? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     val view: WebView = WebView(context).apply {
@@ -91,6 +92,8 @@ class DocWeb(context: Context) {
         ready = true
         pending?.let { view.evaluateJavascript(it, null) }
         pending = null
+        pendingParts?.let { view.evaluateJavascript(it, null) }
+        pendingParts = null
     }
 
     /** "/sbdata/<repo>/data/<path>" → bytes from the pack or the network. */
@@ -110,13 +113,28 @@ class DocWeb(context: Context) {
         "gif" -> "image/gif"; "jpg", "jpeg" -> "image/jpeg"; "svg" -> "image/svg+xml"; else -> "application/octet-stream"
     }
 
-    fun show(repo: String, ldp: String, key: String, ref: String, dark: Boolean) {
+    /** Shows a document; [highlight] is a diagram number to highlight (from the parts search). */
+    fun show(repo: String, ldp: String, key: String, ref: String, dark: Boolean, highlight: String = "") {
         val args = JSONObject()
             .put("base", "https://$HOST/sbdata/$repo/data/")
             .put("ldp", ldp).put("variant", key).put("ref", ref)
             .put("lang", "en_GB").put("theme", if (dark) "dark" else "light")
+        if (highlight.isNotBlank()) args.put("highlight", highlight)
         val js = "SB.show($args)"
         if (ready) view.evaluateJavascript(js, null) else pending = js
+    }
+
+    /**
+     * Searches the parts on this car's diagrams (names → part numbers, part numbers → diagrams).
+     * The answer arrives as a "partsResults" message, more than once while the index is first built.
+     */
+    fun findParts(repo: String, ldp: String, key: String, refs: List<String>, query: String) {
+        val args = JSONObject()
+            .put("base", "https://$HOST/sbdata/$repo/data/")
+            .put("ldp", ldp).put("variant", key).put("lang", "en_GB")
+            .put("refs", org.json.JSONArray(refs)).put("query", query).put("limit", 60)
+        val js = "SB.findParts($args)"
+        if (ready) view.evaluateJavascript(js, null) else pendingParts = js
     }
 
     fun print(context: Context, title: String) {
@@ -129,7 +147,7 @@ class DocWeb(context: Context) {
 val LocalDocWeb = staticCompositionLocalOf<DocWeb> { error("DocWeb not provided") }
 
 @Composable
-fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String) {
+fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String, highlight: String = "") {
     val web = LocalDocWeb.current
     val context = LocalContext.current
     val dark = isSystemInDarkTheme()
@@ -160,7 +178,7 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String) {
             }
         }
         web.onMessage = handler
-        if (model != null) web.show(model.repo, ldp, key, ref, dark)
+        if (model != null) web.show(model.repo, ldp, key, ref, dark, highlight)
         onDispose { if (web.onMessage === handler) web.onMessage = null }
     }
 

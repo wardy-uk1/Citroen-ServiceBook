@@ -307,6 +307,30 @@ async function servePack(dir) {
     await win.fill('.search-input', offlineTitle);
     await win.waitForSelector('.result-head', { timeout: 60000 });
     console.log(`  offline search "${offlineTitle}" → ${await win.locator('.docs-body .doc-item').count()} results`);
+
+    step('parts search: part number → diagram, name → part numbers');
+    const offFrame = win.frameLocator('.doc-frame');
+    const offDocTitle = (await win.textContent('.doc-name')).trim();
+    const pnEl = offFrame.locator('.sb-partlist [data-pn]').first();
+    if (!(await pnEl.count())) throw new Error(`"${offDocTitle}" has no part numbers to test with`);
+    const shownPn = (await pnEl.textContent()).replace(/^RP\s*/, '').trim(); // e.g. "98 047 468 80": spaces must not matter
+    const partName = (await offFrame.locator('.sb-partlist .coldesi .desi').first().textContent()).trim();
+    await win.fill('.search-input', shownPn);
+    await win.waitForSelector('.part-hit', { timeout: 180000 });
+    await win.waitForFunction(() => !document.querySelector('.parts-progress .spin'), null, { timeout: 180000 });
+    const where = await win.textContent('.part-hit .part-hit-where');
+    console.log(`  "${shownPn}" → ${await win.textContent('.part-hit .part-hit-name')} | ${where}`);
+    if (!where.includes(offDocTitle)) throw new Error(`Part number search should point to "${offDocTitle}", got "${where}"`);
+    await shot('11a-part-number-search');
+    const word = partName.split(/\s+/)[0].toLowerCase();
+    await win.fill('.search-input', word);
+    await win.waitForFunction((w) => [...document.querySelectorAll('.part-hit .part-hit-name')].some((n) => n.textContent.toLowerCase().includes(w)), word, { timeout: 60000 });
+    console.log(`  "${word}" → ${await win.locator('.part-hit').count()} parts, e.g. ${await win.textContent('.part-hit .part-pn')}`);
+    await win.click('.part-hit >> nth=0');
+    await win.waitForFunction(() => { const n = document.querySelector('.doc-name'); return n && !/Loading/.test(n.textContent); }, null, { timeout: 60000 });
+    await offFrame.locator('.sb-partlist tr.sb-hl').first().waitFor({ timeout: 20000 });
+    console.log('  opened the diagram with the part highlighted');
+    await shot('11b-part-name-search');
     await app.evaluate(() => { delete process.env.SB_OFFLINE; });
     offline = false;
 

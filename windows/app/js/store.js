@@ -67,18 +67,47 @@ export class ServiceLog extends Store {
   }
 }
 
+/**
+ * Bookmarks: starred documents and systems for one version of a model, with an optional note.
+ * Same fields as the Android app, so backups move between them:
+ * { id, ldp, variantKey, kind: 'doc' | 'system', ref, title, detail?, note?, created (ms) }
+ */
+export class Bookmarks extends Store {
+  constructor() { super('bookmarks', []); }
+  get all() { return this.value; }
+  find(ldp, variantKey, kind, ref) {
+    return this.value.find((b) => b.ldp === ldp && b.variantKey === variantKey && b.kind === kind && b.ref === ref) || null;
+  }
+  /** Newest first. */
+  forVariant(ldp, variantKey) {
+    return this.value.filter((b) => b.ldp === ldp && b.variantKey === variantKey).sort((a, b) => (b.created || 0) - (a.created || 0));
+  }
+  /** Adds or updates (one bookmark per document/system per version). */
+  put(b) {
+    const old = this.find(b.ldp, b.variantKey, b.kind, b.ref);
+    const item = { ...b, id: old ? old.id : (b.id || crypto.randomUUID()), created: old ? old.created : (b.created || Date.now()) };
+    if (!item.note) delete item.note;
+    if (!item.detail) delete item.detail;
+    return this.save([...this.value.filter((x) => x.id !== item.id), item]);
+  }
+  remove(id) { return this.save(this.value.filter((x) => x.id !== id)); }
+}
+
 export const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-/** Backup file – the same format as the Android app's (app, format, cars, services). */
+/** Backup file – the same format as the Android app's (app, format, cars, services, bookmarks). */
 export const BACKUP = { APP: 'ServiceBook', FORMAT: 1 };
-export function makeBackup(garage, services, version) {
-  return { app: BACKUP.APP, format: BACKUP.FORMAT, appVersion: version, exported: new Date().toISOString(), cars: garage.cars, services: services.records };
+export function makeBackup(garage, services, version, bookmarks = null) {
+  return {
+    app: BACKUP.APP, format: BACKUP.FORMAT, appVersion: version, exported: new Date().toISOString(),
+    cars: garage.cars, services: services.records, bookmarks: bookmarks ? bookmarks.all : [],
+  };
 }
-/** Adds/updates cars (by VIN) and jobs (by id). Returns counts. */
-export async function restoreBackup(json, garage, services) {
+/** Adds/updates cars (by VIN), jobs (by id) and bookmarks (by id, then by what they point at). Returns counts. */
+export async function restoreBackup(json, garage, services, bookmarks = null) {
   if (!json || json.app !== BACKUP.APP) throw new Error('That isn’t a ServiceBook backup.');
   if ((json.format || 0) > BACKUP.FORMAT) throw new Error('This backup is from a newer ServiceBook. Update the app first.');
   const cars = (Array.isArray(json.cars) ? json.cars : []).filter((c) => c && c.vin);
@@ -88,5 +117,21 @@ export async function restoreBackup(json, garage, services) {
   const knownJobs = new Set(services.records.map((r) => r.id));
   await garage.save([...garage.cars.filter((c) => !cars.some((x) => x.vin === c.vin)), ...cars]);
   await services.save([...services.records.filter((r) => !jobs.some((x) => x.id === r.id)), ...jobs]);
-  return { cars: cars.length, newCars: cars.filter((c) => !knownCars.has(c.vin)).length, jobs: jobs.length, newJobs: jobs.filter((r) => !knownJobs.has(r.id)).length };
+  // Older backups have no bookmarks; that's fine.
+  let marks = [], newMarks = 0;
+  if (bookmarks) {
+    marks = (Array.isArray(json.bookmarks) ? json.bookmarks : []).filter((b) => b && b.ldp && b.ref)
+      .map((b) => ({ ...b, kind: b.kind === 'system' ? 'system' : 'doc', variantKey: b.variantKey || '', title: b.title || b.ref }));
+    let list = bookmarks.all;
+    for (const b of marks) {
+      const same = list.find((x) => x.id === b.id) || list.find((x) => x.ldp === b.ldp && x.variantKey === b.variantKey && x.kind === b.kind && x.ref === b.ref);
+      if (!same) newMarks++;
+      list = [...list.filter((x) => x !== same), { ...b, id: same ? same.id : (b.id || crypto.randomUUID()), created: b.created || Date.now() }];
+    }
+    await bookmarks.save(list);
+  }
+  return {
+    cars: cars.length, newCars: cars.filter((c) => !knownCars.has(c.vin)).length, jobs: jobs.length,
+    newJobs: jobs.filter((r) => !knownJobs.has(r.id)).length, bookmarks: marks.length, newBookmarks: newMarks,
+  };
 }

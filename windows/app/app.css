@@ -223,3 +223,19 @@ textarea.field { resize: vertical; font: inherit; }
 .recent-x { border: 0; background: none; padding: 2px 9px 4px 4px; cursor: pointer; color: var(--muted); font-size: 15px; line-height: 1; }
 .recent-item:hover { border-color: var(--accent); }
 .recent-x:hover { color: var(--danger); }
+
+/* Bookmarks */
+.icon-btn.star .icon { fill: none; }
+.icon-btn.star.on .icon { fill: var(--accent); stroke: var(--accent); }
+.system-head { display: flex; align-items: center; gap: 6px; padding: 8px 8px 2px 14px; }
+.system-name { flex: 1; font-weight: 600; }
+.mark-row { display: flex; align-items: flex-start; }
+.mark-row .tree-item.mark { flex: 1; flex-direction: column; align-items: flex-start; gap: 1px; }
+.mark-row .icon-btn { margin: 4px 6px 0 0; opacity: .6; }
+.mark-row:hover .icon-btn { opacity: 1; }
+.mark-title { display: flex; align-items: center; gap: 6px; }
+.mark-title .icon { width: 16px; height: 16px; color: var(--accent); flex: none; }
+.mark-sub { font-size: 12px; color: var(--muted); padding-left: 22px; }
+.mark-note { font-size: 12px; font-style: italic; color: var(--muted); padding-left: 22px; white-space: pre-wrap; }
+.car-marks { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent); font-weight: 600; }
+.car-marks .icon { width: 14px; height: 14px; fill: var(--accent); }

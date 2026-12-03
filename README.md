@@ -17,9 +17,10 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 - **Find part numbers**: in the same search, type a part name ("oil filter") to get its part numbers, or a part number (with or without spaces) to find its diagram – opening it highlights the part. The first search on a car indexes its parts diagrams; after that it's instant. Recent searches for each car are kept under the search box.
 - **Print / save as PDF** from any document.
 - **Parts diagrams**: tap a number for a card with the part's name, number and quantity, **Copy**, and a search on eBay UK, Google, Autodoc or Euro Car Parts. Tap any part number in the list to copy it.
+- **Bookmarks**: star any document or system (☆ at the top), with an optional note such as a torque figure. They're listed at the top of that car's page, and its My garage card shows how many there are.
 - Tablet layout: the systems list and documents sit side by side.
 - **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (Log this job on any document), with a reminder when the next service is due.
-- **Back up / restore** My garage and service history to a file (⋮ menu).
+- **Back up / restore** My garage, service history and bookmarks to a file (⋮ menu).
 - **Updates in the app**: it checks GitHub for a newer release when you open it (or from ⋮ → Check for updates), downloads it and opens Android's installer.
 
 The app is in [`android/`](android). GitHub Actions builds it and publishes a release on every change. The APK is signed with the key in the repository secrets `SB_KEYSTORE_BASE64`, `SB_KEYSTORE_PASSWORD`, `SB_KEY_ALIAS` and `SB_KEY_PASSWORD`. Without them, builds use a temporary key and can't update an installed copy.
@@ -31,13 +32,14 @@ The app is in [`android/`](android). GitHub Actions builds it and publishes a re
 - **Search by VIN**, or pick your model and version.
 - Three panes: systems, documents, and the open document (parts diagrams with clickable part numbers, repair procedures, labour times).
 - **My garage**: your saved cars.
+- **Bookmarks**: star any document or system (☆ next to its name), with an optional note. They're listed at the top of the car's systems pane, and its My garage card shows how many there are.
 - **Print** (with a page preview), or **save any document as a PDF**.
 - **Parts diagrams**: click a number for a card with the part's name, number and quantity, **Copy**, and a search on eBay UK, Google, Autodoc or Euro Car Parts. Click any part number in the list to copy it.
 - **Offline downloads**: keep whole models on your PC (Offline downloads on the home screen, or the button on any car), to use with no internet.
 - **Search** each car's documents (titles and full text, typo-tolerant), online or offline – and **find part numbers**: a part name gives its numbers, a part number finds its diagram. Recent searches for each car are kept under the search box.
 - **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (**Log this job** on any document), with a Windows notification two weeks before the next service and on the day.
 - **Starts with Windows**, hidden in the system tray, so reminders arrive even if you haven't opened it; closing the window keeps it in the tray (right-click the tray icon to quit). Turn this off with ⋯ → **Start with Windows**.
-- **Back up / restore** My garage and service history (⋯ menu). The backup file is the same as the Android app's, so you can move your cars and history between phone and PC.
+- **Back up / restore** My garage, service history and bookmarks (⋯ menu). The backup file is the same as the Android app's, so you can move your cars, history and bookmarks between phone and PC.
 - Light and dark, following Windows.
 
 The program is in [`windows/`](windows) (Electron). GitHub Actions tests it and builds the installer on every change. `cd windows && npm install && npm start` runs it from source; `xvfb-run -a npm test` runs the end-to-end smoke test.

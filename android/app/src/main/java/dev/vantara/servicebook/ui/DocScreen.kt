@@ -154,6 +154,7 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String, hig
     val model = app.catalog.byLdp(ldp)
     var title by remember(ref) { mutableStateOf<String?>(null) }
     var subtitle by remember(ref) { mutableStateOf<String?>(null) }
+    var nature by remember(ref) { mutableStateOf("") }
     val cars by app.garage.cars.collectAsState()
     // "Log this job" adds the procedure to the service history of a saved car of this version.
     val car = cars.firstOrNull { it.ldp == ldp && it.variantKey == key } ?: cars.firstOrNull { it.ldp == ldp }
@@ -163,6 +164,7 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String, hig
             when (m.optString("type")) {
                 "loaded" -> {
                     title = m.optString("title").ifBlank { null }
+                    nature = m.optString("nature")
                     subtitle = listOf(m.optString("nature"), model?.name ?: "").filter { it.isNotBlank() }.joinToString(" · ")
                 }
                 "openDoc" -> m.optString("ref").takeIf { it.isNotBlank() }?.let { nav.navigate(Routes.doc(ldp, key, it)) }
@@ -190,6 +192,7 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String, hig
                     nav.navigate(Routes.service(car.vin, "new"))
                 }) { Icon(Icons.Filled.Build, "Log this job in ${car.name}’s service history") }
             }
+            BookmarkButton(ldp, key, dev.vantara.servicebook.data.Bookmark.DOC, ref, title, nature)
             IconButton(onClick = { web.print(context, title ?: ref) }) { Icon(Icons.Filled.Print, "Print or save as PDF") }
         }
     }) { pad ->

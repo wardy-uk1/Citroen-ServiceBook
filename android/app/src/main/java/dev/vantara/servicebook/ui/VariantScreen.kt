@@ -40,7 +40,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.collectAsState
 import androidx.navigation.NavHostController
+import dev.vantara.servicebook.data.Bookmark
 import dev.vantara.servicebook.data.Domain
 import dev.vantara.servicebook.data.DocType
 import dev.vantara.servicebook.data.VariantData
@@ -52,6 +54,9 @@ fun VariantScreen(nav: NavHostController, ldp: String, key: String) {
     val state = rememberLoad(ldp, key) { app.library.variant(ldp, key) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     val title = (state as? Load.Ok)?.value?.label
+    val allMarks by app.bookmarks.all.collectAsState()
+    val marks = app.bookmarks.forVariant(ldp, key, allMarks)
+    var editing by remember { mutableStateOf<Bookmark?>(null) }
 
     Scaffold(topBar = {
         Bar(model?.name ?: ldp, title, onBack = { nav.popBackStack() }) {
@@ -61,32 +66,59 @@ fun VariantScreen(nav: NavHostController, ldp: String, key: String) {
         BoxWithConstraints(Modifier.fillMaxSize().padding(pad)) {
             val wide = maxWidth >= 840.dp
             LoadBox(state) { data ->
+                val openMark: (Bookmark) -> Unit = { b ->
+                    when {
+                        b.kind == Bookmark.DOC -> nav.navigate(Routes.doc(ldp, key, b.ref))
+                        wide -> selected = b.ref
+                        else -> { selected = b.ref; nav.navigate(Routes.docs(ldp, key, b.ref)) }
+                    }
+                }
                 if (wide) {
                     Row(Modifier.fillMaxSize()) {
                         Box(Modifier.width(360.dp).fillMaxHeight()) {
-                            FunctionTree(data, selected) { selected = it }
+                            FunctionTree(data, selected, marks, openMark, { editing = it }) { selected = it }
                         }
                         VerticalDivider()
                         Box(Modifier.weight(1f).fillMaxHeight()) {
                             val fct = selected
                             if (fct == null) Message("Pick a system on the left to see its documents.")
-                            else DocListContent(ldp, data.leaves[fct].orEmpty()) { ref -> nav.navigate(Routes.doc(ldp, key, ref)) }
+                            else Column(Modifier.fillMaxSize()) {
+                                // System name with its bookmark star, above the documents
+                                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                    Text(findLabel(data.domains, fct) ?: "", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                                    BookmarkButton(ldp, key, Bookmark.SYSTEM, fct, findLabel(data.domains, fct), systemPath(data.domains, fct))
+                                }
+                                DocListContent(ldp, data.leaves[fct].orEmpty()) { ref -> nav.navigate(Routes.doc(ldp, key, ref)) }
+                            }
                         }
                     }
                 } else {
-                    FunctionTree(data, selected) { fct -> selected = fct; nav.navigate(Routes.docs(ldp, key, fct)) }
+                    FunctionTree(data, selected, marks, openMark, { editing = it }) { fct -> selected = fct; nav.navigate(Routes.docs(ldp, key, fct)) }
                 }
+            }
+            editing?.let { b ->
+                BookmarkDialog(
+                    heading = "Bookmark", title = b.title, note = b.note, isNew = false,
+                    onSave = { note -> app.bookmarks.put(b.copy(note = note.trim())); editing = null },
+                    onRemove = { app.bookmarks.delete(b.id); editing = null },
+                    onDismiss = { editing = null },
+                )
             }
         }
     }
 }
 
 @Composable
-private fun FunctionTree(data: VariantData, selected: String?, onPick: (String) -> Unit) {
+private fun FunctionTree(
+    data: VariantData, selected: String?,
+    marks: List<Bookmark>, onOpenMark: (Bookmark) -> Unit, onEditMark: (Bookmark) -> Unit,
+    onPick: (String) -> Unit,
+) {
     val open = remember(data) { mutableStateMapOf<String, Boolean>() }
     fun hasDocs(d: Domain): Boolean = data.leaves[d.id]?.isNotEmpty() == true || d.children.any { hasDocs(it) }
 
     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
+        bookmarkSection(marks, onOpenMark, onEditMark)
         // The same system can appear under more than one heading (e.g. lighting), so every
         // list key is built from the item's full path in the tree, never its ID alone.
         data.domains.filter { hasDocs(it) }.forEachIndexed { ti, top ->
@@ -133,11 +165,26 @@ private fun countLine(types: List<DocType>) = types.joinToString(" · ") { "${it
 fun DocListScreen(nav: NavHostController, ldp: String, key: String, fct: String) {
     val state = rememberLoad(ldp, key) { app.library.variant(ldp, key) }
     val name = (state as? Load.Ok)?.value?.let { v -> findLabel(v.domains, fct) }
-    Scaffold(topBar = { Bar(name ?: "Documents", app.catalog.byLdp(ldp)?.name, onBack = { nav.popBackStack() }) }) { pad ->
+    val path = (state as? Load.Ok)?.value?.let { v -> systemPath(v.domains, fct) } ?: ""
+    Scaffold(topBar = {
+        Bar(name ?: "Documents", app.catalog.byLdp(ldp)?.name, onBack = { nav.popBackStack() }) {
+            BookmarkButton(ldp, key, Bookmark.SYSTEM, fct, name, path)
+        }
+    }) { pad ->
         Box(Modifier.fillMaxSize().padding(pad)) {
             LoadBox(state) { data -> DocListContent(ldp, data.leaves[fct].orEmpty()) { ref -> nav.navigate(Routes.doc(ldp, key, ref)) } }
         }
     }
+}
+
+/** "Mechanical › Engine" – where a system sits in the tree (without the system itself). */
+private fun systemPath(ds: List<Domain>, id: String, trail: List<String> = emptyList()): String {
+    for (d in ds) {
+        if (d.id == id) return trail.joinToString(" › ")
+        val sub = systemPath(d.children, id, trail + d.label)
+        if (sub.isNotEmpty() || d.children.any { it.id == id }) return sub
+    }
+    return ""
 }
 
 private fun findLabel(ds: List<Domain>, id: String): String? {

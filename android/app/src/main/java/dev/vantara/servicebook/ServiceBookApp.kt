@@ -2,6 +2,7 @@ package dev.vantara.servicebook
 
 import android.app.Application
 import dev.vantara.servicebook.data.Backup
+import dev.vantara.servicebook.data.Bookmarks
 import dev.vantara.servicebook.data.Catalog
 import dev.vantara.servicebook.data.DataSource
 import dev.vantara.servicebook.data.Garage
@@ -24,7 +25,8 @@ class ServiceBookApp : Application() {
     val vin by lazy { VinDecoder(this) }
     val updater by lazy { Updater(this, net) }
     val services by lazy { ServiceLog(this) }
-    val backup by lazy { Backup(this, garage, services) }
+    val bookmarks by lazy { Bookmarks(this) }
+    val backup by lazy { Backup(this, garage, services, bookmarks) }
 
     override fun onCreate() {
         super.onCreate()

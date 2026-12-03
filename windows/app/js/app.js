@@ -1,11 +1,11 @@
 // ServiceBook for Windows – screens and navigation.
 import { Catalog, Library, VinDecoder, Keys, dataBase } from './lib.js';
-import { Garage, Settings, ServiceLog, today, makeBackup, restoreBackup } from './store.js';
+import { Garage, Settings, ServiceLog, Bookmarks, today, makeBackup, restoreBackup } from './store.js';
 import { h, clear, icon, iconButton, spinner, message, toast, dialog, mb } from './ui.js';
 import { SearchIndex } from './search.js';
 
 const host = window.sbHost;
-const S = {}; // app-wide singletons: catalog, library, vin, garage, services, settings, info, packs
+const S = {}; // app-wide singletons: catalog, library, vin, garage, services, bookmarks, settings, info, packs
 
 // Offline packs: { installed: {repo: bytes}, jobs: {repo: {bytes,total,phase}}, errors: {repo: msg} }
 const packWatchers = new Set();
@@ -177,7 +177,8 @@ function homeScreen() {
   drawGarage();
   const unsub = S.garage.subscribe(drawGarage);
   const unsub2 = S.services.subscribe(drawGarage);
-  view.addEventListener('detach', () => { unsub(); unsub2(); }, { once: true });
+  const unsub3 = S.bookmarks.subscribe(drawGarage);
+  view.addEventListener('detach', () => { unsub(); unsub2(); unsub3(); }, { once: true });
 
   clear(view, h('div.page',
     h('section.hero',
@@ -203,6 +204,7 @@ function carCard(car) {
       h('div.car-sub', [car.variantLabel, car.year].filter(Boolean).join(' · ')),
       h('div.car-vin', car.vin),
       dueBadge(S.services.due(car.vin)),
+      bookmarkCount(S.bookmarks.forVariant(car.ldp, car.variantKey).length),
       h('button.link', { type: 'button', onclick: (e) => { e.stopPropagation(); go(`history/${encodeURIComponent(car.vin)}`); } }, 'Service history')),
     h('div.car-actions', { onclick: (e) => e.stopPropagation() },
       iconButton('edit', 'Rename', async () => {
@@ -213,6 +215,40 @@ function carCard(car) {
         const ok = await dialog({ title: `Remove ${car.name}?`, body: 'It’s only removed from My garage – its service history is kept, and comes back if you add the car again with its VIN.', buttons: [{ label: 'Cancel', value: false }, { label: 'Remove', value: true, primary: true }] });
         if (ok) S.garage.remove(car.vin);
       })));
+}
+
+function bookmarkCount(n) {
+  return n ? h('div.car-marks', icon('star'), `${n} bookmark${n === 1 ? '' : 's'}`) : null;
+}
+
+// ------------------------------------------------------------------ bookmarks --
+/** Asks for an optional note. Resolves with { note } to save, 'remove', or null if cancelled. */
+async function bookmarkDialog(existing, title, what) {
+  const r = await dialog({
+    title: existing ? 'Bookmark' : `Bookmark this ${what}`,
+    body: title,
+    input: { value: existing ? existing.note || '' : '', label: 'Note (optional)', placeholder: 'Note (optional) – e.g. Torque 25 Nm, done March 2027' },
+    buttons: existing
+      ? [{ label: 'Remove bookmark', value: 'remove' }, { label: 'Cancel', value: null }, { label: 'Save', value: true, primary: true }]
+      : [{ label: 'Cancel', value: null }, { label: 'Bookmark', value: true, primary: true }],
+  });
+  if (r === null || r === undefined) return null;
+  if (r === 'remove') return 'remove';
+  return { note: String(r).trim() };
+}
+/** Star button: filled when bookmarked; opens the note dialog. */
+function starButton({ ldp, variantKey, kind, ref, title, detail }) {
+  const existing = S.bookmarks.find(ldp, variantKey, kind, ref);
+  const what = kind === 'system' ? 'system' : 'document';
+  return h(`button.icon-btn.star${existing ? '.on' : ''}`, {
+    type: 'button', title: existing ? 'Bookmarked – edit note or remove' : `Bookmark this ${what}`,
+    'aria-label': existing ? 'Bookmarked – edit note or remove' : `Bookmark this ${what}`, 'aria-pressed': String(!!existing),
+    onclick: async () => {
+      const r = await bookmarkDialog(existing, title, what);
+      if (r === 'remove') { if (existing) await S.bookmarks.remove(existing.id); toast('Bookmark removed.', 2000); }
+      else if (r) { await S.bookmarks.put({ ldp, variantKey, kind, ref, title, detail: detail || '', note: r.note }); toast(existing ? 'Bookmark saved.' : 'Bookmarked.', 2000); }
+    },
+  }, icon('star'));
 }
 
 // ----------------------------------------------------------------------- VIN --
@@ -377,6 +413,8 @@ function carScreen(ldp, key) {
     clear(docTitle, ref ? h('div', h('div.doc-name', loadedDoc ? loadedDoc.title : 'Loading…'), loadedDoc && loadedDoc.nature ? h('div.doc-nature', loadedDoc.nature) : null) : null);
     const logCar = S.garage.cars.find((c) => c.ldp === ldp && c.variantKey === key) || S.garage.cars.find((c) => c.ldp === ldp);
     clear(docTools, ref ? [
+      loadedDoc && loadedDoc.title !== 'Not available'
+        ? starButton({ ldp, variantKey: key, kind: 'doc', ref, title: loadedDoc.title || ref, detail: loadedDoc.nature || '' }) : null,
       logCar ? h('button.btn.small', { type: 'button', title: `Add this job to ${logCar.name}’s service history`, onclick: () => {
         jobDraft = { ldp, variantKey: key, ref, title: (loadedDoc && loadedDoc.title) || ref };
         go(`job/${encodeURIComponent(logCar.vin)}/new`);
@@ -424,11 +462,28 @@ function carScreen(ldp, key) {
         }
       });
     });
+    const marks = S.bookmarks.forVariant(ldp, key);
+    const markItems = marks.length ? [
+      h('div.tree-top', 'Bookmarks'),
+      marks.map((b) => h('div.mark-row',
+        h(`button.tree-item.mark${(b.kind === 'doc' ? state.doc : state.fct) === b.ref ? '.on' : ''}`, {
+          type: 'button', title: b.kind === 'system' ? 'Open this system' : 'Open this document',
+          onclick: () => (b.kind === 'system' ? nav({ fct: b.ref, doc: null }) : nav({ doc: b.ref })),
+        },
+          h('span.mark-title', icon(b.kind === 'system' ? 'folder' : 'pdf'), b.title),
+          b.detail ? h('span.mark-sub', b.detail) : null,
+          b.note ? h('span.mark-note', b.note) : null),
+        iconButton('edit', 'Edit note or remove', async () => {
+          const r = await bookmarkDialog(b, b.title, b.kind === 'system' ? 'system' : 'document');
+          if (r === 'remove') await S.bookmarks.remove(b.id);
+          else if (r) await S.bookmarks.put({ ...b, note: r.note });
+        }))),
+    ] : [];
     const scroll = tree.scrollTop;
     clear(tree, h('div.tree-head',
       h('button.btn.small', { type: 'button', onclick: () => go(`model/${ldp}`) }, 'Change version'),
       packEl,
-    ), items);
+    ), markItems, items);
     tree.scrollTop = scroll;
   }
   const countLine = (types) => (types || []).map((t) => `${t.label} ${t.refs.length}`).join(' · ');
@@ -552,7 +607,10 @@ function carScreen(ldp, key) {
     if (docsFor !== state.fct) { tab = 0; docsFor = state.fct; }
     const t = types[Math.min(tab, types.length - 1)];
     const list = h('div.doc-list', spinner());
+    const sysName = findLabel(data.domains, state.fct) || '';
     clear(docsBody,
+      h('div.system-head', h('span.system-name', sysName),
+        starButton({ ldp, variantKey: key, kind: 'system', ref: state.fct, title: sysName, detail: systemPath(data.domains, state.fct) })),
       h('div.tabs', { role: 'tablist' }, types.map((x, i) => h(`button.tab${x === t ? '.on' : ''}`, {
         type: 'button', role: 'tab', 'aria-selected': String(x === t), onclick: () => { tab = i; drawDocs(); },
       }, `${x.label} (${x.refs.length})`))),
@@ -565,6 +623,19 @@ function carScreen(ldp, key) {
       h('span.doc-item-ref', d.refDisplay))));
   }
   const markDoc = () => docs.querySelectorAll('.doc-item').forEach((b) => b.classList.toggle('on', b.dataset.ref === state.doc));
+  // Redraw stars and the Bookmarks list when bookmarks change.
+  const unsubMarks = S.bookmarks.subscribe(() => {
+    if (!data) return;
+    drawTree();
+    drawDocHead();
+    const head = docsBody.querySelector('.system-head');
+    if (head && state.fct) {
+      const name = findLabel(data.domains, state.fct) || '';
+      head.replaceChildren(h('span.system-name', name),
+        starButton({ ldp, variantKey: key, kind: 'system', ref: state.fct, title: name, detail: systemPath(data.domains, state.fct) }));
+    }
+  });
+  view.addEventListener('detach', unsubMarks, { once: true });
 
   setBar({ title: car ? car.name : model ? model.name : ldp, subtitle: '…' });
   const ready = S.library.variant(ldp, key).then((d) => {
@@ -597,6 +668,23 @@ function carScreen(ldp, key) {
       }
     },
   };
+}
+
+/** A system's name in the tree, and where it sits ("Mechanical › Engine"). */
+function findLabel(ds, id) {
+  for (const d of ds) { if (d.id === id) return d.label; const x = findLabel(d.children, id); if (x) return x; }
+  return null;
+}
+function systemPath(ds, id) {
+  const walk = (list, trail) => {
+    for (const d of list) {
+      if (d.id === id) return trail;
+      const r = walk(d.children || [], [...trail, d.label]);
+      if (r) return r;
+    }
+    return null;
+  };
+  return (walk(ds, []) || []).join(' › ');
 }
 
 // ----------------------------------------------------------- service history --
@@ -756,7 +844,7 @@ async function checkReminders() {
 // -------------------------------------------------------------------- backup --
 async function backUp() {
   try {
-    const f = await host.backup.save(makeBackup(S.garage, S.services, S.info.version), `ServiceBook-backup-${today()}.json`);
+    const f = await host.backup.save(makeBackup(S.garage, S.services, S.info.version, S.bookmarks), `ServiceBook-backup-${today()}.json`);
     if (f) toast('Backup saved.');
   } catch (e) { toast(`Backup failed: ${e.message}`); }
 }
@@ -764,9 +852,10 @@ async function restore() {
   try {
     const json = await host.backup.open();
     if (!json) return;
-    const r = await restoreBackup(json, S.garage, S.services);
-    toast(r.cars || r.jobs
-      ? `Restored ${r.cars} car${r.cars === 1 ? '' : 's'} (${r.newCars} new) and ${r.jobs} service job${r.jobs === 1 ? '' : 's'} (${r.newJobs} new).`
+    const r = await restoreBackup(json, S.garage, S.services, S.bookmarks);
+    toast(r.cars || r.jobs || r.bookmarks
+      ? `Restored ${r.cars} car${r.cars === 1 ? '' : 's'} (${r.newCars} new), ${r.jobs} service job${r.jobs === 1 ? '' : 's'} (${r.newJobs} new)`
+        + (r.bookmarks ? ` and ${r.bookmarks} bookmark${r.bookmarks === 1 ? '' : 's'} (${r.newBookmarks} new).` : '.')
       : 'That backup is empty.', 6000);
     route();
   } catch (e) { toast(`Couldn’t restore: ${e.message}`); }
@@ -817,10 +906,11 @@ function downloadsScreen() {
 // --------------------------------------------------------------------- start --
 async function start() {
   try {
-    const [catalog, vin, garage, services, settings, info, packs] = await Promise.all([
+    const [catalog, vin, garage, services, settings, info, packs, bookmarks] = await Promise.all([
       Catalog.load(), VinDecoder.load(), new Garage().load(), new ServiceLog().load(), new Settings().load(), host.info(), host.packs.state(),
+      new Bookmarks().load(),
     ]);
-    Object.assign(S, { catalog, vin, garage, services, settings, info, packs, library: new Library(catalog), background: await host.background.get() });
+    Object.assign(S, { catalog, vin, garage, services, settings, info, packs, bookmarks, library: new Library(catalog), background: await host.background.get() });
   } catch (e) {
     clear(view, message(`ServiceBook couldn’t start: ${e.message}`));
     return;

@@ -183,9 +183,30 @@ async function servePack(dir) {
     await preview.screenshot({ path: path.join(out, '4b-print-preview.png') });
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().filter((w) => /\.pdf$/.test(w.webContents.getURL())).forEach((w) => w.close()));
 
+    step('bookmark the document (with a note) and its system');
+    await win.click('.doc-tools .icon-btn.star');
+    await win.waitForSelector('.dialog');
+    await win.fill('.dialog input.field', 'Torque 25 Nm');
+    await win.click('.dialog .btn.primary');
+    await win.waitForSelector('.doc-tools .icon-btn.star.on');
+    await win.click('.system-head .icon-btn.star');
+    await win.waitForSelector('.dialog');
+    await win.click('.dialog .btn.primary');
+    await win.waitForSelector('.system-head .icon-btn.star.on');
+    await win.waitForSelector('.mark-row >> nth=1');
+    const marks = await win.$$eval('.mark-row .tree-item.mark', (els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
+    console.log(`  bookmarks: ${marks.join(' | ')}`);
+    if (!marks.some((m) => m.includes('Torque 25 Nm'))) throw new Error('bookmark note missing');
+    await shot('4c-bookmarks');
+    step('a bookmark opens its document');
+    await win.click('.tree-item.leaf >> nth=0').catch(() => {});
+    await win.click('.mark-row .tree-item.mark:has(.mark-note)');
+    await win.waitForSelector('.doc-tools .icon-btn.star.on');
+
     step('My garage has the car');
     await win.evaluate(() => { location.hash = '#/'; });
     await win.waitForSelector('.car-card');
+    await win.waitForSelector('.car-card .car-marks:has-text("2 bookmarks")');
     await shot('5-home-garage');
     const saved = JSON.parse(fs.readFileSync(path.join(userData, 'garage.json'), 'utf8'));
     if (!saved.length || saved[0].vin !== VIN) throw new Error('Car was not saved to My garage');

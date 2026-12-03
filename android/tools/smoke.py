@@ -109,7 +109,21 @@ for n in nodes():
         b = list(map(int, re.findall(r"\d+", n.get("bounds"))))
         sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); note("tapped first document"); break
 step("06-document", 15)
+# Bookmark it with a note, then check it's listed on the car's page
+tap("Bookmark this document"); time.sleep(2)
+for n in nodes():
+    if n.get("class") == "android.widget.EditText":
+        b = list(map(int, re.findall(r"\d+", n.get("bounds"))))
+        sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); break
+time.sleep(1); sh("shell", "input", "text", "Torque%s25%sNm"); time.sleep(1)
+tap(r"^Bookmark\|", contains=False); step("06b-bookmarked", 3)
 sh("shell", "input", "keyevent", "4"); step("07-back", 3)
+sh("shell", "input", "keyevent", "4"); time.sleep(2)
+for i in range(14): swipe_down()
+step("07b-car-page-bookmarks", 3)
+if "Torque 25 Nm" not in screen_text(): note("!!! bookmark not shown on the car page")
+tap("ENGINE COVER"); step("07c-bookmark-opens", 12)
+sh("shell", "input", "keyevent", "4"); time.sleep(2)
 
 # Model browse from home
 for _ in range(4): sh("shell", "input", "keyevent", "4"); time.sleep(1)

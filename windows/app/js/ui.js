@@ -54,6 +54,7 @@ const ICONS = {
   wrench: 'M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5zM14.5 6.5l3-3a4 4 0 0 0-5 5',
   plus: 'M12 5v14M5 12h14',
   history: 'M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4M12 8v4l3 2',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z',
 };
 export function icon(name, label) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -89,7 +90,7 @@ export function dialog({ title, body, buttons = [{ label: 'OK', value: true, pri
   return new Promise((resolve) => {
     let field = null;
     const close = (v) => { back.remove(); resolve(v); };
-    if (input) field = h('input.field', { type: 'text', value: input.value || '', 'aria-label': input.label || title });
+    if (input) field = h('input.field', { type: 'text', value: input.value || '', placeholder: input.placeholder || '', maxlength: input.maxlength || 500, 'aria-label': input.label || title });
     const box = h('div.dialog', { role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       h('h2', title),
       body ? (body instanceof Node ? body : h('p', body)) : null,

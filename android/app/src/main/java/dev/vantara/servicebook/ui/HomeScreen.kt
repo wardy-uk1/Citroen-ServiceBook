@@ -67,6 +67,7 @@ fun HomeScreen(nav: NavHostController) {
     val cars by app.garage.cars.collectAsState()
     val installed by app.packs.installed.collectAsState()
     val services by app.services.records.collectAsState()
+    val marks by app.bookmarks.all.collectAsState()
     var vin by rememberSaveable { mutableStateOf("") }
     val context = androidx.compose.ui.platform.LocalContext.current
     var crash by remember { mutableStateOf(dev.vantara.servicebook.CrashLog.read(context)) }
@@ -89,8 +90,9 @@ fun HomeScreen(nav: NavHostController) {
             try {
                 val r = app.backup.restore(uri)
                 toast(
-                    if (r.cars == 0 && r.jobs == 0) "That backup is empty."
-                    else "Restored ${r.cars} car${if (r.cars == 1) "" else "s"} (${r.newCars} new) and ${r.jobs} service job${if (r.jobs == 1) "" else "s"} (${r.newJobs} new).",
+                    if (r.cars == 0 && r.jobs == 0 && r.bookmarks == 0) "That backup is empty."
+                    else "Restored ${r.cars} car${if (r.cars == 1) "" else "s"} (${r.newCars} new), ${r.jobs} service job${if (r.jobs == 1) "" else "s"} (${r.newJobs} new)" +
+                        (if (r.bookmarks > 0) " and ${r.bookmarks} bookmark${if (r.bookmarks == 1) "" else "s"} (${r.newBookmarks} new)." else "."),
                 )
             } catch (e: Exception) { toast("Couldn’t restore: ${friendly(e)}") }
         }
@@ -176,6 +178,7 @@ fun HomeScreen(nav: NavHostController) {
                         val repo = app.catalog.byLdp(car.ldp)?.repo
                         CarCard(car, offline = repo != null && installed.containsKey(repo),
                             due = app.services.due(car.vin, services),
+                            bookmarks = app.bookmarks.forVariant(car.ldp, car.variantKey, marks).size,
                             onOpen = { nav.navigate(Routes.variant(car.ldp, car.variantKey)) },
                             onHistory = { nav.navigate(Routes.history(car.vin)) },
                             onDownload = { nav.navigate(Routes.DOWNLOADS) })
@@ -206,7 +209,7 @@ fun HomeScreen(nav: NavHostController) {
 }
 
 @Composable
-private fun CarCard(car: Car, offline: Boolean, due: dev.vantara.servicebook.data.Due?, onOpen: () -> Unit, onHistory: () -> Unit, onDownload: () -> Unit) {
+private fun CarCard(car: Car, offline: Boolean, due: dev.vantara.servicebook.data.Due?, bookmarks: Int, onOpen: () -> Unit, onHistory: () -> Unit, onDownload: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf(false) }
@@ -222,6 +225,7 @@ private fun CarCard(car: Car, offline: Boolean, due: dev.vantara.servicebook.dat
                 Text(car.variantLabel + (car.year?.let { " · $it" } ?: ""), style = MaterialTheme.typography.bodySmall)
                 Text(car.vin, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                 if (offline) Text("Available offline", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                if (bookmarks > 0) Text("★ $bookmarks bookmark${if (bookmarks == 1) "" else "s"}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 if (due != null) Text(dueLine(due), style = MaterialTheme.typography.labelMedium, color = dueColor(due), fontWeight = FontWeight.SemiBold)
                 TextButton(onClick = onHistory, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text("Service history") }
             }

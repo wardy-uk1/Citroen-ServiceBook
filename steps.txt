@@ -1,0 +1,43 @@
+[01-home] Find your car by VIN | It’s on your V5C logbook, at the bottom of the windscreen and on the door pillar. | VIN | Scan VIN with camera | Find my car | Scan | Private vehicles | AX | SAXO | C-ZERO | C1 | C2 | DS3 | C3 | C3 II | C3 (A51) | C3 PLURIEL | C3 PICASSO | Citroën ServiceBook | Offline downloads | More
+tapped VIN box
+tapped 'Find my car'
+[02-vin] Citroën | Model year 2014 | C4 PICASSO (B78) | 1.6 HDi (DV6C) | Nearly there – the VIN doesn’t say which of these it is: | Save to My garage | C4 Picasso – 5 seats | FAMILY SALOON · 1.6 HDi (DV6C) | Open | Grand C4 Picasso – 7 seats | ESTATE - LEISURE · 1.6 HDi (DV6C) | VF73A9HC8EJ825012 | Back | Your car
+tapped '5 seats'
+[03-variant] Mechanical | Engine | Gearbox assembly | Transmission | Suspension assembly | Steering | Braking | Bodywork | Front section | Rear section | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C) | Search this car
+screen 320x640
+[03b-scrolled-bottom] Engine electricity | Electrical harnesses | Lighting - signalling | Driver information | Washing and wiping | Protections and doors | Instruments and controls | Driving assistance | Comfort and convenience | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C) | Search this car
+tapped 'Search this car'
+[03c-search] timing belt | Clear | Part numbers (1) | TIMING BELT  × 01 | 1608745980 | 141 DTS | No. 05 on CAMSHAFT BELT CAMSHAFT GEAR · tap a number to copy it | Invoicing times (1) | Back | Search | C4 PICASSO (B78) · FAMILY SALOON · 1.6 HDi (DV6C)
+tapped 'Removing-Refitting'
+[03d-search-result-doc] Back | Removing-Refitting: timing belt | Removal-fitting · C4 PICASSO (B78) | Log this job in C4 PICASSO (B78)’s service history | Bookmark this document | Print or save as PDF
+[after-search-back] Mechanical | Engine | Gearbox assembly | Transmission | Suspension assembly | Steering | Braking | Bodywork | Front section | Rear section | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C) | Search this car
+tapped 'Engine'
+[04-engine-open] Mechanical | Engine | Engine assembly | Parts 4 · Repair procedures 9 · Invoicing times 11 | Engine block | Parts 1 | Crankshaft | Parts 3 · Repair procedures 3 · Invoicing times 4 | Cylinder head | Parts 2 · Repair procedures 6 · Invoicing times 9 | Timing gear | Parts 2 · Repair procedures 5 · Invoicing times 12 | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C) | Search this car
+tapped 'Engine assembly'
+[05-doclist] Parts (4) | Repair procedures (9) | Invoicing times (11) | ENGINE COVER | 0570 01 002260A | ENGINE | 0570 01 002060A | FIXING POWER UNIT | 0570 01 348060A | 0570 01 348055A | Back | Engine assembly | C4 PICASSO (B78) | Bookmark this system
+tapped first document
+[06-document] ENGINE COVER | 13/12/12 · 0570 01 002260A | doc | 01 | 98 047 468 80 | Click to copy | 02 | 98 047 470 80 | ENGINE COVER AR | AR | 03 | 98 003 948 80 | ELASTIC DOWEL | 05 | 0137 F2 | SUPPORT SUP | SUPPORT | SUP | 07 | 98 056 816 80 | SUPPORT AR | 10 | 16 092 672 80 | RIVET | 70 | 6936 91 | NUT WITH BASE 6X100-6-10 | NUT WITH BASE | 6X100-6-10 | 71 | 6923 H0 | SELF LOCKING SELF-TAP SCREWS 6X100-16 | SELF LOCKING SELF-TAP SCREWS | 6X100-16 | 72 | 6925 W6 | SCREW WITH BASE 6X100-16 | SCREW WITH BASE | Back | C4 PICASSO (B78) | Log this job in C4 PICASSO (B78)’s service history | Bookmark this document | Print or save as PDF
+tapped 'Bookmark this document'
+tapped '^Bookmark\|'
+[06b-bookmarked] ENGINE COVER | 13/12/12 · 0570 01 002260A | doc | 01 | 98 047 468 80 | Click to copy | 02 | 98 047 470 80 | ENGINE COVER AR | AR | 03 | 98 003 948 80 | ELASTIC DOWEL | 05 | 0137 F2 | SUPPORT SUP | SUPPORT | SUP | 07 | 98 056 816 80 | SUPPORT AR | 10 | 16 092 672 80 | RIVET | 70 | 6936 91 | NUT WITH BASE 6X100-6-10 | NUT WITH BASE | 6X100-6-10 | 71 | 6923 H0 | SELF LOCKING SELF-TAP SCREWS 6X100-16 | SELF LOCKING SELF-TAP SCREWS | 6X100-16 | 72 | 6925 W6 | SCREW WITH BASE 6X100-16 | SCREW WITH BASE | Back | C4 PICASSO (B78) | Log this job in C4 PICASSO (B78)’s service history | Bookmarked – edit or remove | Print or save as PDF
+[07-back] Parts (4) | Repair procedures (9) | Invoicing times (11) | ENGINE COVER | 0570 01 002260A | ENGINE | 0570 01 002060A | FIXING POWER UNIT | 0570 01 348060A | 0570 01 348055A | Back | Engine assembly | C4 PICASSO (B78) | Bookmark this system
+[07b-car-page-bookmarks] Bookmarks | Edit note or remove | ENGINE COVER | Torque 25 Nm | Mechanical | Engine | Gearbox assembly | Transmission | Suspension assembly | Steering | Braking | Back | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C) | Search this car
+tapped 'ENGINE COVER'
+[07c-bookmark-opens] ENGINE COVER | 13/12/12 · 0570 01 002260A | doc | 01 | 98 047 468 80 | Click to copy | 02 | 98 047 470 80 | ENGINE COVER AR | AR | 03 | 98 003 948 80 | ELASTIC DOWEL | 05 | 0137 F2 | SUPPORT SUP | SUPPORT | SUP | 07 | 98 056 816 80 | SUPPORT AR | 10 | 16 092 672 80 | RIVET | 70 | 6936 91 | NUT WITH BASE 6X100-6-10 | NUT WITH BASE | 6X100-6-10 | 71 | 6923 H0 | SELF LOCKING SELF-TAP SCREWS 6X100-16 | SELF LOCKING SELF-TAP SCREWS | 6X100-16 | 72 | 6925 W6 | SCREW WITH BASE 6X100-16 | SCREW WITH BASE | Back | C4 PICASSO (B78) | Log this job in C4 PICASSO (B78)’s service history | Bookmarked – edit or remove | Print or save as PDF
+[08-home-again] Find your car by VIN | It’s on your V5C logbook, at the bottom of the windscreen and on the door pillar. | VIN | Scan VIN with camera | Find my car | Scan | My garage | C4 PICASSO (B78) | FAMILY SALOON · 1.6 HDi (DV6C) · 2014 | VF73A9HC8EJ825012 | ★ 1 bookmark | Service history | More | Private vehicles | Citroën ServiceBook | Offline downloads
+tapped 'Offline downloads'
+[09-downloads] Download a model to keep its documents, diagrams and labour times on this device. It then works with no signal, and keeps working even if the online backup ever disappears. Downloads come straight from GitHub; use Wi-Fi, as most models are 50–150 MB. | Your cars | C4 PICASSO (B78) | About 103 MB · 2101 documents | Download | All models | AX | About 82 MB · 2935 documents | BERLINGO | Back | Offline downloads | 1 MB used · 4.9 GB free
+tapped '^Download\|'
+[09c-download-done] Download a model to keep its documents, diagrams and labour times on this device. It then works with no signal, and keeps working even if the online backup ever disappears. Downloads come straight from GitHub; use Wi-Fi, as most models are 50–150 MB. | Your cars | C4 PICASSO (B78) | Downloaded · 90 MB | Delete | All models | AX | About 82 MB · 2935 documents | Download | BERLINGO | About 150 MB · 3837 documents | Back | Offline downloads | 90 MB used · 4.9 GB free
+tapped 'Scan VIN with camera'
+[10-scan] Allow ServiceBook to take pictures and record video? | While using the app | Only this time | Don’t allow
+finished without crash
+---- app warnings/errors ----
+12-03 16:21:41.542  2596  2601 W ara.servicebook: Cleared Reference was only reachable from finalizer (only reported once)
+12-03 16:22:09.709  1053  1070 W ndroid.settings: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~dUH0E35CSrtff8EoEImAnQ==/dev.vantara.servicebook-74zIkWbZC7gaN0vQjD84kQ==/base.apk' with 1 weak references
+12-03 16:22:09.731   553   579 W ProcessStats: Tracking association SourceState{f9de775 com.google.android.googlequicksearchbox:search/10144 BTop #7600} whose proc state 2 is better than process ProcessState{5378a48 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (0 skipped)
+12-03 16:22:09.882   553  1741 W InputManager-JNI: Input channel object '147011c dev.vantara.servicebook/dev.vantara.servicebook.MainActivity (client)' was disposed without first being removed with the input manager!
+12-03 16:22:12.046   553  1074 W InputManager-JNI: Input channel object '3e2a61f Splash Screen dev.vantara.servicebook (client)' was disposed without first being removed with the input manager!
+12-03 16:22:12.063   553  1206 W PackageConfigPersister: App-specific configuration not found for packageName: dev.vantara.servicebook and userId: 0
+12-03 16:22:36.054   553   572 W JobScheduler: Job didn't exist in JobStore: 8016805 #u0a209/2 dev.vantara.servicebook/androidx.work.impl.background.systemjob.SystemJobService
+12-03 16:22:48.385   553  2410 W ProcessStats: Tracking association SourceState{f9de775 com.google.android.googlequicksearchbox:search/10144 ImpBg #7854} whose proc state 6 is better than process ProcessState{5378a48 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (9 skipped)

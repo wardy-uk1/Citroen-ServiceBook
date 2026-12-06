@@ -165,6 +165,7 @@ fun DocScreen(nav: NavHostController, ldp: String, key: String, ref: String, hig
                 "loaded" -> {
                     title = m.optString("title").ifBlank { null }
                     nature = m.optString("nature")
+                    title?.let { app.recent.add(ldp, key, ref, it) }
                     subtitle = listOf(m.optString("nature"), model?.name ?: "").filter { it.isNotBlank() }.joinToString(" · ")
                 }
                 "openDoc" -> m.optString("ref").takeIf { it.isNotBlank() }?.let { nav.navigate(Routes.doc(ldp, key, it)) }

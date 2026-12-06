@@ -11,7 +11,8 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 **Download:** the latest `ServiceBook-x.y.z.apk` from [Releases](https://github.com/wardy-uk1/Citroen-ServiceBook/releases). Open it on your phone to install.
 
 - **Search by VIN** (typed in, or **scanned with the camera**). Text is read on the phone; no pictures are sent anywhere.
-- **My garage**: save your cars, rename them, open them with one tap.
+- **My garage**: save your cars, rename them, fix their VIN (⋮ → Edit VIN), open them with one tap.
+- **Recently viewed**: your last few documents on the home screen, one tap to reopen. All models fold away under **Browse all models**, with a filter box.
 - **Offline downloads**: download a whole model (documents, diagrams, labour times) so it works with no signal and keeps working even if the online backup disappears.
 - **Search** your car's documents (titles and full text), grouped into parts, repair procedures and labour times. Works offline once the model is downloaded.
 - **Find part numbers**: in the same search, type a part name ("oil filter") to get its part numbers, or a part number (with or without spaces) to find its diagram – opening it highlights the part. The first search on a car indexes its parts diagrams; after that it's instant. Recent searches for each car are kept under the search box.

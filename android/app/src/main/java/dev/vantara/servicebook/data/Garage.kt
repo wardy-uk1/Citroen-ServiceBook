@@ -39,6 +39,8 @@ class Garage(context: Context) {
     fun put(car: Car) = save(_cars.value.filterNot { it.vin == car.vin } + car)
     fun rename(vin: String, name: String) = save(_cars.value.map { if (it.vin == vin) it.copy(name = name) else it })
     fun remove(vin: String) = save(_cars.value.filterNot { it.vin == vin })
+    /** Corrects a car's VIN (e.g. a camera misread). The caller moves its service history too. */
+    fun changeVin(old: String, new: String) = save(_cars.value.map { if (it.vin == old) it.copy(vin = new) else it })
 
     companion object {
         fun toJson(list: List<Car>) = JSONArray().apply {

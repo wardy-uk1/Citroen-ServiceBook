@@ -51,6 +51,8 @@ class ServiceLog(context: Context) {
 
     fun put(r: ServiceRecord) = save(_records.value.filterNot { it.id == r.id } + r)
     fun delete(id: String) = save(_records.value.filterNot { it.id == id })
+    /** Moves a car's jobs to its corrected VIN. */
+    fun changeVin(old: String, new: String) = save(_records.value.map { if (it.vin == old) it.copy(vin = new) else it })
 
     /** Adds or updates (by id) every record in [list]; returns how many were new. */
     fun merge(list: List<ServiceRecord>): Int {

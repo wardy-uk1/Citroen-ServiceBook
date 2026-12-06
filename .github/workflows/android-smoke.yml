@@ -2,6 +2,10 @@ name: Android smoke test
 
 on:
   workflow_dispatch:
+    inputs:
+      build_run:
+        description: "Test the APK from this 'Android app' run (e.g. a pull request build) instead of the latest release"
+        required: false
   workflow_run:
     workflows: ["Android app"]
     types: [completed]
@@ -23,11 +27,20 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Get latest APK
-        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Get the APK
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          # A pull request build is tested from its own artifact (nothing is released for those);
+          # everything else tests the latest release.
+          BUILD_RUN: "${{ inputs.build_run || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.id) || '' }}"
         run: |
-          TAG=$(gh api repos/${{ github.repository }}/releases -q '[.[]|select(.tag_name|startswith("android-v"))][0].tag_name')
-          gh release download "$TAG" -R ${{ github.repository }} -p '*.apk' -D apk
+          if [ -n "$BUILD_RUN" ]; then
+            gh run download "$BUILD_RUN" -R ${{ github.repository }} -p 'ServiceBook-android-*' -D apk
+            find apk -name '*.apk' -exec mv {} apk/ \;
+          else
+            TAG=$(gh api repos/${{ github.repository }}/releases -q '[.[]|select(.tag_name|startswith("android-v"))][0].tag_name')
+            gh release download "$TAG" -R ${{ github.repository }} -p '*.apk' -D apk
+          fi
           ls -la apk
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2

@@ -47,8 +47,20 @@ class VinAnalyzer(private val onVin: (String) -> Unit) : ImageAnalysis.Analyzer 
             val fixed = squashed.map { when (it) { 'O', 'Q' -> '0'; 'I' -> '1'; else -> it } }.joinToString("")
             // Prefer something that starts like a Citroën VIN.
             val idx = listOf("VF7", "VR7").map { fixed.indexOf(it) }.filter { it >= 0 }.minOrNull()
-            if (idx != null && fixed.length - idx >= 17) return fixed.substring(idx, idx + 17)
+            if (idx != null && fixed.length - idx >= 17) return serialDigits(fixed.substring(idx, idx + 17))
             return VIN.find(fixed)?.value
+        }
+
+        /**
+         * On Citroën VINs the last six characters (the serial number) are always digits,
+         * so letters read there are OCR mistakes: Z→2, S→5, B→8, G→6, T→7, D→0, A→4.
+         */
+        fun serialDigits(vin: String): String {
+            if (vin.length != 17) return vin
+            val serial = vin.substring(11).map {
+                when (it) { 'Z' -> '2'; 'S' -> '5'; 'B' -> '8'; 'G' -> '6'; 'T' -> '7'; 'D' -> '0'; 'A' -> '4'; 'L' -> '1'; else -> it }
+            }.joinToString("")
+            return vin.substring(0, 11) + serial
         }
     }
 }

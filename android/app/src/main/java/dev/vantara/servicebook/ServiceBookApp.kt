@@ -27,12 +27,30 @@ class ServiceBookApp : Application() {
     val services by lazy { ServiceLog(this) }
     val bookmarks by lazy { Bookmarks(this) }
     val backup by lazy { Backup(this, garage, services, bookmarks) }
+    val recent by lazy { dev.vantara.servicebook.data.Recent(this) }
 
     override fun onCreate() {
         super.onCreate()
         instance = this
         CrashLog.install(this)
         Reminders.schedule(this)
+        fixScannedVins()
+    }
+
+    /**
+     * Earlier versions could save a camera-misread VIN (e.g. a Z for a 2 in the serial
+     * number, which is always digits). Correct those once, moving their service history too.
+     */
+    private fun fixScannedVins() {
+        try {
+            garage.cars.value.forEach { car ->
+                if (!car.vin.startsWith("VF7") && !car.vin.startsWith("VR7")) return@forEach
+                val fixed = dev.vantara.servicebook.vin.VinAnalyzer.serialDigits(car.vin)
+                if (fixed == car.vin || garage.cars.value.any { it.vin == fixed } || vin.decode(fixed).error != null) return@forEach
+                services.changeVin(car.vin, fixed)
+                garage.changeVin(car.vin, fixed)
+            }
+        } catch (_: Exception) { /* never block start-up over this */ }
     }
 
     companion object {

@@ -25,6 +25,13 @@ import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -69,6 +76,9 @@ fun HomeScreen(nav: NavHostController) {
     val services by app.services.records.collectAsState()
     val marks by app.bookmarks.all.collectAsState()
     var vin by rememberSaveable { mutableStateOf("") }
+    val recent by app.recent.docs.collectAsState()
+    var browseOpen by rememberSaveable { mutableStateOf(app.garage.cars.value.isEmpty()) }
+    var modelFilter by rememberSaveable { mutableStateOf("") }
     val context = androidx.compose.ui.platform.LocalContext.current
     var crash by remember { mutableStateOf(dev.vantara.servicebook.CrashLog.read(context)) }
     val update by app.updater.state.collectAsState()
@@ -141,34 +151,33 @@ fun HomeScreen(nav: NavHostController) {
                     }
                 }
                 item {
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text("Find your car by VIN", style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                "It’s on your V5C logbook, at the bottom of the windscreen and on the door pillar.",
-                                style = MaterialTheme.typography.bodySmall,
+                    // Compact VIN search: one row. The longer explanation only shows until a car is saved.
+                    val find = { if (vin.isNotEmpty()) nav.navigate(Routes.vin(vin)) }
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            OutlinedTextField(
+                                value = vin,
+                                onValueChange = { vin = it.uppercase().filter { c -> c.isLetterOrDigit() }.take(17) },
+                                placeholder = { Text(if (cars.isEmpty()) "Enter your VIN" else "Find a car by VIN") },
+                                leadingIcon = { Icon(Icons.Filled.Search, null) },
+                                trailingIcon = { IconButton(onClick = { nav.navigate(Routes.SCAN) }) { Icon(Icons.Filled.CameraAlt, "Scan VIN with camera") } },
+                                singleLine = true,
+                                shape = MaterialTheme.shapes.extraLarge,
+                                textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
+                                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, imeAction = ImeAction.Search, autoCorrectEnabled = false),
+                                keyboardActions = KeyboardActions(onSearch = { find() }),
+                                modifier = Modifier.weight(1f),
                             )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                OutlinedTextField(
-                                    value = vin,
-                                    onValueChange = { vin = it.uppercase().filter { c -> c.isLetterOrDigit() }.take(17) },
-                                    label = { Text("VIN") },
-                                    singleLine = true,
-                                    textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
-                                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, imeAction = ImeAction.Search, autoCorrectEnabled = false),
-                                    keyboardActions = KeyboardActions(onSearch = { if (vin.isNotEmpty()) nav.navigate(Routes.vin(vin)) }),
-                                    modifier = Modifier.weight(1f),
-                                )
+                            if (vin.isNotEmpty()) {
                                 Spacer(Modifier.width(8.dp))
-                                IconButton(onClick = { nav.navigate(Routes.SCAN) }) { Icon(Icons.Filled.CameraAlt, "Scan VIN with camera") }
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = { nav.navigate(Routes.vin(vin)) }, enabled = vin.isNotEmpty()) { Text("Find my car") }
-                                OutlinedButton(onClick = { nav.navigate(Routes.SCAN) }) {
-                                    Icon(Icons.Filled.CameraAlt, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Scan")
-                                }
+                                Button(onClick = find) { Text("Find") }
                             }
                         }
+                        if (cars.isEmpty()) Text(
+                            "Your VIN is on your V5C logbook, at the bottom of the windscreen and on the door pillar. Tap the camera to scan it.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                        )
                     }
                 }
 
@@ -185,10 +194,41 @@ fun HomeScreen(nav: NavHostController) {
                     }
                 }
 
-                app.catalog.groups.forEach { (group, models) ->
+                if (recent.isNotEmpty()) {
+                    item(key = "recent") {
+                        RecentCard(recent.take(5),
+                            onOpen = { d -> nav.navigate(Routes.doc(d.ldp, d.variantKey, d.ref)) },
+                            onClear = { app.recent.clear() })
+                    }
+                }
+
+                // All models: folded away once you have a car, with a filter box.
+                item(key = "browse") {
+                    Row(
+                        Modifier.fillMaxWidth().clickable { browseOpen = !browseOpen }.padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("Browse all models", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                        Text("${app.catalog.models.size}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(if (browseOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (browseOpen) "Hide models" else "Show models")
+                    }
+                }
+                if (browseOpen) item(key = "filter") {
+                    OutlinedTextField(
+                        value = modelFilter, onValueChange = { modelFilter = it },
+                        placeholder = { Text("Filter, e.g. C4, Berlingo, Xsara") },
+                        leadingIcon = { Icon(Icons.Filled.Search, null) },
+                        trailingIcon = { if (modelFilter.isNotEmpty()) IconButton(onClick = { modelFilter = "" }) { Icon(Icons.Filled.Clear, "Clear filter") } },
+                        singleLine = true, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (browseOpen) app.catalog.groups.forEach { (group, all) ->
+                    val f = modelFilter.trim()
+                    val models = if (f.isEmpty()) all else all.filter { it.name.contains(f, ignoreCase = true) }
+                    if (models.isEmpty()) return@forEach
                     item(key = "g-$group") {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(group, style = MaterialTheme.typography.titleLarge)
+                            Text(group, style = MaterialTheme.typography.titleMedium)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 models.forEach { m ->
                                     OutlinedButton(onClick = { nav.navigate(Routes.model(m.ldp)) }) {
@@ -212,6 +252,7 @@ fun HomeScreen(nav: NavHostController) {
 private fun CarCard(car: Car, offline: Boolean, due: dev.vantara.servicebook.data.Due?, bookmarks: Int, onOpen: () -> Unit, onHistory: () -> Unit, onDownload: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
+    var editingVin by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf(false) }
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onOpen),
@@ -234,12 +275,14 @@ private fun CarCard(car: Car, offline: Boolean, due: dev.vantara.servicebook.dat
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text("Service history") }, onClick = { menu = false; onHistory() })
                     DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; renaming = true })
+                    DropdownMenuItem(text = { Text("Edit VIN") }, onClick = { menu = false; editingVin = true })
                     if (!offline) DropdownMenuItem(text = { Text("Download for offline") }, onClick = { menu = false; onDownload() })
                     DropdownMenuItem(text = { Text("Remove from garage") }, onClick = { menu = false; removing = true })
                 }
             }
         }
     }
+    if (editingVin) EditVinDialog(car) { editingVin = false }
     if (renaming) {
         var name by remember { mutableStateOf(car.name) }
         AlertDialog(
@@ -350,4 +393,68 @@ private fun UpdateCard(
             }
         }
     }
+}
+
+@Composable
+private fun RecentCard(docs: List<dev.vantara.servicebook.data.RecentDoc>, onOpen: (dev.vantara.servicebook.data.RecentDoc) -> Unit, onClear: () -> Unit) {
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Recently viewed", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            TextButton(onClick = onClear) { Text("Clear") }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            docs.forEachIndexed { i, d ->
+                if (i > 0) HorizontalDivider()
+                ListItem(
+                    leadingContent = { Icon(Icons.Outlined.Description, null, tint = MaterialTheme.colorScheme.primary) },
+                    headlineContent = { Text(d.title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+                    supportingContent = { Text(app.catalog.byLdp(d.ldp)?.name ?: d.ldp, style = MaterialTheme.typography.bodySmall) },
+                    colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
+                    modifier = Modifier.clickable { onOpen(d) },
+                )
+            }
+        }
+    }
+}
+
+/** Correct a saved car's VIN; its service history moves with it (bookmarks follow the version, not the VIN). */
+@Composable
+private fun EditVinDialog(car: Car, onDone: () -> Unit) {
+    var text by remember { mutableStateOf(car.vin) }
+    val clean = app.vin.clean(text)
+    val result = remember(clean) { app.vin.decode(clean) }
+    val clash = clean != car.vin && app.garage.cars.value.any { it.vin == clean }
+    val problem = when {
+        clean.length < 17 -> null
+        result.error != null -> result.error
+        clash -> "Another car in My garage already has this VIN."
+        else -> null
+    }
+    AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text("Edit VIN") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Fix a typo or a misread scan. Service history stays with the car.", style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it.uppercase().filter { c -> c.isLetterOrDigit() }.take(17) },
+                    singleLine = true, isError = problem != null,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
+                    supportingText = { Text(problem ?: "${clean.length} of 17 characters") },
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = clean.length == 17 && problem == null,
+                onClick = {
+                    if (clean != car.vin) { app.services.changeVin(car.vin, clean); app.garage.changeVin(car.vin, clean) }
+                    onDone()
+                },
+            ) { Text("Save") }
+        },
+        dismissButton = { TextButton(onClick = onDone) { Text("Cancel") } },
+    )
 }

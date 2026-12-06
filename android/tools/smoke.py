@@ -81,7 +81,7 @@ for n in nodes():
 time.sleep(1)
 sh("shell", "input", "text", "VF73A9HC8EJ825012"); time.sleep(1)
 sh("shell", "input", "keyevent", "111")  # hide keyboard (ESC)
-tap("Find my car"); step("02-vin", 12)
+tap(r"^Find\|", contains=False); step("02-vin", 12)
 tap("5 seats"); step("03-variant", 12)
 W, H = map(int, re.findall(r"(\d+)x(\d+)", sh("shell", "wm", "size"))[-1])
 note(f"screen {W}x{H}")
@@ -128,6 +128,18 @@ sh("shell", "input", "keyevent", "4"); time.sleep(2)
 # Model browse from home
 for _ in range(4): sh("shell", "input", "keyevent", "4"); time.sleep(1)
 sh("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"); step("08-home-again", 4)
+t = screen_text()
+note("home: recently viewed " + ("shown" if "Recently viewed" in t else "MISSING") + "; models " + ("folded" if "Browse all models" in t and "SAXO" not in t else "open?"))
+tap("Browse all models"); time.sleep(2)
+for n in nodes():
+    if n.get("class") == "android.widget.EditText" and "Filter" in (n.get("text") or "") + (n.get("hint") or ""):
+        b = list(map(int, re.findall(r"\d+", n.get("bounds"))))
+        sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); break
+time.sleep(1); sh("shell", "input", "text", "berlingo"); step("08b-model-filter", 3)
+sh("shell", "input", "keyevent", "111"); time.sleep(1)
+# Edit VIN dialog opens from the car's menu
+tap("More"); time.sleep(1); tap("Edit VIN"); step("08c-edit-vin", 2)
+sh("shell", "input", "keyevent", "4"); time.sleep(1)
 tap("Offline downloads"); step("09-downloads", 5)
 tap(r"^Download\|", contains=False)
 for i in range(12):

@@ -162,6 +162,9 @@ def scroll_to(pattern, tries=12):
     return False
 
 # Workshop manuals (every make, from workshop-manuals.com, live)
+for _ in range(4):  # back to the home screen (the camera screen can take two Backs)
+    if "Find a car by VIN" in screen_text(): break
+    sh("shell", "input", "keyevent", "4"); time.sleep(2)
 scroll_to("Workshop manuals – every make")
 tap("Workshop manuals – every make"); step("11-wm-makes", 10)
 if "Citroën" not in screen_text(): scroll_to("Citroën")

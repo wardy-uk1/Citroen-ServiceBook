@@ -1,0 +1,407 @@
+[
+ {
+  "path": "/assets/css/site.css?v=20261216w",
+  "final": "https://workshop-manuals.com/assets/css/site.css?v=20261216w",
+  "status": 200,
+  "bytes": 57877,
+  "file": "assets_css_site.css_v_20261216w.html",
+  "type": "text/css",
+  "cache": "public, max-age=2592000"
+ },
+ {
+  "path": "/assets/logos/citroen.svg",
+  "final": "https://workshop-manuals.com/assets/logos/citroen.svg",
+  "status": 200,
+  "bytes": 4864,
+  "file": "assets_logos_citroen.svg.html",
+  "type": "image/svg+xml",
+  "cache": "public, max-age=2592000"
+ },
+ {
+  "path": "/assets/logos/ford.svg",
+  "final": "https://workshop-manuals.com/assets/logos/ford.svg",
+  "status": 200,
+  "bytes": 3577,
+  "file": "assets_logos_ford.svg.html",
+  "type": "image/svg+xml",
+  "cache": "public, max-age=2592000"
+ },
+ {
+  "path": "/assets/images/cars/ford-bronco-400.webp",
+  "final": "https://workshop-manuals.com/assets/images/cars/ford-bronco-400.webp",
+  "status": 200,
+  "bytes": 14308,
+  "file": "assets_images_cars_ford-bronco-400.webp.html",
+  "type": "image/webp",
+  "cache": "public, max-age=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/",
+  "status": 200,
+  "bytes": 81448,
+  "file": "citroen_c4_picasso_b78_2013_2018_fullindex_chapter-1.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/",
+  "status": 200,
+  "bytes": 51418,
+  "file": "citroen_c4_picasso_b78_2013_2018_engine_engine_assembly_checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/",
+  "status": 200,
+  "bytes": 41212,
+  "file": "citroen_c4_picasso_b78_2013_2018_gearbox_and_clutch_clutch_tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/",
+  "status": 200,
+  "bytes": 43107,
+  "file": "citroen_c4_picasso_b78_2013_2018_transmission_and_driveshafts_driveshafts_tightening_torques_driveshafts.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/",
+  "status": 200,
+  "bytes": 51654,
+  "file": "citroen_c4_picasso_b78_2013_2018_suspension_checking_and_adjusting_values_axle_geometries.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/",
+  "status": 200,
+  "bytes": 47099,
+  "file": "citroen_c4_picasso_b78_2013_2018_steering_steering_wheel_and_steering_wheel_controls_dismantling_re_assembly_control_under_the_steering_wheel.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/",
+  "status": 200,
+  "bytes": 49583,
+  "file": "citroen_c4_picasso_b78_2013_2018_brakes_front_brakes_checking_and_adjusting_values_braking_system.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/fullindex/chapter-2/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/fullindex/chapter-2/",
+  "status": 200,
+  "bytes": 82057,
+  "file": "ford_contour_v6-153_2.5l_dohc_fullindex_chapter-2.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/relays_and_modules/relays_and_modules_body_and_frame/power_door_lock_control_module/component_information/locations/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/relays_and_modules/relays_and_modules_body_and_frame/power_door_lock_control_module/component_information/locations/",
+  "status": 200,
+  "bytes": 44372,
+  "file": "ford_contour_v6-153_2.5l_dohc_relays_and_modules_relays_and_modules_body_and_frame_power_door_lock_control_module_component_information_locations.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/sensors_and_switches/sensors_and_switches_body_and_frame/power_door_lock_switch/component_information/diagrams/left_door/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/sensors_and_switches/sensors_and_switches_body_and_frame/power_door_lock_switch/component_information/diagrams/left_door/",
+  "status": 200,
+  "bytes": 44986,
+  "file": "ford_contour_v6-153_2.5l_dohc_sensors_and_switches_sensors_and_switches_body_and_frame_power_door_lock_switch_component_information_diagrams_left_door.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/maintenance/alignment/system_information/technical_service_bulletins/comprehensive_noise/vibration/harshness_procedure/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/maintenance/alignment/system_information/technical_service_bulletins/comprehensive_noise/vibration/harshness_procedure/",
+  "status": 200,
+  "bytes": 65497,
+  "file": "ford_contour_v6-153_2.5l_dohc_maintenance_alignment_system_information_technical_service_bulletins_comprehensive_noise_vibration_harshness_procedure.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/engine_cooling_and_exhaust/engine/compression_check/system_information/specifications/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/engine_cooling_and_exhaust/engine/compression_check/system_information/specifications/",
+  "status": 200,
+  "bytes": 43470,
+  "file": "ford_contour_v6-153_2.5l_dohc_engine_cooling_and_exhaust_engine_compression_check_system_information_specifications.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/powertrain_management/relays_and_modules_powertrain_management/relays_and_modules_computers_and_control_systems/alternative_fuel_control_module/component_information/technical_service_bulletins/bi-fuel_system_compuvalve_replacement/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/powertrain_management/relays_and_modules_powertrain_management/relays_and_modules_computers_and_control_systems/alternative_fuel_control_module/component_information/technical_service_bulletins/bi-fuel_system_compuvalve_replacement/",
+  "status": 200,
+  "bytes": 54730,
+  "file": "ford_contour_v6-153_2.5l_dohc_powertrain_management_relays_and_modules_powertrain_management_relays_and_modules_computers_and_control_systems_alternat.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/transmission_and_drivetrain/actuators_and_solenoids_transmission_and_drivetrain/actuators_and_solenoids_a/t/shift_interlock_solenoid/component_information/diagrams/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/transmission_and_drivetrain/actuators_and_solenoids_transmission_and_drivetrain/actuators_and_solenoids_a/t/shift_interlock_solenoid/component_information/diagrams/",
+  "status": 200,
+  "bytes": 44997,
+  "file": "ford_contour_v6-153_2.5l_dohc_transmission_and_drivetrain_actuators_and_solenoids_transmission_and_drivetrain_actuators_and_solenoids_a_t_shift_interl.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/fullindex/?q=timing",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/?q=timing",
+  "status": 200,
+  "bytes": 42404,
+  "file": "citroen_c4_picasso_b78_2013_2018_fullindex_q_timing.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/search/?q=focus",
+  "final": "https://workshop-manuals.com/search/?q=focus",
+  "status": 200,
+  "bytes": 15924,
+  "file": "search_q_focus.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/ranger/",
+  "final": "https://workshop-manuals.com/ford/ranger/",
+  "status": 200,
+  "bytes": 26293,
+  "file": "ford_ranger.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/assets/b1bb0vtd.jpg",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/assets/b1bb0vtd.jpg",
+  "status": 200,
+  "bytes": 11984,
+  "file": "citroen_c4_picasso_b78_2013_2018_assets_b1bb0vtd.jpg.html",
+  "type": "image/jpeg",
+  "cache": "public, max-age=2592000"
+ },
+ {
+  "path": "/",
+  "final": "https://workshop-manuals.com/",
+  "status": 200,
+  "bytes": 36854,
+  "file": "home.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/aboutus/",
+  "final": "https://workshop-manuals.com/aboutus/",
+  "status": 200,
+  "bytes": 76666,
+  "file": "aboutus.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/",
+  "final": "https://workshop-manuals.com/ford/",
+  "status": 200,
+  "bytes": 75375,
+  "file": "ford.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/contour/",
+  "final": "https://workshop-manuals.com/ford/contour/",
+  "status": 200,
+  "bytes": 17354,
+  "file": "ford_contour.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/fullindex/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/fullindex/",
+  "status": 200,
+  "bytes": 41457,
+  "file": "ford_contour_l4-122_2.0l_dohc_vin_3_sfi_fullindex.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/a_l_l__diagnostic_trouble_codes_(_dtc_)/codes_by_number/code_111_120_(_112_113_114_115_116_117_118_119_)/system_information/system_diagnosis/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/a_l_l__diagnostic_trouble_codes_(_dtc_)/codes_by_number/code_111_120_(_112_113_114_115_116_117_118_119_)/system_information/system_diagnosis/",
+  "status": 200,
+  "bytes": 59821,
+  "file": "ford_contour_l4-122_2.0l_dohc_vin_3_sfi_a_l_l__diagnostic_trouble_codes___dtc__codes_by_number_code_111_120___112_113_114_115_116_117_118_119__system_.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/relays_and_modules/relays_and_modules_body_and_frame/power_door_lock_control_module/component_information/locations/remote_entry_diagnostic_connector/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/relays_and_modules/relays_and_modules_body_and_frame/power_door_lock_control_module/component_information/locations/remote_entry_diagnostic_connector/",
+  "status": 200,
+  "bytes": 49589,
+  "file": "ford_contour_l4-122_2.0l_dohc_vin_3_sfi_relays_and_modules_relays_and_modules_body_and_frame_power_door_lock_control_module_component_information_loca.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/sensors_and_switches/sensors_and_switches_body_and_frame/door_lock_switch_-_power_door_lock_switch/component_information/diagrams/left_door/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_dohc_vin_3_sfi/sensors_and_switches/sensors_and_switches_body_and_frame/door_lock_switch_-_power_door_lock_switch/component_information/diagrams/left_door/",
+  "status": 200,
+  "bytes": 48238,
+  "file": "ford_contour_l4-122_2.0l_dohc_vin_3_sfi_sensors_and_switches_sensors_and_switches_body_and_frame_door_lock_switch_-_power_door_lock_switch_component_i.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/fullindex/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/fullindex/",
+  "status": 200,
+  "bytes": 39868,
+  "file": "ford_contour_l4-122_2.0l_cng_dohc_vin_z_sfi_fullindex.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/relays_and_modules/relays_and_modules_body_and_frame/power_door_lock_control_module/component_information/locations/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/relays_and_modules/relays_and_modules_body_and_frame/power_door_lock_control_module/component_information/locations/",
+  "status": 200,
+  "bytes": 45928,
+  "file": "ford_contour_l4-122_2.0l_cng_dohc_vin_z_sfi_relays_and_modules_relays_and_modules_body_and_frame_power_door_lock_control_module_component_information_.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/sensors_and_switches/sensors_and_switches_body_and_frame/power_door_lock_switch/component_information/diagrams/left_door/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/sensors_and_switches/sensors_and_switches_body_and_frame/power_door_lock_switch/component_information/diagrams/left_door/",
+  "status": 200,
+  "bytes": 46360,
+  "file": "ford_contour_l4-122_2.0l_cng_dohc_vin_z_sfi_sensors_and_switches_sensors_and_switches_body_and_frame_power_door_lock_switch_component_information_diag.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/maintenance/alignment/system_information/technical_service_bulletins/comprehensive_noise/vibration/harshness_procedure/",
+  "final": "https://workshop-manuals.com/ford/contour/l4-122_2.0l_cng_dohc_vin_z_sfi/maintenance/alignment/system_information/technical_service_bulletins/comprehensive_noise/vibration/harshness_procedure/",
+  "status": 200,
+  "bytes": 68583,
+  "file": "ford_contour_l4-122_2.0l_cng_dohc_vin_z_sfi_maintenance_alignment_system_information_technical_service_bulletins_comprehensive_noise_vibration_harshne.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/ford/contour/v6-153_2.5l_dohc/fullindex/",
+  "final": "https://workshop-manuals.com/ford/contour/v6-153_2.5l_dohc/fullindex/",
+  "status": 200,
+  "bytes": 38668,
+  "file": "ford_contour_v6-153_2.5l_dohc_fullindex.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/citroen/",
+  "final": "https://workshop-manuals.com/citroen/",
+  "status": 200,
+  "bytes": 43174,
+  "file": "citroen.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/citroen/c4_picasso/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso/",
+  "status": 200,
+  "bytes": 16723,
+  "file": "citroen_c4_picasso.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/citroen/c4_picasso_2006_2013/fullindex/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_2006_2013/fullindex/",
+  "status": 200,
+  "bytes": 40302,
+  "file": "citroen_c4_picasso_2006_2013_fullindex.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/citroen/c4_picasso_2006_2013/engine/engine_assembly/checking_and_adjusting_values_dv6a_dv6au_dv6b_dv6bu_dv6ted4_engine_type/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_2006_2013/engine/engine_assembly/checking_and_adjusting_values_dv6a_dv6au_dv6b_dv6bu_dv6ted4_engine_type/",
+  "status": 200,
+  "bytes": 64256,
+  "file": "citroen_c4_picasso_2006_2013_engine_engine_assembly_checking_and_adjusting_values_dv6a_dv6au_dv6b_dv6bu_dv6ted4_engine_type.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_2006_2013/gearbox_and_clutch/clutch/general_specifications_clutch/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_2006_2013/gearbox_and_clutch/clutch/general_specifications_clutch/",
+  "status": 200,
+  "bytes": 44261,
+  "file": "citroen_c4_picasso_2006_2013_gearbox_and_clutch_clutch_general_specifications_clutch.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_2006_2013/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_2006_2013/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/",
+  "status": 200,
+  "bytes": 43574,
+  "file": "citroen_c4_picasso_2006_2013_transmission_and_driveshafts_driveshafts_tightening_torques_driveshafts.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=86400, s-maxage=2592000"
+ },
+ {
+  "path": "/citroen/c4_picasso_b78_2013_2018/fullindex/",
+  "final": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/",
+  "status": 200,
+  "bytes": 39721,
+  "file": "citroen_c4_picasso_b78_2013_2018_fullindex.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/ford/Fiesta_1996_08.1995-02.2002/",
+  "final": "https://workshop-manuals.com/ford/Fiesta_1996_08.1995-02.2002/fullindex/",
+  "status": 200,
+  "bytes": 16999,
+  "file": "ford_Fiesta_1996_08.1995-02.2002.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/bmw/",
+  "final": "https://workshop-manuals.com/bmw/",
+  "status": 200,
+  "bytes": 35849,
+  "file": "bmw.html",
+  "type": "text/html; charset=UTF-8",
+  "cache": "public, max-age=3600"
+ },
+ {
+  "path": "/sitemap-core.xml",
+  "final": "https://workshop-manuals.com/sitemap-core.xml",
+  "status": 200,
+  "bytes": 173237,
+  "file": "sitemap-core.xml.html",
+  "type": "application/xml; charset=UTF-8",
+  "cache": "public, max-age=86400"
+ }
+]

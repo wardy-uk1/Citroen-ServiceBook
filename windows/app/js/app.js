@@ -3,9 +3,10 @@ import { Catalog, Library, VinDecoder, Keys, dataBase } from './lib.js';
 import { Garage, Settings, ServiceLog, Bookmarks, today, makeBackup, restoreBackup } from './store.js';
 import { h, clear, icon, iconButton, spinner, message, toast, dialog, mb } from './ui.js';
 import { SearchIndex } from './search.js';
+import * as wmsite from './wmsite.js';
 
 const host = window.sbHost;
-const S = {}; // app-wide singletons: catalog, library, vin, garage, services, bookmarks, settings, info, packs
+const S = {}; // app-wide singletons: catalog, library, vin, garage, services, bookmarks, settings, info, packs, wm
 
 // Offline packs: { installed: {repo: bytes}, jobs: {repo: {bytes,total,phase}}, errors: {repo: msg} }
 const packWatchers = new Set();
@@ -70,6 +71,12 @@ function route() {
   if (name === 'vin') return vinScreen(a || '');
   if (name === 'model') return modelScreen(a);
   if (name === 'downloads') return downloadsScreen();
+  if (name === 'wm') {
+    if (a === 'make') return wmMakeScreen(b, parts[3] || b);
+    if (a === 'model') return wmModelScreen(b, parts[3] || '');
+    if (a === 'read') return wmReadScreen(b);
+    return wmHomeScreen();
+  }
   if (name === 'history') return historyScreen(a);
   if (name === 'job') return jobScreen(a, b || 'new');
   if (name === 'car') {
@@ -186,6 +193,11 @@ function homeScreen() {
       h('p.muted', 'It’s on your V5C logbook, at the bottom of the windscreen and on the driver’s door pillar.'),
       h('div.vin-row', vinInput, h('button.btn.primary', { type: 'button', onclick: find }, 'Find my car'))),
     garage,
+    h('section',
+      h('button.wm-entry', { type: 'button', onclick: () => go('wm') },
+        icon('wrench'),
+        h('span.wm-entry__text', h('b', 'Workshop manuals – every make'), h('small.muted', 'Ford, VW, BMW, Vauxhall and 58 more, from workshop-manuals.com')),
+        icon('chevronRight'))),
     S.catalog.groups.map((g) => h('section',
       h('h2', g.name),
       h('div.model-grid', g.models.map((m) => h('button.model', { type: 'button', onclick: () => go(`model/${m.ldp}`) },
@@ -900,7 +912,169 @@ function downloadsScreen() {
   };
   draw();
   onPacks(draw);
-  clear(view, h('div.page.narrow', summary, list));
+  const wmList = h('div.dl-list');
+  const drawWm = () => clear(wmList, S.wm.packs.length ? [h('h2', 'Workshop manuals'), S.wm.packs.map((k) => h('div.dl-row',
+    h('div.dl-text', h('div.dl-name', k.title), h('div.dl-sub', `${k.pages.toLocaleString()} pages · ${mb(k.bytes)}`)),
+    h('div.dl-actions',
+      h('button.btn', { type: 'button', onclick: () => go(`wm/read/${encodeURIComponent(`${k.root}fullindex/`)}`) }, 'Open'),
+      h('button.btn', { type: 'button', onclick: async () => {
+        const ok = await dialog({ title: `Delete ${k.title}?`, body: `This frees ${mb(k.bytes)}. You can still read it online.`, buttons: [{ label: 'Cancel', value: false }, { label: 'Delete', value: true, primary: true }] });
+        if (ok) host.wm.remove(k.root);
+      } }, 'Delete'))))] : null);
+  drawWm();
+  onWm(drawWm);
+  clear(view, h('div.page.narrow', summary, wmList, list));
+}
+
+// ------------------------------------------------------ workshop manuals --
+// #/wm                       every make, downloaded manuals, saved pages
+// #/wm/make/<slug>/<name>    a make's model lines
+// #/wm/model/<path>/<name>   a model's manuals
+// #/wm/read/<path>           a page in the reader
+const wmWatchers = new Set();
+const onWm = (fn) => { wmWatchers.add(fn); view.addEventListener('detach', () => wmWatchers.delete(fn), { once: true }); };
+const enc = encodeURIComponent;
+const WM_LDP = 'wm';
+let wmMakesCache = null;
+
+function wmHomeScreen() {
+  setBar({ title: 'Workshop manuals', subtitle: 'Every make · workshop-manuals.com' });
+  const filter = h('input.field', {
+    type: 'search', placeholder: 'Make or model, e.g. Focus, Golf, Astra (Enter searches models)', 'aria-label': 'Filter makes or search models',
+    oninput: () => drawMakes(),
+    onkeydown: (e) => { if (e.key === 'Enter' && filter.value.trim()) go(`wm/read/${enc(`/search/?q=${enc(filter.value.trim())}`)}`); },
+  });
+  const mine = h('div');
+  const makesEl = h('div', spinner('Loading makes…'));
+  let list = null;
+  const drawMine = () => {
+    const saved = S.bookmarks.all.filter((b) => b.ldp === WM_LDP).sort((a, b) => (b.created || 0) - (a.created || 0));
+    clear(mine,
+      S.wm.packs.length ? [h('h2', 'Downloaded'), h('div.wm-list', S.wm.packs.map((k) => h('button.wm-row', { type: 'button', onclick: () => go(`wm/read/${enc(`${k.root}fullindex/`)}`) },
+        icon('check'), h('span', h('b', k.title), h('small.muted', `${k.pages.toLocaleString()} pages · ${mb(k.bytes)} · works offline`)))))] : null,
+      saved.length ? [h('h2', 'Saved pages'), h('div.wm-list', saved.map((b) => h('div.mark-row',
+        h('button.wm-row', { type: 'button', onclick: () => go(`wm/read/${enc(b.ref)}`) }, icon('star'),
+          h('span', h('b', b.title), b.detail ? h('small.muted', b.detail) : null, b.note ? h('small.mark-note', b.note) : null)),
+        iconButton('edit', 'Edit note or remove', async () => {
+          const r = await bookmarkDialog(b, b.title, 'page');
+          if (r === 'remove') await S.bookmarks.remove(b.id);
+          else if (r) await S.bookmarks.put({ ...b, note: r.note });
+        }))))] : null);
+  };
+  const drawMakes = () => {
+    if (!list) return;
+    const f = filter.value.trim().toLowerCase();
+    const shown = f ? list.filter((m) => m.name.toLowerCase().includes(f)) : list;
+    const groups = new Map();
+    shown.forEach((m) => { const g = m.origin || 'Other'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(m); });
+    clear(makesEl, shown.length ? [...groups].map(([g, ms]) => h('section', h('h2', g),
+      h('div.model-grid', ms.map((m) => h('button.model', { type: 'button', onclick: () => go(`wm/make/${m.slug}/${enc(m.name)}`) }, h('span.model-name', m.name))))))
+      : message(`No make called “${filter.value}”. Press Enter to look for it as a model.`));
+  };
+  drawMine();
+  onWm(drawMine);
+  const unsub = S.bookmarks.subscribe(drawMine);
+  view.addEventListener('detach', unsub, { once: true });
+  clear(view, h('div.page', h('div.wm-search', filter), mine, makesEl,
+    h('p.small.muted', 'Manuals from workshop-manuals.com, read live. Download a manual to keep it on this PC.')));
+  (wmMakesCache ? Promise.resolve(wmMakesCache) : wmsite.makes()).then((m) => { wmMakesCache = m; list = m; drawMakes(); })
+    .catch((e) => clear(makesEl, message(e.message)));
+  setTimeout(() => filter.focus(), 0);
+}
+
+function wmManualRow(man) {
+  const root = man.path.split('fullindex/')[0];
+  const done = S.wm.packs.some((k) => k.root === root);
+  return h('button.wm-row', { type: 'button', onclick: () => go(`wm/read/${enc(man.path)}`) },
+    icon(done ? 'check' : 'pdf'), h('span', h('b', man.title), man.year ? h('small.muted', man.year) : null));
+}
+
+async function wmMakeScreen(slug, name) {
+  setBar({ title: name, subtitle: 'Workshop manuals' });
+  const filter = h('input.field', { type: 'search', placeholder: 'Filter model lines', 'aria-label': 'Filter model lines', oninput: () => draw() });
+  const body = h('div.wm-list', spinner());
+  clear(view, h('div.page.narrow', h('div.wm-search', filter), body));
+  let lines;
+  try { lines = await wmsite.make(slug); } catch (e) { clear(body, message(e.message)); return; }
+  const open = new Set();
+  const draw = () => {
+    const f = filter.value.trim().toLowerCase();
+    clear(body, lines.filter((m) => !f || m.name.toLowerCase().includes(f)).map((m) => {
+      const many = m.manuals && m.manuals.length > 1;
+      const row = h('button.wm-row', { type: 'button', onclick: () => {
+        if (!m.manuals) return go(`wm/model/${enc(m.path)}/${enc(m.name)}`);
+        if (m.manuals.length === 1) return go(`wm/read/${enc(m.manuals[0].path)}`);
+        if (open.has(m.path)) open.delete(m.path); else open.add(m.path);
+        draw();
+      } }, icon(many ? (open.has(m.path) ? 'chevronDown' : 'chevronRight') : 'arrow'),
+        h('span', h('b', m.name), h('small.muted', [m.facts, m.count === 1 ? '1 manual' : `${m.count} manuals`].filter(Boolean).join(' · '))));
+      return many && open.has(m.path) ? h('div', row, h('div.wm-sub', m.manuals.map(wmManualRow))) : row;
+    }));
+  };
+  draw();
+}
+
+async function wmModelScreen(p, name) {
+  setBar({ title: name || 'Manuals', subtitle: 'Choose your engine and year' });
+  const body = h('div.wm-list', spinner());
+  clear(view, h('div.page.narrow', body));
+  try {
+    const list = await wmsite.manuals(p);
+    clear(body, list.length ? list.map(wmManualRow) : message('No manuals listed for this model.'));
+  } catch (e) { clear(body, message(e.message)); }
+}
+
+function wmDownloadButton(root, title) {
+  const el = h('span');
+  const draw = () => {
+    const done = S.wm.packs.find((k) => k.root === root);
+    const job = S.wm.jobs[root];
+    const err = S.wm.errors[root];
+    if (done) clear(el, h('button.btn.small', { type: 'button', title: 'Downloaded – works offline', onclick: async () => {
+      const ok = await dialog({ title: 'Downloaded', body: `${title}\n\n${done.pages.toLocaleString()} pages · ${mb(done.bytes)}. It works without a connection.`,
+        buttons: [{ label: 'Delete download', value: 'del' }, { label: 'OK', value: true, primary: true }] });
+      if (ok === 'del') host.wm.remove(root);
+    } }, icon('check'), 'Downloaded'));
+    else if (job) clear(el, h('button.btn.small', { type: 'button', title: 'Stop downloading', onclick: () => host.wm.cancel(root) },
+      job.total ? `Downloading ${Math.min(99, Math.round((job.done / job.total) * 100))}%` : 'Finding pages…', ' ✕'));
+    else clear(el, h('button.btn.small', { type: 'button', title: err ? `Last try failed: ${err}` : 'Keep this manual on this PC', onclick: async () => {
+      const ok = await dialog({ title: err ? 'Try the download again?' : 'Download this manual?',
+        body: `${err ? `Last try: ${err}\n\n` : ''}${title}\n\nEvery page and picture is saved on this PC so it works with no internet. Large manuals have thousands of pages; it carries on in the background.`,
+        buttons: [{ label: 'Cancel', value: false }, { label: 'Download', value: true, primary: true }] });
+      if (ok) { host.wm.download(root, title); toast(`Downloading ${title}. You can keep reading.`); }
+    } }, icon('download'), err ? 'Retry download' : 'Download manual'));
+  };
+  draw();
+  onWm(draw);
+  return el;
+}
+
+function wmReadScreen(p) {
+  setBar({ title: 'Loading…', subtitle: 'Workshop manual' });
+  const frame = h('iframe.wm-frame', { title: 'Workshop manual page', src: 'shared/wm/wm.html' });
+  clear(view, h('div.wm-reader', frame));
+  const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  let page = null;
+  const drawBar = () => {
+    const man = page && page.manual;
+    setBar({ title: page ? page.title : 'Loading…', subtitle: (man && man.title) || 'Workshop manual', actions: page ? [
+      man ? wmDownloadButton(man.root, man.title || page.title) : null,
+      page.title !== 'Not available' ? starButton({ ldp: WM_LDP, variantKey: man ? man.root : '', kind: 'doc', ref: p, title: page.title, detail: man ? man.title : '' }) : null,
+      iconButton('print', 'Print', () => frame.contentWindow.print()),
+    ] : [] });
+  };
+  const onMessage = (e) => {
+    if (e.source !== frame.contentWindow || !e.data || !e.data.wm) return;
+    const m = e.data;
+    if (m.type === 'ready') frame.contentWindow.WM.show({ base: 'sb://app/wm', path: p, theme: dark() ? 'dark' : 'light' });
+    else if (m.type === 'loaded') { page = { title: m.title, manual: m.manual, kind: m.kind }; drawBar(); }
+    else if (m.type === 'navigate' && m.path) go(`wm/read/${enc(m.path)}`);
+    else if (m.type === 'external' && /^https:\/\//.test(m.url || '')) host.openExternal(m.url);
+    else if (m.type === 'error') { page = { title: 'Not available', manual: null }; drawBar(); }
+  };
+  window.addEventListener('message', onMessage);
+  const unsub = S.bookmarks.subscribe(drawBar);
+  view.addEventListener('detach', () => { window.removeEventListener('message', onMessage); unsub(); }, { once: true });
 }
 
 // --------------------------------------------------------------------- start --
@@ -910,6 +1084,7 @@ async function start() {
       Catalog.load(), VinDecoder.load(), new Garage().load(), new ServiceLog().load(), new Settings().load(), host.info(), host.packs.state(),
       new Bookmarks().load(),
     ]);
+    S.wm = await host.wm.state();
     Object.assign(S, { catalog, vin, garage, services, settings, info, packs, bookmarks, library: new Library(catalog), background: await host.background.get() });
   } catch (e) {
     clear(view, message(`ServiceBook couldn’t start: ${e.message}`));
@@ -927,6 +1102,13 @@ async function start() {
       added.forEach((r) => { const m = S.catalog.models.find((x) => x.repo === r); if (m) toast(`${m.name} is downloaded and works offline.`); });
     }
     Object.entries(st.errors).forEach(([r, e]) => { if (prevErrors[r] !== e) { const m = S.catalog.models.find((x) => x.repo === r); toast(`Download of ${m ? m.name : r} failed: ${e}`); } });
+  });
+  host.wm.onState((st) => {
+    const before = S.wm;
+    S.wm = st;
+    wmWatchers.forEach((fn) => fn(st));
+    st.packs.filter((k) => !before.packs.some((x) => x.root === k.root)).forEach((k) => toast(`${k.title} is downloaded and works offline.`));
+    Object.entries(st.errors).forEach(([r, e]) => { if (before.errors[r] !== e) toast(`Download stopped: ${e}`, 6000); });
   });
   host.update.onState(showUpdate);
   host.update.state().then(showUpdate);

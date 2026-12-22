@@ -1,0 +1,34 @@
+{
+ "/": {
+  "file": "00.bin",
+  "type": "text/html; charset=UTF-8"
+ },
+ "/citroen/": {
+  "file": "01.bin",
+  "type": "text/html; charset=UTF-8"
+ },
+ "/citroen/c4_picasso/": {
+  "file": "02.bin",
+  "type": "text/html; charset=UTF-8"
+ },
+ "/citroen/c4_picasso_b78_2013_2018/fullindex/": {
+  "file": "03.bin",
+  "type": "text/html; charset=UTF-8"
+ },
+ "/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/": {
+  "file": "04.bin",
+  "type": "text/html; charset=UTF-8"
+ },
+ "/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/": {
+  "file": "05.bin",
+  "type": "text/html; charset=UTF-8"
+ },
+ "/assets/css/site.css?v=20261216w": {
+  "file": "06.bin",
+  "type": "text/css"
+ },
+ "/search/?q=focus": {
+  "file": "07.bin",
+  "type": "text/html; charset=UTF-8"
+ }
+}

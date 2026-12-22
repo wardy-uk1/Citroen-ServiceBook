@@ -22,6 +22,7 @@ It covers 48 models, from the AX and BX through to the C4 Picasso (B78), C5 (X7)
 - Tablet layout: the systems list and documents sit side by side.
 - **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (Log this job on any document), with a reminder when the next service is due.
 - **Back up / restore** My garage, service history and bookmarks to a file (⋮ menu).
+- **Workshop manuals for every make** (home screen → *Workshop manuals – every make*): the 62 makes on [workshop-manuals.com](https://workshop-manuals.com) – Ford, VW, BMW, Vauxhall, Toyota and the rest – read inside the app, without the site's adverts. Pick a make, model and manual, or search for a model. Tap **Download this manual** on any manual to keep every page and picture on the phone; anything not downloaded is read live. Star pages to save them (with a note), and downloaded manuals are listed under Offline downloads.
 - **Updates in the app**: it checks GitHub for a newer release when you open it (or from ⋮ → Check for updates), downloads it and opens Android's installer.
 
 The app is in [`android/`](android). GitHub Actions builds it and publishes a release on every change. The APK is signed with the key in the repository secrets `SB_KEYSTORE_BASE64`, `SB_KEYSTORE_PASSWORD`, `SB_KEY_ALIAS` and `SB_KEY_PASSWORD`. Without them, builds use a temporary key and can't update an installed copy.
@@ -41,6 +42,7 @@ The app is in [`android/`](android). GitHub Actions builds it and publishes a re
 - **Service history** for each car in My garage: date, mileage, cost, notes and the procedure you followed (**Log this job** on any document), with a Windows notification two weeks before the next service and on the day.
 - **Starts with Windows**, hidden in the system tray, so reminders arrive even if you haven't opened it; closing the window keeps it in the tray (right-click the tray icon to quit). Turn this off with ⋯ → **Start with Windows**.
 - **Back up / restore** My garage, service history and bookmarks (⋯ menu). The backup file is the same as the Android app's, so you can move your cars, history and bookmarks between phone and PC.
+- **Workshop manuals for every make** (home screen → *Workshop manuals – every make*): the 62 makes on [workshop-manuals.com](https://workshop-manuals.com), read inside the program without the site's adverts. Type a model and press Enter to search. **Download manual** keeps a whole manual on your PC, in the background; anything not downloaded is read live. Star pages (with a note) and print them.
 - Light and dark, following Windows.
 
 The program is in [`windows/`](windows) (Electron). GitHub Actions tests it and builds the installer on every change. `cd windows && npm install && npm start` runs it from source; `xvfb-run -a npm test` runs the end-to-end smoke test.
@@ -50,6 +52,7 @@ The program is in [`windows/`](windows) (Electron). GitHub Actions tests it and 
 | Folder | Used by |
 |---|---|
 | [`shared/renderer`](shared/renderer) | Draws repair procedures, parts diagrams (tappable hotspots), labour times and bulletins: one renderer for all the apps |
+| [`shared/wm`](shared/wm) | The workshop-manuals.com reader: turns a page of the site into a clean in-app page (no adverts or scripts; links stay in the app) |
 | [`shared/vin/rules.json`](shared/vin/rules.json) | VIN decoding rules for the apps (the website's copy is in `vin.js`) |
 
 ## Search by VIN

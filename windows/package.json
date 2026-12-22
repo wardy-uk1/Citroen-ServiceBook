@@ -1,7 +1,7 @@
 {
   "name": "servicebook",
   "productName": "ServiceBook",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Citroën workshop documentation in English, with VIN search",
   "author": "ServiceBook",
   "license": "UNLICENSED",
@@ -30,6 +30,7 @@
       "main.js",
       "preload.js",
       "packs.js",
+      "wm.js",
       "app/**/*",
       "package.json",
       "build/icon.png"

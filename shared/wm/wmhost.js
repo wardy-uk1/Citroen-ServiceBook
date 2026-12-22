@@ -28,10 +28,17 @@
       var key = p.split('?')[0];
       if (cssDone[key]) return;
       cssDone[key] = 1;
-      var l = document.createElement('link');
-      l.rel = 'stylesheet'; l.href = base + p;
+      // The site's stylesheet points at its fonts from the site root (url('/assets/fonts/…')),
+      // which inside the app would miss the site, so it's read as text and those urls are
+      // pointed through the app's own address for the site.
+      var st = document.createElement('style');
+      st.setAttribute('data-src', p);
       // keep our own tweaks last so they win
-      document.head.insertBefore(l, document.querySelector('link[href="wm.css"]'));
+      document.head.insertBefore(st, document.querySelector('link[href="wm.css"]'));
+      var root = base;
+      fetch(base + p).then(function (r) { return r.ok ? r.text() : ''; }).then(function (css) {
+        st.textContent = css.replace(/url\(\s*(['"]?)\/(?!\/)/g, function (m, q) { return 'url(' + q + root + '/'; });
+      }).catch(function () { cssDone[key] = 0; });
     });
   }
 

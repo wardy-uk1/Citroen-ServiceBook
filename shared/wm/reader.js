@@ -48,8 +48,9 @@
     }
     // "<page> – Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018)"
     var t = (doc.querySelector('title') || {}).textContent || '';
-    var parts = t.split(' – ');
-    return parts.length > 1 ? parts[parts.length - 1].trim() : '';
+    var parts = t.split(' – ').map(function (x) { return x.trim(); })
+      .filter(function (x) { return x && !/^free online$/i.test(x); });
+    return parts.length ? parts[parts.length - 1] : '';
   }
 
   function kindOf(path, doc) {

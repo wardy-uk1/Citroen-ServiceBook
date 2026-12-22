@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type – Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018)</title>
+    <meta name="description" content="Factory workshop manual: Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type for the Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018). Section: Engine &gt; Engine assembly. Free factory workshop manual with diagrams.">
+    <meta name="google" content="notranslate">
+        <meta name="theme-color" content="#16181B">
+    <meta name="impact-site-verification" value="e90563ec-53d6-49c6-a423-8716c0eea17c">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="/assets/images/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (OFL). Only the body face is preloaded; the mono face is small and loads on demand. -->
+    <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261216w">
+
+    <!-- Google AdSense library (empty in staging mode) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8747115468664243" crossorigin="anonymous"></script>
+    <!-- Cookieless visit analytics (Cloudflare Web Analytics; empty token or staging = no tag) -->
+    
+        <link rel="canonical" href="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/">
+        <meta property="og:site_name" content="Workshop Manuals">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type – Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018)">
+    <meta property="og:description" content="Factory workshop manual: Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type for the Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018). Section: Engine &gt; Engine assembly. Free factory workshop manual with diagrams.">
+        <meta property="og:url" content="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/">
+        
+        <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Citroën",
+                    "item": "https://workshop-manuals.com/citroen/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "C4 Picasso (B78) Factory Workshop Manual (2013-2018)",
+                    "item": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Engine",
+                    "item": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 4,
+                    "name": "Engine assembly",
+                    "item": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 5,
+                    "name": "Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type",
+                    "item": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/"
+                }
+            ]
+        },
+        {
+            "@type": "TechArticle",
+            "headline": "Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type – Citroën C4 Picasso (B78) Factor",
+            "url": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/",
+            "inLanguage": "en",
+            "articleSection": "Engine",
+            "dateModified": "2026-11-23T02:14:02Z",
+            "about": {
+                "@type": "Car",
+                "name": "Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018)",
+                "brand": {
+                    "@type": "Brand",
+                    "name": "Citroën"
+                },
+                "model": "C4 Picasso",
+                "vehicleModelDate": "2013"
+            },
+            "isPartOf": {
+                "@id": "https://workshop-manuals.com/#website"
+            },
+            "publisher": {
+                "@id": "https://workshop-manuals.com/#org"
+            }
+        }
+    ]
+}
+    </script>
+    </head>
+<body class="sec-eng">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- ============================================================
+     HEADER — brand, current make, search (desktop)
+     ============================================================ -->
+<header class="hdr">
+    <div class="hdr__in">
+        <a href="/" class="brand" aria-label="Workshop Manuals home">
+            <span class="brand__name">Workshop Manuals</span>
+            <span class="brand__tag">Factory service &amp; repair</span>
+        </a>
+
+                <a href="/citroen/" class="makechip">
+            <img src="/assets/logos/citroen.svg" alt="" width="56" height="40">
+            <span>Citroën</span>
+        </a>
+        
+        <form class="hsearch" action="/search/" method="get" role="search">
+            <label for="header-search" class="visually-hidden">Search workshop manuals</label>
+            <input type="search" id="header-search" name="q" placeholder="Search make, model or engine…">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<!-- ============================================================
+     STICKY NAVIGATION — chapter dropdown on manual pages
+     ============================================================ -->
+<nav class="nav" aria-label="Site navigation">
+    <div class="nav__in">
+        <a href="/" class="nav__btn">Makes</a>
+
+                <details class="nav-menu" id="chapter-menu">
+            <summary class="nav__btn">Chapters</summary>
+            <div class="nav-menu__dropdown">
+                <ul class="chap"><li class="g-eng is-current"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/" aria-current="true"><i></i><b>01</b><span>Engine</span></a></li><li class="g-trans"><a href="/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/"><i></i><b>02</b><span>Gearbox and clutch</span></a></li><li class="g-trans"><a href="/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/"><i></i><b>03</b><span>Transmission and driveshafts</span></a></li><li class="g-steer"><a href="/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/"><i></i><b>04</b><span>Suspension</span></a></li><li class="g-steer"><a href="/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/"><i></i><b>05</b><span>Steering</span></a></li><li class="g-brake"><a href="/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/"><i></i><b>06</b><span>Brakes</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_front_section/front_bumper/repair_plastic/"><i></i><b>07</b><span>Body - front section</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_rear_section/rear_bumper/dismantling_re_assembly_frame_of_the_rear_bumper/"><i></i><b>08</b><span>Body - rear section</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_side_structure/understructure/replacement_outer_sill_floor/"><i></i><b>09</b><span>Body - side structure</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/front_doors_and_trim/front_doors/dismantling_re_assembly_front_door/"><i></i><b>10</b><span>Front doors and trim</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/rear_doors_and_trim/rear_doors/replacement_rear_door_panel/"><i></i><b>11</b><span>Rear doors and trim</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_roof_and_headlining/roof_panel/dismantling_re_assembly_frame_of_the_blind/"><i></i><b>12</b><span>Body - roof and headlining</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_shell/bare_body_shell/identification_sound_deadening_pads_acoustic_protectors/"><i></i><b>13</b><span>Body shell</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/lighting_and_signalling/exterior_lamps/overhaul_polycarbonate_headlamp_glass/"><i></i><b>14</b><span>Lighting and signalling</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/wipers_and_washers/wash/dismantling_re_assembly_headlamp_wash/"><i></i><b>15</b><span>Wipers and washers</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/fascia_and_interior_panels/dashboard/dismantling_re_assembly_central_console/"><i></i><b>16</b><span>Fascia and interior panels</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/front_seats/repair_seat_trim/"><i></i><b>17</b><span>Front seats</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/rear_seats/dismantling_re_assembly_rear_seats/"><i></i><b>18</b><span>Rear seats</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_general/matching_of_fuses/repair_electrical_harnesses/"><i></i><b>19</b><span>Electrical - general</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/starting_and_charging/starting/dismantling_re_assembly_starter_dv6dted_dv6c/"><i></i><b>20</b><span>Starting and charging</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/wiring_harnesses/front_harnesses/location_engine_harness_dv6c_dv6dted/"><i></i><b>21</b><span>Wiring harnesses</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/locking_alarm_and_airbags/alarm/configuration_alarm_ecu/"><i></i><b>22</b><span>Locking, alarm and airbags</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_driver_assistance_systems/parking_assistance/configuration_parking_assistance_ecu/"><i></i><b>23</b><span>Electrical - driver assistance systems</span></a></li><li class="g-hvac"><a href="/citroen/c4_picasso_b78_2013_2018/heating_air_conditioning_and_audio/heating_air_conditioning/precautions_to_be_taken_air_conditioning_system_technical_note/"><i></i><b>24</b><span>Heating, air conditioning and audio</span></a></li></ul>            </div>
+        </details>
+        
+                <a href="/citroen/c4_picasso_b78_2013_2018/fullindex/" class="nav__btn">Index</a>
+        
+        <a href="/aboutus/" class="nav__btn">About</a>
+    </div>
+</nav>
+
+<div class="key"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/" class="key__seg g-eng is-current" title="01 Engine" data-label="01 Engine" aria-current="true"><span class="visually-hidden">01 Engine</span></a><a href="/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/" class="key__seg g-trans" title="02 Gearbox and clutch"><span class="visually-hidden">02 Gearbox and clutch</span></a><a href="/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/" class="key__seg g-trans" title="03 Transmission and driveshafts"><span class="visually-hidden">03 Transmission and driveshafts</span></a><a href="/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/" class="key__seg g-steer" title="04 Suspension"><span class="visually-hidden">04 Suspension</span></a><a href="/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/" class="key__seg g-steer" title="05 Steering"><span class="visually-hidden">05 Steering</span></a><a href="/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/" class="key__seg g-brake" title="06 Brakes"><span class="visually-hidden">06 Brakes</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_front_section/front_bumper/repair_plastic/" class="key__seg g-body" title="07 Body - front section"><span class="visually-hidden">07 Body - front section</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_rear_section/rear_bumper/dismantling_re_assembly_frame_of_the_rear_bumper/" class="key__seg g-body" title="08 Body - rear section"><span class="visually-hidden">08 Body - rear section</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_side_structure/understructure/replacement_outer_sill_floor/" class="key__seg g-body" title="09 Body - side structure"><span class="visually-hidden">09 Body - side structure</span></a><a href="/citroen/c4_picasso_b78_2013_2018/front_doors_and_trim/front_doors/dismantling_re_assembly_front_door/" class="key__seg g-body" title="10 Front doors and trim"><span class="visually-hidden">10 Front doors and trim</span></a><a href="/citroen/c4_picasso_b78_2013_2018/rear_doors_and_trim/rear_doors/replacement_rear_door_panel/" class="key__seg g-body" title="11 Rear doors and trim"><span class="visually-hidden">11 Rear doors and trim</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_roof_and_headlining/roof_panel/dismantling_re_assembly_frame_of_the_blind/" class="key__seg g-body" title="12 Body - roof and headlining"><span class="visually-hidden">12 Body - roof and headlining</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_shell/bare_body_shell/identification_sound_deadening_pads_acoustic_protectors/" class="key__seg g-body" title="13 Body shell"><span class="visually-hidden">13 Body shell</span></a><a href="/citroen/c4_picasso_b78_2013_2018/lighting_and_signalling/exterior_lamps/overhaul_polycarbonate_headlamp_glass/" class="key__seg g-elec" title="14 Lighting and signalling"><span class="visually-hidden">14 Lighting and signalling</span></a><a href="/citroen/c4_picasso_b78_2013_2018/wipers_and_washers/wash/dismantling_re_assembly_headlamp_wash/" class="key__seg g-elec" title="15 Wipers and washers"><span class="visually-hidden">15 Wipers and washers</span></a><a href="/citroen/c4_picasso_b78_2013_2018/fascia_and_interior_panels/dashboard/dismantling_re_assembly_central_console/" class="key__seg g-body" title="16 Fascia and interior panels"><span class="visually-hidden">16 Fascia and interior panels</span></a><a href="/citroen/c4_picasso_b78_2013_2018/front_seats/repair_seat_trim/" class="key__seg g-body" title="17 Front seats"><span class="visually-hidden">17 Front seats</span></a><a href="/citroen/c4_picasso_b78_2013_2018/rear_seats/dismantling_re_assembly_rear_seats/" class="key__seg g-body" title="18 Rear seats"><span class="visually-hidden">18 Rear seats</span></a><a href="/citroen/c4_picasso_b78_2013_2018/electrical_general/matching_of_fuses/repair_electrical_harnesses/" class="key__seg g-elec" title="19 Electrical - general"><span class="visually-hidden">19 Electrical - general</span></a><a href="/citroen/c4_picasso_b78_2013_2018/starting_and_charging/starting/dismantling_re_assembly_starter_dv6dted_dv6c/" class="key__seg g-elec" title="20 Starting and charging"><span class="visually-hidden">20 Starting and charging</span></a><a href="/citroen/c4_picasso_b78_2013_2018/wiring_harnesses/front_harnesses/location_engine_harness_dv6c_dv6dted/" class="key__seg g-elec" title="21 Wiring harnesses"><span class="visually-hidden">21 Wiring harnesses</span></a><a href="/citroen/c4_picasso_b78_2013_2018/locking_alarm_and_airbags/alarm/configuration_alarm_ecu/" class="key__seg g-body" title="22 Locking, alarm and airbags"><span class="visually-hidden">22 Locking, alarm and airbags</span></a><a href="/citroen/c4_picasso_b78_2013_2018/electrical_driver_assistance_systems/parking_assistance/configuration_parking_assistance_ecu/" class="key__seg g-elec" title="23 Electrical - driver assistance systems"><span class="visually-hidden">23 Electrical - driver assistance systems</span></a><a href="/citroen/c4_picasso_b78_2013_2018/heating_air_conditioning_and_audio/heating_air_conditioning/precautions_to_be_taken_air_conditioning_system_technical_note/" class="key__seg g-hvac" title="24 Heating, air conditioning and audio"><span class="visually-hidden">24 Heating, air conditioning and audio</span></a></div>
+<!-- ============================================================
+     PAGE — content column + sidebar
+     ============================================================ -->
+<div class="wrap">
+
+        <div class="runhead"><span>Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018)</span><span>01 · Engine</span></div>
+    
+    <main class="main" id="main-content">
+
+                <form class="msearch" action="/search/" method="get" role="search">
+            <label for="mobile-search" class="visually-hidden">Search workshop manuals</label>
+            <input type="search" id="mobile-search" name="q" placeholder="Search make, model or engine…">
+            <button type="submit">Search</button>
+        </form>
+        
+                <nav class="crumbs crumbs--long" aria-label="Breadcrumb">
+            <ol>
+                                <li>
+                                        <a href="https://workshop-manuals.com/citroen/">Citroën</a>
+                                    </li>
+                                <li>
+                                        <a href="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/">C4 Picasso (B78) Factory Workshop Manual (2013-2018)</a>
+                                    </li>
+                                <li>
+                                        <a href="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/">Engine</a>
+                                    </li>
+                                <li>
+                                        <a href="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/">Engine assembly</a>
+                                    </li>
+                                <li>
+                                        <span aria-current="page">Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type</span>
+                                    </li>
+                            </ol>
+        </nav>
+        
+                <span class="eyebrow g-eng">01 · Engine</span>
+        
+                <h1 class="h1">Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type</h1>
+        
+        
+                <dl class="appl">
+                        <div class="">
+                <dt>Make</dt>
+                <dd>Citroën</dd>
+            </div>
+                        <div class="">
+                <dt>Model</dt>
+                <dd>C4 Picasso (B78) Factory Workshop Manual</dd>
+            </div>
+                        <div class="">
+                <dt>Year</dt>
+                <dd>2013–2018</dd>
+            </div>
+                        <div class="appl__wide appl__sec">
+                <dt>Section</dt>
+                <dd>Engine assembly › Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type</dd>
+            </div>
+                    </dl>
+        
+                <!-- Leaderboard: under the H1, still above the fold. Fixed height, no layout shift. -->
+        <div class="ad-wrap ad-wrap--leaderboard">
+            <div class="ad-unit ad-leaderboard"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="4321481434" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+                <div class="pn pn--top"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv6c_dv6cm_engines/" class="next-btn" rel="next">Next &rsaquo; <small>Checking and adjusting values: DV6C - DV6CM engines</small></a></div>
+        
+        <div class="content-area" id="content-area">
+            <div class="sheet">
+    <div class="sheet__head"><span>Engine</span><span>Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type</span></div>
+            <div class="manual-flow">
+        <div class="wm-doc">
+<h1>Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type</h1>
+<p class="opmeta">Citroën C4 Picasso (B78) · Data - identification · Ref. B1BB017VP0</p>
+<p class="opmeta">Applies to: DV6DTED m turbo diesel or 1.6 HDi 92 (DV6DTED)</p>
+<h2>1. Foreword</h2>
+<h3>1.1. Units of pressure</h3>
+<p>1/ Units of pressure in bars.</p>
+<p class="note"><strong>N.B.:</strong> One bar has the advantage of being close to the average atmospheric pressure at sea level.</p>
+<p>2/ Unit of pressure in millimetres of mercury (symbol: mmHg) or Torr (symbol: Torr).</p>
+<p>This unit of measurement of pressure was origially defined as the pressure exerted at 0°C by a 1 millimetre column of mercury, later indexed to the atmospheric pressure.</p>
+<p>The pressure values indicated in the tables below are the values read on the pressure gauge (Relative pressure).</p>
+<p class="note"><strong>N.B.:</strong> Relative pressure is equal to absolute pressure minus atmospheric pressure.</p>
+<h3>1.2. Units of tension</h3>
+<p>The SEEM unit measures by deflection of the static tension of the belt, by deforming a portion of its length.</p>
+<h2>2. General engine information</h2>
+<h3>2.1. DV4C engine</h3>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Type of engine</td><td>DV4C</td></tr>
+<tr><td>Engine legislative type</td><td>8HR</td></tr>
+<tr><td>Cubic capacity</td><td>1398 cc</td></tr>
+<tr><td>Fuel</td><td>Diesel</td></tr>
+<tr><td>Maximum power</td><td>50 kW</td></tr>
+<tr><td>Engine speed at maximum power</td><td>4000 rpm</td></tr>
+<tr><td>Maximum torque</td><td>16 daNm</td></tr>
+<tr><td>Engine speed at maximum torque</td><td>1750 rpm</td></tr>
+</tbody>
+</table></div>
+<h3>2.2. Dv6c engine</h3>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Type of engine</td><td>DV6CU</td></tr>
+<tr><td>Engine legislative type</td><td>9HM</td></tr>
+<tr><td>Cubic capacity</td><td>1560 cc</td></tr>
+<tr><td>Fuel</td><td>Diesel</td></tr>
+<tr><td>Maximum power</td><td>66 kW</td></tr>
+<tr><td>Engine speed at maximum power</td><td>4000 rpm</td></tr>
+<tr><td>Maximum torque</td><td>18 daNm</td></tr>
+<tr><td>Engine speed at maximum torque</td><td>1500 rpm</td></tr>
+</tbody>
+</table></div>
+<h3>2.3. DV6D engine</h3>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Type of engine</td><td>DV6DTED</td><td>DV6DTED</td></tr>
+<tr><td>Engine legislative type</td><td>9HP</td><td>9HF</td></tr>
+<tr><td>Cubic capacity</td><td colspan="2">1560 cc</td></tr>
+<tr><td>Fuel</td><td colspan="2">Diesel</td></tr>
+<tr><td>Maximum power</td><td>68 kW</td><td>66 kW</td></tr>
+<tr><td>Engine speed at maximum power</td><td>4000 rpm</td><td>4000 rpm</td></tr>
+<tr><td>Maximum torque</td><td>23 daNm</td><td>21,5 daNm</td></tr>
+<tr><td>Engine speed at maximum torque</td><td>1750 rpm</td><td>1500 rpm</td></tr>
+</tbody>
+</table></div>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Type of engine</td><td>DV6DBM</td><td>DV6DUM</td><td>DV6DTEDM</td></tr>
+<tr><td>Engine legislative type</td><td>9HE</td><td>9HH</td><td>9HJ</td></tr>
+<tr><td>Cubic capacity</td><td colspan="3">1560 cc</td></tr>
+<tr><td>Fuel</td><td colspan="3">Diesel</td></tr>
+<tr><td>Maximum power</td><td colspan="2">66 kW</td><td>68 kW</td></tr>
+<tr><td>Engine speed at maximum power</td><td colspan="3">4000 rpm</td></tr>
+<tr><td>Maximum torque</td><td>21,5 daNm</td><td>18 daNm</td><td>23 daNm</td></tr>
+<tr><td>Engine speed at maximum torque</td><td>1750 rpm</td><td>1500 rpm</td><td>1750 rpm</td></tr>
+</tbody>
+</table></div>
+<h3>2.4. DV6E engine</h3>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Type of engine</td><td>DV6ETED</td><td>DV6ETEDM</td></tr>
+<tr><td>Engine legislative type</td><td>9HN</td><td>9HK</td></tr>
+<tr><td>Cubic capacity</td><td>1560 cc</td><td>1560 cc</td></tr>
+<tr><td>Fuel</td><td>Diesel</td><td>Diesel</td></tr>
+<tr><td>Maximum power</td><td>55 kW</td><td>55 kW</td></tr>
+<tr><td>Engine speed at maximum power</td><td>4000 rpm</td><td>4000 rpm</td></tr>
+<tr><td>Maximum torque</td><td>18,5 daNm</td><td>18,5 daNm</td></tr>
+<tr><td>Engine speed at maximum torque</td><td>1500 rpm</td><td>1500 rpm</td></tr>
+</tbody>
+</table></div>
+<h2>3. Oil capacity</h2>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Oil capacity without replacement of the filter cartridge</td><td>3,25 litres</td></tr>
+<tr><td>Oil capacity with replacement of the filter cartridge</td><td>3,75 litres</td></tr>
+<tr><td>Capacity between minimum and maximum on the oil gauge</td><td>1,5 litre</td></tr>
+</tbody>
+</table></div>
+<p>Oil change interval: Refer to the maintenance schedule.</p>
+<p class="warning"><strong>CAUTION:</strong> Check the oil level systematically using the manual oil dipstick.</p>
+<h2>4. Oil pressure</h2>
+<p class="note"><strong>N.B.:</strong> Check the oil level with the engine cold.</p>
+<p class="warning"><strong>CAUTION:</strong> The oil pressure check is carried out with the engine warm (Oil temperature: 110 °C).</p>
+<div class="wm-table"><table>
+<thead><tr><th>Engine speed</th><th>Minimum oil pressure</th></tr></thead>
+<tbody>
+<tr><td>1000 rpm</td><td>1,3 bar</td></tr>
+<tr><td>4000 rpm</td><td>3,5 bars</td></tr>
+</tbody>
+</table></div>
+<p class="warning"><strong>CAUTION:</strong> Carry out work on the engine if the oil pressure values are below those in the table.</p>
+<h2>5. Ancillary drive belt</h2>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>With and without air conditioning</td><td>By dynamic roller tensioner</td></tr>
+</tbody>
+</table></div>
+<h2>6. Timing belt</h2>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Belt tension</td><td>By mechanical tensioner roller</td></tr>
+</tbody>
+</table></div>
+<h2>7. Cylinder head bolts</h2>
+<figure style="max-width:615px">
+<img src="/citroen/c4_picasso_b78_2013_2018/assets/b1bb0vtd.jpg" alt="Figure b1bb0vtd" loading="lazy">
+</figure>
+<p class="note"><strong>N.B.:</strong> Do not use cylinder head bolts that are longer than "A" mm, use new bolts.</p>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Designation</td><td>"A"</td></tr>
+<tr><td>Maximum length under heads of the screws</td><td>149 mm</td></tr>
+</tbody>
+</table></div>
+<h2>8. Pressure, engine end of compression</h2>
+<p>Measure the pressure at the end of compression, in order, on cylinders 1, 2, 3 and 4.</p>
+<p class="note"><strong>N.B.:</strong> The difference in pressure between 2 cylinders must not exceed 5 bars.</p>
+<p class="warning"><strong>CAUTION:</strong> Always search for the origins of fault(s), where the values measured are found to be significantly out.</p>
+<h2>9. Boost pressure</h2>
+<div class="wm-table"><table>
+<thead><tr><th>Engine speed</th><th>Boost pressure</th></tr></thead>
+<tbody>
+<tr><td>2500 rpm</td><td>0,2 bar</td></tr>
+<tr><td>4000 rpm</td><td>0,6 bar</td></tr>
+</tbody>
+</table></div>
+<h2>10. Air supply circuit</h2>
+<h3>10.1. Vacuum pump ()</h3>
+<div class="wm-table"><table>
+<thead><tr><th>Engine speed</th><th>Negative pressure</th></tr></thead>
+<tbody>
+<tr><td>Idling</td><td>0,9 ± 0,1 bar</td></tr>
+</tbody>
+</table></div>
+<h3>10.2. Turbocharger wastegate valve</h3>
+<p>Turbocharger - make MHI (According to equipment).</p>
+<div class="wm-table"><table>
+<thead><tr><th>Pressure regulation valve</th><th>Movement of the regulation valve rod</th></tr></thead>
+<tbody>
+<tr><td>150 Mbar</td><td>2 mm</td></tr>
+<tr><td>200 Mbar</td><td>4 mm</td></tr>
+<tr><td>250 Mbar</td><td>6 mm</td></tr>
+<tr><td>Greater than 250 mbar</td><td>Maximum</td></tr>
+</tbody>
+</table></div>
+<h2>11. Low pressure fuel supply circuit</h2>
+<div class="wm-table"><table>
+<tbody>
+<tr><td>Reference values <br> Engine idling or under starter motor for less than 15 seconds (If the engine does not start)</td><td>Vacuum measured by the pressure gauge [4073-T.A]</td><td>Vacuum measured by the pressure gauge [1604-A]</td></tr>
+<tr><td>Vacuum values to identify an air leak on the low-pressure circuit</td><td>D &lt; 7,5 cmHg</td><td>D &lt; 100 Mbar</td></tr>
+<tr><td>Normal vacuum values</td><td>7,5 cmHg &lt; D &lt; 22,5 cmHg</td><td>100 Mbar &lt; D &lt; 300 Mbar</td></tr>
+<tr><td>Vacuum values to identify a block on the low-pressure circuit <br> (Diesel filter clogged)</td><td>D &gt; 22,5 cmHg</td><td>D &gt; 300 Mbar</td></tr>
+</tbody>
+</table></div>
+</div>    </div>
+            <div class="sheet__tab" aria-hidden="true"><b>01</b> Engine</div>
+    </div>
+        </div>
+
+                <div class="pn pn--bottom"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv6c_dv6cm_engines/" class="next-btn" rel="next">Next &rsaquo; <small>Checking and adjusting values: DV6C - DV6CM engines</small></a></div>
+        
+        <section class="aff aff--panel" aria-labelledby="aff-h"><h2 class="aff__h" id="aff-h">Parts &amp; tools for this job <small>For 2013 Citroën C4 Picasso</small></h2><ul class="aff__list"><li><span class="aff__tag aff__tag--part">PART</span><a href="https://www.amazon.com/s?k=Citro%C3%ABn+C4+Picasso+2013+engine+gasket+set&amp;tag=wmparts-20" data-uk="https://www.amazon.co.uk/s?k=Citro%C3%ABn+C4+Picasso+2013+engine+gasket+set&amp;tag=wmparts-21" data-de="https://www.amazon.de/s?k=Citro%C3%ABn+C4+Picasso+2013+engine+gasket+set&amp;tag=wmparts06-21" class="aff__link js-aff" data-slot="panel" data-rule="engine_mech" data-type="part" data-label="Engine gasket set" rel="sponsored nofollow noopener" target="_blank"><strong>Engine gasket set</strong><span class="aff__q">Search: Citroën C4 Picasso 2013 engine gasket set</span></a><span class="aff__go" aria-hidden="true">Amazon ↗</span></li><li><span class="aff__tag aff__tag--tool">TOOL</span><a href="https://www.amazon.com/s?k=3%2F8+inch+torque+wrench&amp;tag=wmparts-20" data-uk="https://www.amazon.co.uk/s?k=3%2F8+inch+torque+wrench&amp;tag=wmparts-21" data-de="https://www.amazon.de/s?k=3%2F8+inch+torque+wrench&amp;tag=wmparts06-21" class="aff__link js-aff" data-slot="panel" data-rule="engine_mech" data-type="tool" data-label="Torque wrench" rel="sponsored nofollow noopener" target="_blank"><strong>Torque wrench</strong><span class="aff__q">Search: 3/8 inch torque wrench</span></a><span class="aff__go" aria-hidden="true">Amazon ↗</span></li><li><span class="aff__tag aff__tag--tool">TOOL</span><a href="https://www.amazon.com/s?k=feeler+gauge+set&amp;tag=wmparts-20" data-uk="https://www.amazon.co.uk/s?k=feeler+gauge+set&amp;tag=wmparts-21" data-de="https://www.amazon.de/s?k=feeler+gauge+set&amp;tag=wmparts06-21" class="aff__link js-aff" data-slot="panel" data-rule="engine_mech" data-type="tool" data-label="Feeler gauge set" rel="sponsored nofollow noopener" target="_blank"><strong>Feeler gauge set</strong><span class="aff__q">Search: feeler gauge set</span></a><span class="aff__go" aria-hidden="true">Amazon ↗</span></li><li class="ebay-used js-ebay" data-ebay="/ebay-tool/3e426236dd/" data-slot="panel" data-variant="panel" data-rule="ebay-tool" data-label="Used torque wrench" hidden></li><li class="ebay-used js-ebay" data-ebay="/ebay-tool/12f287e861/" data-slot="panel" data-variant="panel" data-rule="ebay-tool" data-label="Used feeler gauge set" hidden></li></ul><p class="aff__disc" data-disc-amazon="As an Amazon Associate we earn from qualifying purchases." data-disc-ebay="As an eBay Partner, we may be compensated if you make a purchase.">As an Amazon Associate we earn from qualifying purchases.</p></section>
+    </main>
+
+    <aside class="side" aria-label="Sidebar">
+
+        <form class="sbox side-search" action="/search/" method="get" role="search">
+            <label for="sidebar-search-input" class="sbox__h">Find a manual</label>
+            <div class="side-search__row">
+                <input type="search" id="sidebar-search-input" name="q" placeholder="e.g. Ford Focus 2.0">
+                <button type="submit">Go</button>
+            </div>
+        </form>
+
+                <div class="ad-wrap ad-wrap--sidebar">
+            <div class="ad-unit ad-sidebar"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="7252783604" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+                        <nav class="sbox side-sections" aria-label="Sections in this chapter">
+            <h2 class="sbox__h">In this chapter</h2>
+            <form class="side-find" action="/citroen/c4_picasso_b78_2013_2018/fullindex/" method="get" role="search">
+                <label for="side-find-q" class="visually-hidden">Find a section in this manual</label>
+                <input type="search" id="side-find-q" name="q" placeholder="Find a section in this manual" maxlength="80">
+                <button type="submit">Find</button>
+            </form>
+            <div class="side-sections__tree"><ul class="ptree"><li class="is-path"><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-2">Engine assembly</a><ul class="ptree"><li class="is-current"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/" aria-current="page">Checking and adjusting values: DV4C - DV6DTED - DV6DBM - DV6ETED engine type</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv6c_dv6cm_engines/">Checking and adjusting values: DV6C - DV6CM engines</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dw10f_engine_type/">Checking and adjusting values: DW10F engine type</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_ep6dt_ep6dts_ep6cdt_ep6cdtm_ep6cdtmd_ep6cdtx_engin/">Checking and adjusting values: EP6DT - EP6DTS - EP6CDT - EP6CDTM - EP6CDTMD - EP6CDTX engines</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/technical_note_additives_for_particle_filter/">Technical note: Additives for particle filter</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/technical_note_ancillary_drive_belt/">Technical note: Ancillary drive belt</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/technical_note_engine_oil_capacities/">Technical note: Engine oil capacities</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/technical_note_general_engine_information/">Technical note: General engine information</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/tightening_torques_dv4c_dv6c_dv6dted_dv6eted_dv6uc_engines_euro_5/">Tightening torques: DV4C, DV6C, DV6DTED, DV6ETED, DV6UC engines (EURO 5)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/tightening_torques_dw10f_engine_type/">Tightening torques: DW10F engine type</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/tightening_torques_engine_assembly_mountings_gearbox_dv6c_dv6dted/">Tightening torques: Engine assembly mountings - Gearbox (DV6C/DV6DTED)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/tightening_torques_engine_assembly_mountings_gearbox_ep6cdt_ep6c/">Tightening torques: Engine assembly mountings - Gearbox (EP6CDT/EP6C)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/tightening_torques_ep_engine_direct_injection/">Tightening torques: EP engine (Direct injection)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/tightening_torques_ep_engines_indirect_injection/">Tightening torques: EP engines (indirect injection)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/check_pressure_engine_end_of_compression_dv6c_dv6dted/">Check: Pressure, engine end of compression (DV6C/DV6DTED)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/check_pressure_engine_end_of_compression_ep6cdt/">Check: Pressure, engine end of compression (EP6CDT)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/check_pressure_engine_end_of_compression_dw10fd/">Check: Pressure, engine end of compression (DW10FD)</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_pressure_engine_end_of_compression/">Checking: Pressure, engine end of compression</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/dismantling_re_assembly_engine_gearbox/">Dismantling - re-assembly: Engine - Gearbox</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/dismantling_re_assembly_engine_gearbox_assembly/">Dismantling - re-assembly: Engine/gearbox assembly</a></li><li><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/removing_refitting_engine_gearbox_assembly/">Removing - refitting: Engine/gearbox assembly</a></li></ul></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-24">Crankshaft</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-37">Cylinder head</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-50">Timing gear</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-64">Lubrication</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-82">Cooling system</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-99">Air and fuel supply</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-176">Exhaust</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-194">Emission control</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-208">Ignition</a></li><li><a class="ptree__h" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#s-211">Turbocharging</a></li></ul></div>
+            <a class="side-sections__all" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#c-1">All sections in this chapter ›</a>
+        </nav>
+                        <nav class="sbox side-chapters" aria-label="Chapters">
+            <h2 class="sbox__h">Chapters · C4 Picasso</h2>
+            <ul class="chap"><li class="g-eng is-current"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/" aria-current="true"><i></i><b>01</b><span>Engine</span></a></li><li class="g-trans"><a href="/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/"><i></i><b>02</b><span>Gearbox and clutch</span></a></li><li class="g-trans"><a href="/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/"><i></i><b>03</b><span>Transmission and driveshafts</span></a></li><li class="g-steer"><a href="/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/"><i></i><b>04</b><span>Suspension</span></a></li><li class="g-steer"><a href="/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/"><i></i><b>05</b><span>Steering</span></a></li><li class="g-brake"><a href="/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/"><i></i><b>06</b><span>Brakes</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_front_section/front_bumper/repair_plastic/"><i></i><b>07</b><span>Body - front section</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_rear_section/rear_bumper/dismantling_re_assembly_frame_of_the_rear_bumper/"><i></i><b>08</b><span>Body - rear section</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_side_structure/understructure/replacement_outer_sill_floor/"><i></i><b>09</b><span>Body - side structure</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/front_doors_and_trim/front_doors/dismantling_re_assembly_front_door/"><i></i><b>10</b><span>Front doors and trim</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/rear_doors_and_trim/rear_doors/replacement_rear_door_panel/"><i></i><b>11</b><span>Rear doors and trim</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_roof_and_headlining/roof_panel/dismantling_re_assembly_frame_of_the_blind/"><i></i><b>12</b><span>Body - roof and headlining</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_shell/bare_body_shell/identification_sound_deadening_pads_acoustic_protectors/"><i></i><b>13</b><span>Body shell</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/lighting_and_signalling/exterior_lamps/overhaul_polycarbonate_headlamp_glass/"><i></i><b>14</b><span>Lighting and signalling</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/wipers_and_washers/wash/dismantling_re_assembly_headlamp_wash/"><i></i><b>15</b><span>Wipers and washers</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/fascia_and_interior_panels/dashboard/dismantling_re_assembly_central_console/"><i></i><b>16</b><span>Fascia and interior panels</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/front_seats/repair_seat_trim/"><i></i><b>17</b><span>Front seats</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/rear_seats/dismantling_re_assembly_rear_seats/"><i></i><b>18</b><span>Rear seats</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_general/matching_of_fuses/repair_electrical_harnesses/"><i></i><b>19</b><span>Electrical - general</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/starting_and_charging/starting/dismantling_re_assembly_starter_dv6dted_dv6c/"><i></i><b>20</b><span>Starting and charging</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/wiring_harnesses/front_harnesses/location_engine_harness_dv6c_dv6dted/"><i></i><b>21</b><span>Wiring harnesses</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/locking_alarm_and_airbags/alarm/configuration_alarm_ecu/"><i></i><b>22</b><span>Locking, alarm and airbags</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_driver_assistance_systems/parking_assistance/configuration_parking_assistance_ecu/"><i></i><b>23</b><span>Electrical - driver assistance systems</span></a></li><li class="g-hvac"><a href="/citroen/c4_picasso_b78_2013_2018/heating_air_conditioning_and_audio/heating_air_conditioning/precautions_to_be_taken_air_conditioning_system_technical_note/"><i></i><b>24</b><span>Heating, air conditioning and audio</span></a></li></ul>        </nav>
+        <div class="side-aff side-aff--desktop"><div class="sbox aff aff--mini"><h2 class="sbox__h">Manual for this car</h2><ul class="aff__list"><li><a href="https://www.amazon.com/s?k=Haynes+manual+Citro%C3%ABn+C4+Picasso&amp;tag=wmside-20" data-uk="https://www.amazon.co.uk/s?k=Haynes+manual+Citro%C3%ABn+C4+Picasso&amp;tag=wmside-21" data-de="https://www.amazon.de/s?k=Haynes+manual+Citro%C3%ABn+C4+Picasso&amp;tag=wmside0b-21" class="aff__link js-aff" data-slot="sidebar" data-rule="haynes" data-type="book" data-label="Haynes manual for this car" rel="sponsored nofollow noopener" target="_blank">Haynes manual for this car <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li><li class="ebay-used js-ebay" data-ebay="/ebay-used/citroen/c4_picasso/" data-slot="sidebar" hidden></li></ul><p class="aff__disc" data-disc-amazon="As an Amazon Associate we earn from qualifying purchases." data-disc-ebay="As an eBay Partner, we may be compensated if you make a purchase.">As an Amazon Associate we earn from qualifying purchases.</p></div></div>
+        <div class="sbox donate"><h2 class="sbox__h">Keep it free</h2><p>These manuals are free. If they helped you, please consider <a href="#" class="js-open-popup">making a small donation</a>.</p></div>        
+    </aside>
+
+</div><!-- /.wrap -->
+
+<footer class="ftr">
+    <div class="key" aria-hidden="true"><span class="key__seg g-eng is-current" title="01 Engine" data-label="01 Engine" aria-current="true"></span><span class="key__seg g-trans" title="02 Gearbox and clutch"></span><span class="key__seg g-trans" title="03 Transmission and driveshafts"></span><span class="key__seg g-steer" title="04 Suspension"></span><span class="key__seg g-steer" title="05 Steering"></span><span class="key__seg g-brake" title="06 Brakes"></span><span class="key__seg g-body" title="07 Body - front section"></span><span class="key__seg g-body" title="08 Body - rear section"></span><span class="key__seg g-body" title="09 Body - side structure"></span><span class="key__seg g-body" title="10 Front doors and trim"></span><span class="key__seg g-body" title="11 Rear doors and trim"></span><span class="key__seg g-body" title="12 Body - roof and headlining"></span><span class="key__seg g-body" title="13 Body shell"></span><span class="key__seg g-elec" title="14 Lighting and signalling"></span><span class="key__seg g-elec" title="15 Wipers and washers"></span><span class="key__seg g-body" title="16 Fascia and interior panels"></span><span class="key__seg g-body" title="17 Front seats"></span><span class="key__seg g-body" title="18 Rear seats"></span><span class="key__seg g-elec" title="19 Electrical - general"></span><span class="key__seg g-elec" title="20 Starting and charging"></span><span class="key__seg g-elec" title="21 Wiring harnesses"></span><span class="key__seg g-body" title="22 Locking, alarm and airbags"></span><span class="key__seg g-elec" title="23 Electrical - driver assistance systems"></span><span class="key__seg g-hvac" title="24 Heating, air conditioning and audio"></span></div>    <div class="ftr__in">
+        <a href="/privacy.php">Privacy Policy</a>
+        <a href="/aboutus/">About Us</a>
+        <a href="/haynes-manual-alternative/">Haynes manual alternative</a>
+        <span>&copy; 2026 workshop-manuals.com</span>
+        <p>As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<!-- ============================================================
+     DONATION POPUP — trigger logic in site.js
+     ============================================================ -->
+<div id="donation-popup" class="popup" aria-modal="true" role="dialog"
+     aria-labelledby="popup-title" hidden>
+    <div class="popup__overlay js-close-popup"></div>
+    <div class="popup__box">
+        <button class="popup__close js-close-popup" type="button" aria-label="Close">&#x2715;</button>
+        <h2 id="popup-title" class="popup__title">Help keep workshop manuals free</h2>
+        <p>workshop-manuals.com provides free online workshop manuals.
+           If they helped you fix your car, please consider sharing or
+           making a small donation to keep the servers running.</p>
+
+        <button class="btn btn--ink js-share-btn" type="button">Share this page</button>
+
+        <div class="popup__share-links js-share-links" hidden>
+            <a href="#" class="js-share-twitter" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="#" class="js-share-facebook" target="_blank" rel="noopener">Facebook</a>
+            <a href="#" class="js-share-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <hr class="popup__divider">
+        <p>Or make a donation:</p>
+
+        <form id="paypal-donate-form" action="https://www.paypal.com/donate" method="get" target="_top">
+            <input type="hidden" name="business" value="contributions@workshop-manuals.com">
+            <input type="hidden" name="currency_code" value="GBP">
+            <input type="hidden" name="item_name" value="Workshop Manuals Donation">
+            <input type="hidden" name="return" id="paypal-return-url" value="">
+            <button type="submit" class="btn btn--paypal">Donate via PayPal</button>
+        </form>
+
+    </div>
+</div>
+
+
+<script src="/assets/js/panzoom.min.js" defer></script>
+<script src="/assets/js/site.js?v=20261216v" defer></script>
+<div id="ts-box"></div>
+<script>
+(function () {
+    if (/(?:^|; )wm_ts=1/.test(document.cookie)) return;
+    window.wmTsLoad = function () {
+        turnstile.render('#ts-box', {
+            sitekey: "0x4AAAAAAFdD9WTULw_BoGe5",
+            callback: function (token) {
+                fetch('/ts-verify/', {method: 'POST', body: new URLSearchParams({token: token}), credentials: 'same-origin'});
+            }
+        });
+    };
+    window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=wmTsLoad';
+        s.async = true;
+        document.head.appendChild(s);
+    });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2cdaaa3aa92d4d3f997ec8da1bf1c438","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

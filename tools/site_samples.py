@@ -8,6 +8,8 @@ UA = "ServiceBook-sampler/1.0 (+https://github.com/wardy-uk1/Citroen-ServiceBook
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 seeds = [
+    "/assets/css/site.css?v=20261216w", "/assets/logos/citroen.svg", "/assets/logos/ford.svg",
+    "/assets/images/cars/ford-bronco-400.webp",
     "/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/", "/ford/contour/v6-153_2.5l_dohc/fullindex/chapter-2/",
     "/citroen/c4_picasso_b78_2013_2018/fullindex/?q=timing", "/search/?q=focus", "/ford/ranger/",
     "/citroen/c4_picasso_b78_2013_2018/assets/b1bb0vtd.jpg",

@@ -152,11 +152,22 @@ sh("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("Scan VIN with camera"); step("10-scan", 6)
 sh("shell", "input", "keyevent", "4"); time.sleep(2)
 
+def scroll_to(pattern, tries=12):
+    """From the top of the list, scroll down a little at a time until `pattern` is on screen."""
+    for _ in range(6): swipe_down()
+    for _ in range(tries):
+        if pattern in screen_text(): return True
+        sh("shell", "input", "swipe", str(W // 2), str(int(H * .7)), str(W // 2), str(int(H * .45)), "400"); time.sleep(1)
+    note(f"!!! '{pattern}' not found after scrolling")
+    return False
+
 # Workshop manuals (every make, from workshop-manuals.com, live)
-for _ in range(10): swipe_up()
+scroll_to("Workshop manuals – every make")
 tap("Workshop manuals – every make"); step("11-wm-makes", 10)
+if "Citroën" not in screen_text(): scroll_to("Citroën")
 tap(r"^Citroën\|", contains=False); step("12-wm-citroen", 10)
-tap(r"^C4 Picasso\|", contains=False); step("13-wm-c4p", 3)
+scroll_to("C4 Picasso"); tap(r"^C4 Picasso\|", contains=False); step("13-wm-c4p", 3)
+if "C4 Picasso (B78)" not in screen_text(): scroll_to("C4 Picasso (B78)")
 tap("C4 Picasso (B78)"); step("14-wm-index", 12)
 t = screen_text()
 note("reader index " + ("OK" if "Download this manual" in t else "no download button?"))

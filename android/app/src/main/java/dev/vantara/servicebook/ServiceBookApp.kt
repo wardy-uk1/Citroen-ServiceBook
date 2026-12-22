@@ -28,6 +28,12 @@ class ServiceBookApp : Application() {
     val bookmarks by lazy { Bookmarks(this) }
     val backup by lazy { Backup(this, garage, services, bookmarks) }
     val recent by lazy { dev.vantara.servicebook.data.Recent(this) }
+    val wmStore by lazy { dev.vantara.servicebook.data.WmStore(this) }
+    val workshop by lazy {
+        dev.vantara.servicebook.data.WorkshopSite(net, wmStore,
+            "ServiceBook/${BuildConfig.VERSION_NAME} (Android; +https://github.com/wardy-uk1/Citroen-ServiceBook)")
+    }
+    val wmDownloads by lazy { dev.vantara.servicebook.data.WmDownloads(this) }
 
     override fun onCreate() {
         super.onCreate()

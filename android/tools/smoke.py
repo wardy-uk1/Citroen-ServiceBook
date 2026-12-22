@@ -150,5 +150,26 @@ for i in range(12):
 step("09c-download-done", 1)
 sh("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("Scan VIN with camera"); step("10-scan", 6)
+sh("shell", "input", "keyevent", "4"); time.sleep(2)
+
+# Workshop manuals (every make, from workshop-manuals.com, live)
+for _ in range(10): swipe_up()
+tap("Workshop manuals – every make"); step("11-wm-makes", 10)
+tap(r"^Citroën\|", contains=False); step("12-wm-citroen", 10)
+tap(r"^C4 Picasso\|", contains=False); step("13-wm-c4p", 3)
+tap("C4 Picasso (B78)"); step("14-wm-index", 12)
+t = screen_text()
+note("reader index " + ("OK" if "Download this manual" in t else "no download button?"))
+# open a page from the index: the first chapter link inside the web view
+sh("shell", "input", "tap", str(W // 2), str(int(H * .55))); step("15-wm-page", 10)
+sh("shell", "input", "keyevent", "4"); time.sleep(3)
+tap("Download this manual"); time.sleep(2); tap(r"^Download\|", contains=False); step("16-wm-downloading", 5)
+for i in range(60):            # up to 10 minutes for the whole manual
+    time.sleep(10)
+    if crashed(f"16b-wm-download-{i}"): finish(1)
+    if "Downloaded – works offline" in screen_text(): note(f"manual downloaded after ~{(i + 1) * 10}s"); break
+else:
+    note("!!! manual download did not finish in 10 minutes: " + screen_text()[:300])
+step("17-wm-downloaded", 1)
 note("finished without crash")
 finish(0)

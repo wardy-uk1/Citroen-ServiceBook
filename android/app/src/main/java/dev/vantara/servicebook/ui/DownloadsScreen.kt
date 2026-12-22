@@ -42,6 +42,7 @@ import dev.vantara.servicebook.data.Model
 @Composable
 fun DownloadsScreen(onBack: () -> Unit) {
     val installed by app.packs.installed.collectAsState()
+    val wmPacks by app.wmStore.packs.collectAsState()
     val cars by app.garage.cars.collectAsState()
     val context = LocalContext.current
     val free = remember { context.filesDir.usableSpace }
@@ -73,6 +74,7 @@ fun DownloadsScreen(onBack: () -> Unit) {
                     items(mine, key = { "m-" + it.ldp }) { PackRow(it, installed[it.repo], ::start) }
                     item { Spacer(Modifier.padding(8.dp)) }
                 }
+                wmDownloadsSection(wmPacks) { app.wmStore.delete(it) }
                 item { Text("All models", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 8.dp)) }
                 items(rest, key = { it.ldp }) { PackRow(it, installed[it.repo], ::start) }
             }

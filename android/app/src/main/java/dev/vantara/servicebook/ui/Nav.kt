@@ -23,6 +23,10 @@ object Routes {
     fun variant(ldp: String, key: String) = "variant/$ldp/${Keys.toFile(key)}"
     fun docs(ldp: String, key: String, fct: String) = "docs/$ldp/${Keys.toFile(key)}/$fct"
     fun search(ldp: String, key: String) = "search/$ldp/${Keys.toFile(key)}"
+    const val WM = "wm"
+    fun wmMake(slug: String, name: String) = "wm/make/$slug/${Uri.encode(name)}"
+    fun wmModel(path: String, name: String) = "wm/model/${Uri.encode(path)}/${Uri.encode(name)}"
+    fun wmRead(path: String) = "wm/read/${Uri.encode(path)}"
     /** [rep]: a diagram number to highlight when the document opens (from the parts search). */
     fun doc(ldp: String, key: String, ref: String, rep: String = "") =
         "doc/$ldp/${Keys.toFile(key)}/${Uri.encode(ref)}" + (if (rep.isNotEmpty()) "?rep=${Uri.encode(rep)}" else "")
@@ -35,7 +39,8 @@ fun AppNav() {
     val nav = rememberNavController()
     val context = LocalContext.current
     val docWeb = remember { DocWeb(context) }
-    CompositionLocalProvider(LocalDocWeb provides docWeb) { Graph(nav) }
+    val wmWeb = remember { WmWeb(context) }
+    CompositionLocalProvider(LocalDocWeb provides docWeb, LocalWmWeb provides wmWeb) { Graph(nav) }
 }
 
 @Composable
@@ -58,6 +63,16 @@ private fun Graph(nav: NavHostController) {
             val a = it.arguments!!
             DocListScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!), a.getString("fct")!!)
         }
+        composable(Routes.WM) { WmHomeScreen(nav) }
+        composable("wm/make/{slug}/{name}") {
+            val a = it.arguments!!
+            WmMakeScreen(nav, a.getString("slug")!!, Uri.decode(a.getString("name")!!))
+        }
+        composable("wm/model/{path}/{name}") {
+            val a = it.arguments!!
+            WmModelScreen(nav, Uri.decode(a.getString("path")!!), Uri.decode(a.getString("name")!!))
+        }
+        composable("wm/read/{path}") { WmReaderScreen(nav, Uri.decode(it.arguments!!.getString("path")!!)) }
         composable("search/{ldp}/{key}") {
             val a = it.arguments!!
             SearchScreen(nav, a.getString("ldp")!!, Keys.fromFile(a.getString("key")!!))

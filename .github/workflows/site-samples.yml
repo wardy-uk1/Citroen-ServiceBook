@@ -1,0 +1,23 @@
+name: Site samples
+
+# Saves raw copies of a few workshop-manuals.com pages to the site-samples branch,
+# for writing the app's page reader. Runs only when this branch is pushed.
+on:
+  push:
+    branches: [claude/site-samples]
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/site_samples.py samples
+      - name: Save to the site-samples branch
+        run: |
+          cd samples
+          git init -q -b site-samples && git add -A
+          git -c user.name=sampler -c user.email=sampler@users.noreply.github.com commit -qm "Site samples ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site-samples

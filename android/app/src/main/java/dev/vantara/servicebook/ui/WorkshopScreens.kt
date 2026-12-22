@@ -39,6 +39,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -222,7 +223,7 @@ fun WmHomeScreen(nav: NavHostController) {
                                     if (b.note.isNotBlank()) Text(b.note, style = MaterialTheme.typography.bodySmall, maxLines = 2)
                                 }
                             },
-                            trailingContent = { IconButton(onClick = { editing = b }) { Icon(androidx.compose.material.icons.Icons.Filled.Edit, "Edit note or remove") } },
+                            trailingContent = { IconButton(onClick = { editing = b }) { Icon(Icons.Filled.Edit, "Edit note or remove") } },
                             modifier = Modifier.clickable { nav.navigate(Routes.wmRead(b.ref)) },
                         )
                     }

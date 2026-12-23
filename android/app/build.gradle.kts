@@ -10,6 +10,7 @@ val sharedAssets = layout.buildDirectory.dir("generated/sbassets")
 val copySharedAssets by tasks.registering(Copy::class) {
     into(sharedAssets)
     from("../../shared/renderer") { into("renderer") }
+    from("../../shared/wm") { into("wm") }
     from("../../shared/vin") { into("vin") }
     from("../../data/vehicles.json") { into("catalog") }
     from("../../data/manifest.json") { into("catalog") }
@@ -24,8 +25,8 @@ android {
         applicationId = "dev.vantara.servicebook"
         minSdk = 26
         targetSdk = 35
-        versionCode = 114
-        versionName = "1.4.0"
+        versionCode = 115
+        versionName = "1.5.0"
     }
 
     signingConfigs {

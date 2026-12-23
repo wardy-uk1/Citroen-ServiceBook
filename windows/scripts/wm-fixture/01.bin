@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Citroën Workshop, Service &amp; Repair Manuals – Free Haynes Alternative</title>
+    <meta name="description" content="Free online Citroën workshop, service and repair manuals – factory manuals, a free alternative to a Haynes manual. 48 manuals across 31 model lines, 1981–2024.">
+    <meta name="google" content="notranslate">
+        <meta name="theme-color" content="#16181B">
+    <meta name="impact-site-verification" value="e90563ec-53d6-49c6-a423-8716c0eea17c">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="/assets/images/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (OFL). Only the body face is preloaded; the mono face is small and loads on demand. -->
+    <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261216w">
+
+    <!-- Google AdSense library (empty in staging mode) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8747115468664243" crossorigin="anonymous"></script>
+    <!-- Cookieless visit analytics (Cloudflare Web Analytics; empty token or staging = no tag) -->
+    
+        <link rel="canonical" href="https://workshop-manuals.com/citroen/">
+        <meta property="og:site_name" content="Workshop Manuals">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Citroën Workshop, Service &amp; Repair Manuals – Free Haynes Alternative">
+    <meta property="og:description" content="Free online Citroën workshop, service and repair manuals – factory manuals, a free alternative to a Haynes manual. 48 manuals across 31 model lines, 1981–2024.">
+        <meta property="og:url" content="https://workshop-manuals.com/citroen/">
+        
+        <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Makes",
+                    "item": "https://workshop-manuals.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Citroën",
+                    "item": "https://workshop-manuals.com/citroen/"
+                }
+            ]
+        }
+    ]
+}
+    </script>
+    </head>
+<body class="">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- ============================================================
+     HEADER — brand, current make, search (desktop)
+     ============================================================ -->
+<header class="hdr">
+    <div class="hdr__in">
+        <a href="/" class="brand" aria-label="Workshop Manuals home">
+            <span class="brand__name">Workshop Manuals</span>
+            <span class="brand__tag">Factory service &amp; repair</span>
+        </a>
+
+                <a href="/citroen/" class="makechip">
+            <img src="/assets/logos/citroen.svg" alt="" width="56" height="40">
+            <span>Citroën</span>
+        </a>
+        
+        <form class="hsearch" action="/search/" method="get" role="search">
+            <label for="header-search" class="visually-hidden">Search workshop manuals</label>
+            <input type="search" id="header-search" name="q" placeholder="Search make, model or engine…">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<!-- ============================================================
+     STICKY NAVIGATION — chapter dropdown on manual pages
+     ============================================================ -->
+<nav class="nav" aria-label="Site navigation">
+    <div class="nav__in">
+        <a href="/" class="nav__btn">Makes</a>
+
+        
+        
+        <a href="/aboutus/" class="nav__btn">About</a>
+    </div>
+</nav>
+
+<div class="key" aria-hidden="true"></div>
+<!-- ============================================================
+     PAGE — content column + sidebar
+     ============================================================ -->
+<div class="wrap">
+
+        <div class="runhead"><span>Citroën · 31 model lines · 48 manuals</span><span>Year tag colour = decade</span></div>
+    
+    <main class="main" id="main-content">
+
+                <form class="msearch" action="/search/" method="get" role="search">
+            <label for="mobile-search" class="visually-hidden">Search workshop manuals</label>
+            <input type="search" id="mobile-search" name="q" placeholder="Search make, model or engine…">
+            <button type="submit">Search</button>
+        </form>
+        
+                <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+                                <li>
+                                        <a href="https://workshop-manuals.com/">Makes</a>
+                                    </li>
+                                <li>
+                                        <span aria-current="page">Citroën</span>
+                                    </li>
+                            </ol>
+        </nav>
+        
+        
+                <h1 class="h1">Citroën workshop, service &amp; repair manuals</h1>
+        
+        
+        
+                <!-- Leaderboard: under the H1, still above the fold. Fixed height, no layout shift. -->
+        <div class="ad-wrap ad-wrap--leaderboard">
+            <div class="ad-unit ad-leaderboard"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="4321481434" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+        
+        <div class="content-area" id="content-area">
+            
+<div class="make-auto-description"><p><strong>Citroën at a glance:</strong> 48 manuals across 31 model lines, covering 1981 to 2024 models. The largest collections are <a href="/citroen/berlingo/">Berlingo</a> (5), <a href="/citroen/c3/">C3</a> (3) and <a href="/citroen/c5/">C5</a> (3).</p><p>Engine and chassis codes in these manuals include B9, M59, A51, B7, B78, X7.</p></div>
+<div class="make-description"><h2>About Citroën</h2>
+<p>André Citroën founded the company in Paris in 1919 and built Europe's first mass-produced car, the Type A, the same year. Citroën is known for engineering firsts: the front-wheel-drive Traction Avant of 1934, the 2CV, and the hydropneumatic suspension of the DS, CX, BX, XM, Xantia and C5. Since 1976 it has been part of PSA, now Stellantis, and shares engines and platforms with Peugeot.</p>
+<p>The manuals here are Citroën's own repair procedures: data and tightening torques, removal and refitting, overhaul, checks and adjustments, for each engine and version of the model.</p></div>
+
+<nav class="az" aria-label="Model lines A to Z">
+    <a href="#line-ax">A</a><a href="#line-berlingo">B</a><a href="#line-c_crosser">C</a><a href="#line-ds3">D</a><a href="#line-evasion">E</a><a href="#line-jumper">J</a><a href="#line-nemo">N</a><a href="#line-saxo">S</a><a href="#line-xantia">X</a><a href="#line-zx">Z</a></nav>
+
+<div class="legend" aria-label="Year tag colours">
+    <span class="chip d1970"><i></i>1970s</span>
+    <span class="chip d1980"><i></i>1980s</span>
+    <span class="chip d1990"><i></i>1990s</span>
+    <span class="chip d2000"><i></i>2000s</span>
+    <span class="chip d2010"><i></i>2010s</span>
+</div>
+
+<section class="mline" id="line-ax">
+    <h2 class="mline__h">
+        <a href="/citroen/ax/">AX</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/ax_1986_1998/fullindex/" title="AX Factory Workshop Manual (1986-1998) workshop manual">AX</a></td>
+                        <td class="mt__y"><span class="yr d1980">1986–1998</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-berlingo">
+    <h2 class="mline__h">
+        <a href="/citroen/berlingo/">Berlingo</a>
+        <small>5 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/berlingo_1996_2002/fullindex/" title="Berlingo Factory Workshop Manual (1996-2002) workshop manual">Berlingo</a></td>
+                        <td class="mt__y"><span class="yr d1990">1996–2002</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/berlingo_m59_multispace_2002_2008/fullindex/" title="Berlingo (M59) Multispace Factory Workshop Manual (2002-2008) workshop manual">Berlingo (M59) Multispace</a></td>
+                        <td class="mt__y"><span class="yr d2000">2002–2008</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/berlingo_m59_van_2002_2011/fullindex/" title="Berlingo (M59) Van Factory Workshop Manual (2002-2011) workshop manual">Berlingo (M59) Van</a></td>
+                        <td class="mt__y"><span class="yr d2000">2002–2011</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/berlingo_b9_multispace_2008_2018/fullindex/" title="Berlingo (B9) Multispace Factory Workshop Manual (2008-2018) workshop manual">Berlingo (B9) Multispace</a></td>
+                        <td class="mt__y"><span class="yr d2000">2008–2018</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/berlingo_b9_van_2008_2018/fullindex/" title="Berlingo (B9) Van Factory Workshop Manual (2008-2018) workshop manual">Berlingo (B9) Van</a></td>
+                        <td class="mt__y"><span class="yr d2000">2008–2018</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-bx">
+    <h2 class="mline__h">
+        <a href="/citroen/bx/">BX</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/bx_1982_1994/fullindex/" title="BX Factory Workshop Manual (1982-1994) workshop manual">BX</a></td>
+                        <td class="mt__y"><span class="yr d1980">1982–1994</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c_crosser">
+    <h2 class="mline__h">
+        <a href="/citroen/c_crosser/">C-Crosser</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c_crosser_2007_2012/fullindex/" title="C-Crosser Factory Workshop Manual (2007-2012) workshop manual">C-Crosser</a></td>
+                        <td class="mt__y"><span class="yr d2000">2007–2012</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c_elysee">
+    <h2 class="mline__h">
+        <a href="/citroen/c_elysee/">C-Elysée</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c_elysee_2012_2020/fullindex/" title="C-Elysée Factory Workshop Manual (2012-2020) workshop manual">C-Elysée</a></td>
+                        <td class="mt__y"><span class="yr d2010">2012–2020</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c_zero">
+    <h2 class="mline__h">
+        <a href="/citroen/c_zero/">C-Zero</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c_zero_2010_2020/fullindex/" title="C-Zero Factory Workshop Manual (2010-2020) workshop manual">C-Zero</a></td>
+                        <td class="mt__y"><span class="yr d2010">2010–2020</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c1">
+    <h2 class="mline__h">
+        <a href="/citroen/c1/">C1</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c1_2005_2014/fullindex/" title="C1 Factory Workshop Manual (2005-2014) workshop manual">C1</a></td>
+                        <td class="mt__y"><span class="yr d2000">2005–2014</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c15">
+    <h2 class="mline__h">
+        <a href="/citroen/c15/">C15</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c15_1984_2005/fullindex/" title="C15 Factory Workshop Manual (1984-2005) workshop manual">C15</a></td>
+                        <td class="mt__y"><span class="yr d1980">1984–2005</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c2">
+    <h2 class="mline__h">
+        <a href="/citroen/c2/">C2</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c2_2003_2009/fullindex/" title="C2 Factory Workshop Manual (2003-2009) workshop manual">C2</a></td>
+                        <td class="mt__y"><span class="yr d2000">2003–2009</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c25">
+    <h2 class="mline__h">
+        <a href="/citroen/c25/">C25</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c25_1981_1993/fullindex/" title="C25 Factory Workshop Manual (1981-1993) workshop manual">C25</a></td>
+                        <td class="mt__y"><span class="yr d1980">1981–1993</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c3">
+    <h2 class="mline__h">
+        <a href="/citroen/c3/">C3</a>
+        <small>3 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c3_2002_2009/fullindex/" title="C3 Factory Workshop Manual (2002-2009) workshop manual">C3</a></td>
+                        <td class="mt__y"><span class="yr d2000">2002–2009</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/c3_ii_2009_2016/fullindex/" title="C3 II Factory Workshop Manual (2009-2016) workshop manual">C3 II</a></td>
+                        <td class="mt__y"><span class="yr d2000">2009–2016</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/c3_a51_2016_2024/fullindex/" title="C3 (A51) Factory Workshop Manual (2016-2024) workshop manual">C3 (A51)</a></td>
+                        <td class="mt__y"><span class="yr d2010">2016–2024</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c3_picasso">
+    <h2 class="mline__h">
+        <a href="/citroen/c3_picasso/">C3 Picasso</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c3_picasso_2009_2017/fullindex/" title="C3 Picasso Factory Workshop Manual (2009-2017) workshop manual">C3 Picasso</a></td>
+                        <td class="mt__y"><span class="yr d2000">2009–2017</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c3_pluriel">
+    <h2 class="mline__h">
+        <a href="/citroen/c3_pluriel/">C3 Pluriel</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c3_pluriel_2003_2010/fullindex/" title="C3 Pluriel Factory Workshop Manual (2003-2010) workshop manual">C3 Pluriel</a></td>
+                        <td class="mt__y"><span class="yr d2000">2003–2010</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c4">
+    <h2 class="mline__h">
+        <a href="/citroen/c4/">C4</a>
+        <small>2 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c4_2004_2010/fullindex/" title="C4 Factory Workshop Manual (2004-2010) workshop manual">C4</a></td>
+                        <td class="mt__y"><span class="yr d2000">2004–2010</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/c4_ii_ds4_b7_2010_2018/fullindex/" title="C4 II and DS4 (B7) Factory Workshop Manual (2010-2018) workshop manual">C4 II and DS4 (B7)</a></td>
+                        <td class="mt__y"><span class="yr d2010">2010–2018</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c4_aircross">
+    <h2 class="mline__h">
+        <a href="/citroen/c4_aircross/">C4 Aircross</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c4_aircross_2012_2017/fullindex/" title="C4 Aircross Factory Workshop Manual (2012-2017) workshop manual">C4 Aircross</a></td>
+                        <td class="mt__y"><span class="yr d2010">2012–2017</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c4_picasso">
+    <h2 class="mline__h">
+        <a href="/citroen/c4_picasso/">C4 Picasso</a>
+        <small>2 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c4_picasso_2006_2013/fullindex/" title="C4 Picasso Factory Workshop Manual (2006-2013) workshop manual">C4 Picasso</a></td>
+                        <td class="mt__y"><span class="yr d2000">2006–2013</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/c4_picasso_b78_2013_2018/fullindex/" title="C4 Picasso (B78) Factory Workshop Manual (2013-2018) workshop manual">C4 Picasso (B78)</a></td>
+                        <td class="mt__y"><span class="yr d2010">2013–2018</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c5">
+    <h2 class="mline__h">
+        <a href="/citroen/c5/">C5</a>
+        <small>3 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c5_2001_2004/fullindex/" title="C5 Factory Workshop Manual (2001-2004) workshop manual">C5</a></td>
+                        <td class="mt__y"><span class="yr d2000">2001–2004</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/c5_ii_2004_2008/fullindex/" title="C5 II Factory Workshop Manual (2004-2008) workshop manual">C5 II</a></td>
+                        <td class="mt__y"><span class="yr d2000">2004–2008</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/c5_x7_2008_2017/fullindex/" title="C5 (X7) Factory Workshop Manual (2008-2017) workshop manual">C5 (X7)</a></td>
+                        <td class="mt__y"><span class="yr d2000">2008–2017</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c6">
+    <h2 class="mline__h">
+        <a href="/citroen/c6/">C6</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c6_2005_2012/fullindex/" title="C6 Factory Workshop Manual (2005-2012) workshop manual">C6</a></td>
+                        <td class="mt__y"><span class="yr d2000">2005–2012</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-c8">
+    <h2 class="mline__h">
+        <a href="/citroen/c8/">C8</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/c8_2002_2014/fullindex/" title="C8 Factory Workshop Manual (2002-2014) workshop manual">C8</a></td>
+                        <td class="mt__y"><span class="yr d2000">2002–2014</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-ds3">
+    <h2 class="mline__h">
+        <a href="/citroen/ds3/">DS3</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/ds3_2009_2019/fullindex/" title="DS3 Factory Workshop Manual (2009-2019) workshop manual">DS3</a></td>
+                        <td class="mt__y"><span class="yr d2000">2009–2019</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-ds5">
+    <h2 class="mline__h">
+        <a href="/citroen/ds5/">DS5</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/ds5_2011_2015/fullindex/" title="DS5 Factory Workshop Manual (2011-2015) workshop manual">DS5</a></td>
+                        <td class="mt__y"><span class="yr d2010">2011–2015</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-evasion">
+    <h2 class="mline__h">
+        <a href="/citroen/evasion/">Evasion</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/evasion_1994_2002/fullindex/" title="Evasion Factory Workshop Manual (1994-2002) workshop manual">Evasion</a></td>
+                        <td class="mt__y"><span class="yr d1990">1994–2002</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-jumper">
+    <h2 class="mline__h">
+        <a href="/citroen/jumper/">Jumper</a>
+        <small>3 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/jumper_1994_2002/fullindex/" title="Jumper Factory Workshop Manual (1994-2002) workshop manual">Jumper</a></td>
+                        <td class="mt__y"><span class="yr d1990">1994–2002</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/jumper_ii_2002_2006/fullindex/" title="Jumper II Factory Workshop Manual (2002-2006) workshop manual">Jumper II</a></td>
+                        <td class="mt__y"><span class="yr d2000">2002–2006</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/jumper_iii_2006_2017/fullindex/" title="Jumper III Factory Workshop Manual (2006-2017) workshop manual">Jumper III</a></td>
+                        <td class="mt__y"><span class="yr d2000">2006–2017</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-jumpy">
+    <h2 class="mline__h">
+        <a href="/citroen/jumpy/">Jumpy</a>
+        <small>2 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/jumpy_i_ii_1996_2006/fullindex/" title="Jumpy I and II Factory Workshop Manual (1996-2006) workshop manual">Jumpy I and II</a></td>
+                        <td class="mt__y"><span class="yr d1990">1996–2006</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/jumpy_iii_2007_2016/fullindex/" title="Jumpy III Factory Workshop Manual (2007-2016) workshop manual">Jumpy III</a></td>
+                        <td class="mt__y"><span class="yr d2000">2007–2016</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-nemo">
+    <h2 class="mline__h">
+        <a href="/citroen/nemo/">Nemo</a>
+        <small>2 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/nemo_multispace_2008_2017/fullindex/" title="Nemo Multispace Factory Workshop Manual (2008-2017) workshop manual">Nemo Multispace</a></td>
+                        <td class="mt__y"><span class="yr d2000">2008–2017</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/nemo_van_2008_2017/fullindex/" title="Nemo Van Factory Workshop Manual (2008-2017) workshop manual">Nemo Van</a></td>
+                        <td class="mt__y"><span class="yr d2000">2008–2017</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-saxo">
+    <h2 class="mline__h">
+        <a href="/citroen/saxo/">Saxo</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/saxo_1996_2004/fullindex/" title="Saxo Factory Workshop Manual (1996-2004) workshop manual">Saxo</a></td>
+                        <td class="mt__y"><span class="yr d1990">1996–2004</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-xantia">
+    <h2 class="mline__h">
+        <a href="/citroen/xantia/">Xantia</a>
+        <small>2 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/xantia_1993_1998/fullindex/" title="Xantia Factory Workshop Manual (1993-1998) workshop manual">Xantia</a></td>
+                        <td class="mt__y"><span class="yr d1990">1993–1998</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/xantia_ii_1998_2001/fullindex/" title="Xantia II Factory Workshop Manual (1998-2001) workshop manual">Xantia II</a></td>
+                        <td class="mt__y"><span class="yr d1990">1998–2001</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-xm">
+    <h2 class="mline__h">
+        <a href="/citroen/xm/">XM</a>
+        <small>2 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/xm_1989_1994/fullindex/" title="XM Factory Workshop Manual (1989-1994) workshop manual">XM</a></td>
+                        <td class="mt__y"><span class="yr d1980">1989–1994</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/xm_ii_1994_2000/fullindex/" title="XM II Factory Workshop Manual (1994-2000) workshop manual">XM II</a></td>
+                        <td class="mt__y"><span class="yr d1990">1994–2000</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-xsara">
+    <h2 class="mline__h">
+        <a href="/citroen/xsara/">Xsara</a>
+        <small>2 manuals</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/xsara_1997_2000/fullindex/" title="Xsara Factory Workshop Manual (1997-2000) workshop manual">Xsara</a></td>
+                        <td class="mt__y"><span class="yr d1990">1997–2000</span></td>
+        </tr>
+            <tr>
+            <td><a href="/citroen/xsara_ii_2000_2006/fullindex/" title="Xsara II Factory Workshop Manual (2000-2006) workshop manual">Xsara II</a></td>
+                        <td class="mt__y"><span class="yr d2000">2000–2006</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-xsara_picasso">
+    <h2 class="mline__h">
+        <a href="/citroen/xsara_picasso/">Xsara Picasso</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/xsara_picasso_1999_2012/fullindex/" title="Xsara Picasso Factory Workshop Manual (1999-2012) workshop manual">Xsara Picasso</a></td>
+                        <td class="mt__y"><span class="yr d1990">1999–2012</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+<section class="mline" id="line-zx">
+    <h2 class="mline__h">
+        <a href="/citroen/zx/">ZX</a>
+        <small>1 manual</small>
+    </h2>
+    <table class="mt">
+    <thead>
+        <tr><th scope="col">Variant / engine</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/citroen/zx_1991_1998/fullindex/" title="ZX Factory Workshop Manual (1991-1998) workshop manual">ZX</a></td>
+                        <td class="mt__y"><span class="yr d1990">1991–1998</span></td>
+        </tr>
+        </tbody>
+</table>
+</section>
+
+<section class="twins" aria-labelledby="twins-h">
+    <h2 class="twins__h" id="twins-h">Also sold under another badge</h2>
+    <div class="lcards">
+                <a class="lcard" href="/peugeot/j5/fullindex/">
+            <h3 class="lcard__name">Citroën C25</h3>
+            <span class="lcard__facts">
+                <span class="yr d1980">1981–1993</span>
+                Same vehicle as the Peugeot J5            </span>
+            <span class="lcard__go">Peugeot J5 – J5 Factory Workshop Manual (1982-1994) <span aria-hidden="true">→</span></span>
+        </a>
+                <a class="lcard" href="/peugeot/j5-pocket-mechanic/fullindex/">
+            <h3 class="lcard__name">Citroën C25</h3>
+            <span class="lcard__facts">
+                <span class="yr d1980">1981–1993</span>
+                Same vehicle as the Peugeot J5            </span>
+            <span class="lcard__go">Peugeot J5 – J5 Pocket Mechanic, 1.8 and 2.0 petrol (1987-1994) <span aria-hidden="true">→</span></span>
+        </a>
+                <a class="lcard" href="/fiat/ducato-2002-2006/fullindex/">
+            <h3 class="lcard__name">Citroën Jumper</h3>
+            <span class="lcard__facts">
+                <span class="yr d2000">2002–2006</span>
+                Same vehicle as the Fiat Ducato            </span>
+            <span class="lcard__go">Fiat Ducato – Ducato Factory Service Manual (2002-2006) <span aria-hidden="true">→</span></span>
+        </a>
+                <a class="lcard" href="/fiat/ducato-2006-2017/fullindex/">
+            <h3 class="lcard__name">Citroën Jumper</h3>
+            <span class="lcard__facts">
+                <span class="yr d2000">2002–2006</span>
+                Same vehicle as the Fiat Ducato            </span>
+            <span class="lcard__go">Fiat Ducato – Ducato Mk3 (250) Factory Service Manual (2006-2017) <span aria-hidden="true">→</span></span>
+        </a>
+                <a class="lcard" href="/fiat/scudo-1996-2006/fullindex/">
+            <h3 class="lcard__name">Citroën Jumpy</h3>
+            <span class="lcard__facts">
+                <span class="yr d1990">1996–2006</span>
+                Same vehicle as the Fiat Scudo            </span>
+            <span class="lcard__go">Fiat Scudo – Scudo Factory Service Manual (1996-2006) <span aria-hidden="true">→</span></span>
+        </a>
+                <a class="lcard" href="/fiat/ducato-2002-2006/fullindex/">
+            <h3 class="lcard__name">Citroën Jumper</h3>
+            <span class="lcard__facts">
+                <span class="yr d2000">2006–2017</span>
+                Same vehicle as the Fiat Ducato            </span>
+            <span class="lcard__go">Fiat Ducato – Ducato Factory Service Manual (2002-2006) <span aria-hidden="true">→</span></span>
+        </a>
+                <a class="lcard" href="/fiat/ducato-2006-2017/fullindex/">
+            <h3 class="lcard__name">Citroën Jumper</h3>
+            <span class="lcard__facts">
+                <span class="yr d2000">2006–2017</span>
+                Same vehicle as the Fiat Ducato            </span>
+            <span class="lcard__go">Fiat Ducato – Ducato Mk3 (250) Factory Service Manual (2006-2017) <span aria-hidden="true">→</span></span>
+        </a>
+            </div>
+</section>
+
+<section class="make-description haynes-alt" aria-labelledby="haynes-h"><h2 id="haynes-h">Citroën Haynes manual alternative</h2><p>Looking for a Haynes manual for your Citroën Berlingo, C3, C5 or another Citroën? The Citroën workshop and service manuals here are the manufacturer's own factory manuals – the ones written for dealer technicians – and they are free to read online: no PDF to download, no sign-up.</p><p>A Haynes manual is written by stripping down one car and photographing the job. A factory service manual covers the Citroën models listed on this page with the manufacturer's own procedures, specifications and tightening torques. Prefer the printed Haynes Citroën manual? <a href="https://www.amazon.com/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome0f-21" class="js-aff" data-slot="general" data-rule="haynes-alt" data-type="book" data-label="Haynes manual Citroën" rel="sponsored nofollow noopener" target="_blank">Find it on Amazon <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a> <a href="/haynes-manual-alternative/">Factory manual or Haynes manual?</a></p><p class="haynes-alt__tm">Haynes is a registered trademark of its owner. workshop-manuals.com is not affiliated with or endorsed by Haynes.</p></section>
+<nav class="twins" aria-labelledby="related-makes-h">
+    <h2 class="twins__h" id="related-makes-h">Related makes</h2>
+    <p>Makes that share engines, platforms or a parent company with Citroën:
+    <a href="https://workshop-manuals.com/peugeot/">Peugeot workshop manuals</a>, <a href="https://workshop-manuals.com/fiat/">Fiat workshop manuals</a>.</p>
+</nav>
+
+<p class="faults-link">Popular makes:
+    <a href="https://workshop-manuals.com/bmw/">BMW workshop manuals</a>, <a href="https://workshop-manuals.com/ford/">Ford workshop manuals</a>, <a href="https://workshop-manuals.com/volkswagen/">Volkswagen workshop manuals</a>, <a href="https://workshop-manuals.com/audi/">Audi workshop manuals</a>.</p>
+        </div>
+
+        
+        
+    </main>
+
+    <aside class="side" aria-label="Sidebar">
+
+        <form class="sbox side-search" action="/search/" method="get" role="search">
+            <label for="sidebar-search-input" class="sbox__h">Find a manual</label>
+            <div class="side-search__row">
+                <input type="search" id="sidebar-search-input" name="q" placeholder="e.g. Ford Focus 2.0">
+                <button type="submit">Go</button>
+            </div>
+        </form>
+
+                <div class="ad-wrap ad-wrap--sidebar">
+            <div class="ad-unit ad-sidebar"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="7252783604" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+                                <div class="sbox donate"><h2 class="sbox__h">Keep it free</h2><p>These manuals are free. If they helped you, please consider <a href="#" class="js-open-popup">making a small donation</a>.</p></div>                <div class="side-aff"><div class="sbox aff aff--mini"><h2 class="sbox__h">For your Citroën</h2><ul class="aff__list"><li><a href="https://www.amazon.com/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="make-list" data-type="book" data-label="Haynes manuals: Citroën" rel="sponsored nofollow noopener" target="_blank">Haynes manuals: Citroën <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li><li><a href="https://www.amazon.com/s?k=OBD2+code+reader&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=OBD2+code+reader&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=OBD2+code+reader&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="make-list" data-type="tool" data-label="OBD2 code reader" rel="sponsored nofollow noopener" target="_blank">OBD2 code reader <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li><li><a href="https://www.amazon.com/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="make-list" data-type="tool" data-label="Torque wrench" rel="sponsored nofollow noopener" target="_blank">Torque wrench <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li></ul><p class="aff__disc" data-disc-amazon="As an Amazon Associate we earn from qualifying purchases." data-disc-ebay="As an eBay Partner, we may be compensated if you make a purchase.">As an Amazon Associate we earn from qualifying purchases.</p></div></div>
+                
+    </aside>
+
+</div><!-- /.wrap -->
+
+<footer class="ftr">
+    <div class="key" aria-hidden="true"></div>    <div class="ftr__in">
+        <a href="/privacy.php">Privacy Policy</a>
+        <a href="/aboutus/">About Us</a>
+        <a href="/haynes-manual-alternative/">Haynes manual alternative</a>
+        <span>&copy; 2026 workshop-manuals.com</span>
+        <p>As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<!-- ============================================================
+     DONATION POPUP — trigger logic in site.js
+     ============================================================ -->
+<div id="donation-popup" class="popup" aria-modal="true" role="dialog"
+     aria-labelledby="popup-title" hidden>
+    <div class="popup__overlay js-close-popup"></div>
+    <div class="popup__box">
+        <button class="popup__close js-close-popup" type="button" aria-label="Close">&#x2715;</button>
+        <h2 id="popup-title" class="popup__title">Help keep workshop manuals free</h2>
+        <p>workshop-manuals.com provides free online workshop manuals.
+           If they helped you fix your car, please consider sharing or
+           making a small donation to keep the servers running.</p>
+
+        <button class="btn btn--ink js-share-btn" type="button">Share this page</button>
+
+        <div class="popup__share-links js-share-links" hidden>
+            <a href="#" class="js-share-twitter" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="#" class="js-share-facebook" target="_blank" rel="noopener">Facebook</a>
+            <a href="#" class="js-share-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <hr class="popup__divider">
+        <p>Or make a donation:</p>
+
+        <form id="paypal-donate-form" action="https://www.paypal.com/donate" method="get" target="_top">
+            <input type="hidden" name="business" value="contributions@workshop-manuals.com">
+            <input type="hidden" name="currency_code" value="GBP">
+            <input type="hidden" name="item_name" value="Workshop Manuals Donation">
+            <input type="hidden" name="return" id="paypal-return-url" value="">
+            <button type="submit" class="btn btn--paypal">Donate via PayPal</button>
+        </form>
+
+    </div>
+</div>
+
+
+<script src="/assets/js/panzoom.min.js" defer></script>
+<script src="/assets/js/site.js?v=20261216v" defer></script>
+<div id="ts-box"></div>
+<script>
+(function () {
+    if (/(?:^|; )wm_ts=1/.test(document.cookie)) return;
+    window.wmTsLoad = function () {
+        turnstile.render('#ts-box', {
+            sitekey: "0x4AAAAAAFdD9WTULw_BoGe5",
+            callback: function (token) {
+                fetch('/ts-verify/', {method: 'POST', body: new URLSearchParams({token: token}), credentials: 'same-origin'});
+            }
+        });
+    };
+    window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=wmTsLoad';
+        s.async = true;
+        document.head.appendChild(s);
+    });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2cdaaa3aa92d4d3f997ec8da1bf1c438","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

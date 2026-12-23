@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Workshop Manuals</title>
+    <meta name="description" content="Search free online workshop, service and repair manuals for all makes and models.">
+    <meta name="google" content="notranslate">
+        <meta name="robots" content="noindex, follow">
+        <meta name="theme-color" content="#16181B">
+    <meta name="impact-site-verification" value="e90563ec-53d6-49c6-a423-8716c0eea17c">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="/assets/images/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (OFL). Only the body face is preloaded; the mono face is small and loads on demand. -->
+    <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261216w">
+
+    <!-- Google AdSense library (empty in staging mode) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8747115468664243" crossorigin="anonymous"></script>
+    <!-- Cookieless visit analytics (Cloudflare Web Analytics; empty token or staging = no tag) -->
+    
+        <link rel="canonical" href="https://workshop-manuals.com/search/">
+        <meta property="og:site_name" content="Workshop Manuals">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Search Workshop Manuals">
+    <meta property="og:description" content="Search free online workshop, service and repair manuals for all makes and models.">
+        <meta property="og:url" content="https://workshop-manuals.com/search/">
+        
+        <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Search",
+                    "item": "/search/"
+                }
+            ]
+        }
+    ]
+}
+    </script>
+    </head>
+<body class="">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- ============================================================
+     HEADER — brand, current make, search (desktop)
+     ============================================================ -->
+<header class="hdr">
+    <div class="hdr__in">
+        <a href="/" class="brand" aria-label="Workshop Manuals home">
+            <span class="brand__name">Workshop Manuals</span>
+            <span class="brand__tag">Factory service &amp; repair</span>
+        </a>
+
+        
+        <form class="hsearch" action="/search/" method="get" role="search">
+            <label for="header-search" class="visually-hidden">Search workshop manuals</label>
+            <input type="search" id="header-search" name="q" placeholder="Search make, model or engine…">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<!-- ============================================================
+     STICKY NAVIGATION — chapter dropdown on manual pages
+     ============================================================ -->
+<nav class="nav" aria-label="Site navigation">
+    <div class="nav__in">
+        <a href="/" class="nav__btn">Makes</a>
+
+        
+        
+        <a href="/aboutus/" class="nav__btn">About</a>
+    </div>
+</nav>
+
+<div class="key" aria-hidden="true"></div>
+<!-- ============================================================
+     PAGE — content column + sidebar
+     ============================================================ -->
+<div class="wrap">
+
+    
+    <main class="main" id="main-content">
+
+        
+                <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+                                <li>
+                                        <span aria-current="page">Search</span>
+                                    </li>
+                            </ol>
+        </nav>
+        
+        
+                <h1 class="h1">Search the manuals</h1>
+        
+        
+        
+                <!-- Leaderboard: under the H1, still above the fold. Fixed height, no layout shift. -->
+        <div class="ad-wrap ad-wrap--leaderboard">
+            <div class="ad-unit ad-leaderboard"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="4321481434" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+        
+        <div class="content-area" id="content-area">
+            <form class="search-page-form" action="/search/" method="get" role="search">
+    <label for="search-input" class="visually-hidden">Search workshop manuals</label>
+    <input type="search" id="search-input" name="q" value="focus"
+           placeholder="e.g. Ford Focus, Vauxhall Astra…" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+<p class="search-result-count">
+    13 manuals matching <strong>focus</strong>:
+</p>
+<table class="mt">
+    <thead>
+        <tr><th scope="col">Model / engine</th><th scope="col" class="mt__make">Make</th><th scope="col">Year</th></tr>
+    </thead>
+    <tbody>
+            <tr>
+            <td><a href="/ford/Focus_1999_08.1998-12.2004/fullindex/" title="Focus 1999 (08.1998-12.2004) workshop manual">Focus 1999</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d1990">08/1998–12/2004</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/Focus_2004.75_07.2004/fullindex/" title="Focus 2004.75 (07.2004-) workshop manual">Focus 2004.75</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">07/2004–</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus_2007_factory/fullindex/" title="Focus Factory Service Manual (2007) workshop manual">Focus Factory Service Manual</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2007</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus/l4-2.0l/fullindex/" title="Focus L4-2.0L (2009) workshop manual">Focus L4-2.0L</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2009</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus/l4-2.0l_dohc_vin_3/fullindex/" title="Focus L4-2.0L DOHC VIN 3 (2002) workshop manual">Focus L4-2.0L DOHC VIN 3</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2002</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus/l4-2.0l_dohc_vin_5/fullindex/" title="Focus L4-2.0L DOHC VIN 5 (2003) workshop manual">Focus L4-2.0L DOHC VIN 5</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2003</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus/l4-2.0l_sohc_vin_p/fullindex/" title="Focus L4-2.0L SOHC VIN P (2000) workshop manual">Focus L4-2.0L SOHC VIN P</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2000</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus/l4-2.0l_vin_n/fullindex/" title="Focus L4-2.0L VIN N (2006) workshop manual">Focus L4-2.0L VIN N</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2006</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus/l4-2.3l_vin_z/fullindex/" title="Focus L4-2.3L VIN Z (2003) workshop manual">Focus L4-2.3L VIN Z</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2003</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/Focus_RS_2003_09.2002/fullindex/" title="Focus RS 2003 (09.2002-) workshop manual">Focus RS 2003</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">09/2002–</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus_wagon/l4-2.0l_dohc_vin_3/fullindex/" title="Focus Wagon L4-2.0L DOHC VIN 3 (2002) workshop manual">Focus Wagon L4-2.0L DOHC VIN 3</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2002</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus_zts/l4-2.0l_dohc_vin_3/fullindex/" title="Focus ZTS L4-2.0L DOHC VIN 3 (2001) workshop manual">Focus ZTS L4-2.0L DOHC VIN 3</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2001</span></td>
+        </tr>
+            <tr>
+            <td><a href="/ford/focus_zx5/l4-2.0l_dohc_vin_3/fullindex/" title="Focus ZX5 L4-2.0L DOHC VIN 3 (2002) workshop manual">Focus ZX5 L4-2.0L DOHC VIN 3</a></td>
+            <td class="mt__make">Ford</td>            <td class="mt__y"><span class="yr d2000">2002</span></td>
+        </tr>
+        </tbody>
+</table>
+        </div>
+
+        
+        
+    </main>
+
+    <aside class="side" aria-label="Sidebar">
+
+        <form class="sbox side-search" action="/search/" method="get" role="search">
+            <label for="sidebar-search-input" class="sbox__h">Find a manual</label>
+            <div class="side-search__row">
+                <input type="search" id="sidebar-search-input" name="q" placeholder="e.g. Ford Focus 2.0">
+                <button type="submit">Go</button>
+            </div>
+        </form>
+
+                <div class="ad-wrap ad-wrap--sidebar">
+            <div class="ad-unit ad-sidebar"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="7252783604" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+                                <div class="sbox donate"><h2 class="sbox__h">Keep it free</h2><p>These manuals are free. If they helped you, please consider <a href="#" class="js-open-popup">making a small donation</a>.</p></div>                <div class="side-aff"><div class="sbox aff aff--mini"><h2 class="sbox__h">Workshop essentials</h2><ul class="aff__list"><li><a href="https://www.amazon.com/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="essentials" data-type="tool" data-label="Torque wrench" rel="sponsored nofollow noopener" target="_blank">Torque wrench <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li><li><a href="https://www.amazon.com/s?k=socket+set+metric&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=socket+set+metric&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=socket+set+metric&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="essentials" data-type="tool" data-label="Socket set" rel="sponsored nofollow noopener" target="_blank">Socket set <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li><li><a href="https://www.amazon.com/s?k=OBD2+code+reader&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=OBD2+code+reader&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=OBD2+code+reader&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="essentials" data-type="tool" data-label="OBD2 code reader" rel="sponsored nofollow noopener" target="_blank">OBD2 code reader <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li></ul><p class="aff__disc" data-disc-amazon="As an Amazon Associate we earn from qualifying purchases." data-disc-ebay="As an eBay Partner, we may be compensated if you make a purchase.">As an Amazon Associate we earn from qualifying purchases.</p></div></div>
+                
+    </aside>
+
+</div><!-- /.wrap -->
+
+<footer class="ftr">
+    <div class="key" aria-hidden="true"></div>    <div class="ftr__in">
+        <a href="/privacy.php">Privacy Policy</a>
+        <a href="/aboutus/">About Us</a>
+        <a href="/haynes-manual-alternative/">Haynes manual alternative</a>
+        <span>&copy; 2026 workshop-manuals.com</span>
+        <p>As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<!-- ============================================================
+     DONATION POPUP — trigger logic in site.js
+     ============================================================ -->
+<div id="donation-popup" class="popup" aria-modal="true" role="dialog"
+     aria-labelledby="popup-title" hidden>
+    <div class="popup__overlay js-close-popup"></div>
+    <div class="popup__box">
+        <button class="popup__close js-close-popup" type="button" aria-label="Close">&#x2715;</button>
+        <h2 id="popup-title" class="popup__title">Help keep workshop manuals free</h2>
+        <p>workshop-manuals.com provides free online workshop manuals.
+           If they helped you fix your car, please consider sharing or
+           making a small donation to keep the servers running.</p>
+
+        <button class="btn btn--ink js-share-btn" type="button">Share this page</button>
+
+        <div class="popup__share-links js-share-links" hidden>
+            <a href="#" class="js-share-twitter" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="#" class="js-share-facebook" target="_blank" rel="noopener">Facebook</a>
+            <a href="#" class="js-share-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <hr class="popup__divider">
+        <p>Or make a donation:</p>
+
+        <form id="paypal-donate-form" action="https://www.paypal.com/donate" method="get" target="_top">
+            <input type="hidden" name="business" value="contributions@workshop-manuals.com">
+            <input type="hidden" name="currency_code" value="GBP">
+            <input type="hidden" name="item_name" value="Workshop Manuals Donation">
+            <input type="hidden" name="return" id="paypal-return-url" value="">
+            <button type="submit" class="btn btn--paypal">Donate via PayPal</button>
+        </form>
+
+    </div>
+</div>
+
+
+<script src="/assets/js/panzoom.min.js" defer></script>
+<script src="/assets/js/site.js?v=20261216v" defer></script>
+<div id="ts-box"></div>
+<script>
+(function () {
+    if (/(?:^|; )wm_ts=1/.test(document.cookie)) return;
+    window.wmTsLoad = function () {
+        turnstile.render('#ts-box', {
+            sitekey: "0x4AAAAAAFdD9WTULw_BoGe5",
+            callback: function (token) {
+                fetch('/ts-verify/', {method: 'POST', body: new URLSearchParams({token: token}), credentials: 'same-origin'});
+            }
+        });
+    };
+    window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=wmTsLoad';
+        s.async = true;
+        document.head.appendChild(s);
+    });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2cdaaa3aa92d4d3f997ec8da1bf1c438","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

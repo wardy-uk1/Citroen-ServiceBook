@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.ExpandLess
@@ -197,12 +198,23 @@ fun HomeScreen(nav: NavHostController) {
                 if (recent.isNotEmpty()) {
                     item(key = "recent") {
                         RecentCard(recent.take(5),
-                            onOpen = { d -> nav.navigate(Routes.doc(d.ldp, d.variantKey, d.ref)) },
+                            onOpen = { d -> nav.navigate(if (d.ldp == dev.vantara.servicebook.data.Wm.LDP) Routes.wmRead(d.ref) else Routes.doc(d.ldp, d.variantKey, d.ref)) },
                             onClear = { app.recent.clear() })
                     }
                 }
 
                 // All models: folded away once you have a car, with a filter box.
+                // Every other make, from workshop-manuals.com
+                item(key = "wm") {
+                    Card(Modifier.fillMaxWidth().clickable { nav.navigate(Routes.WM) }) {
+                        ListItem(
+                            leadingContent = { Icon(Icons.Outlined.MenuBook, null, tint = MaterialTheme.colorScheme.primary) },
+                            headlineContent = { Text("Workshop manuals – every make", style = MaterialTheme.typography.titleMedium) },
+                            supportingContent = { Text("Ford, VW, BMW, Vauxhall and 58 more, from workshop-manuals.com", style = MaterialTheme.typography.bodySmall) },
+                            colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
+                        )
+                    }
+                }
                 item(key = "browse") {
                     Row(
                         Modifier.fillMaxWidth().clickable { browseOpen = !browseOpen }.padding(vertical = 4.dp),
@@ -408,7 +420,10 @@ private fun RecentCard(docs: List<dev.vantara.servicebook.data.RecentDoc>, onOpe
                 ListItem(
                     leadingContent = { Icon(Icons.Outlined.Description, null, tint = MaterialTheme.colorScheme.primary) },
                     headlineContent = { Text(d.title, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
-                    supportingContent = { Text(app.catalog.byLdp(d.ldp)?.name ?: d.ldp, style = MaterialTheme.typography.bodySmall) },
+                    supportingContent = {
+                        Text(if (d.ldp == dev.vantara.servicebook.data.Wm.LDP) "Workshop manual" else app.catalog.byLdp(d.ldp)?.name ?: d.ldp,
+                            style = MaterialTheme.typography.bodySmall)
+                    },
                     colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
                     modifier = Modifier.clickable { onOpen(d) },
                 )

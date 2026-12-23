@@ -17,6 +17,13 @@ contextBridge.exposeInMainWorld('sbHost', {
     openFolder: () => ipcRenderer.invoke('packs:folder'),
     onState: (fn) => ipcRenderer.on('packs:state', (_e, s) => fn(s)),
   },
+  wm: {
+    state: () => ipcRenderer.invoke('wm:state'),
+    download: (root, title) => ipcRenderer.invoke('wm:download', root, title),
+    cancel: (root) => ipcRenderer.invoke('wm:cancel', root),
+    remove: (root) => ipcRenderer.invoke('wm:delete', root),
+    onState: (fn) => ipcRenderer.on('wm:state', (_e, s) => fn(s)),
+  },
   openExternal: (url) => ipcRenderer.invoke('open:external', url),
   backup: {
     save: (json, name) => ipcRenderer.invoke('backup:save', json, name),

@@ -5,6 +5,7 @@ const { app, BrowserWindow, protocol, net, ipcMain, dialog, shell, Menu, Notific
 const path = require('path');
 const fs = require('fs');
 const { Packs } = require('./packs');
+const { Workshop } = require('./wm');
 
 const APP_DIR = path.join(__dirname, 'app');
 const OWNER = 'citroen-documentation-modern-backup';
@@ -35,6 +36,7 @@ const notFound = (msg = 'Not found') => new Response(msg, { status: 404, headers
 
 /** Offline copy of a data file, if that model has been downloaded. */
 let packs = null;
+let workshop = null;
 function packFile(repo, p) {
   const root = path.join(packsDir(), repo);
   if (!fs.existsSync(path.join(root, '.complete'))) return null;
@@ -58,6 +60,15 @@ async function serve(request) {
       return new Response(r.body, { headers: { 'content-type': MIME[path.extname(rel).toLowerCase()] || 'application/octet-stream' } });
     } catch (e) {
       return new Response('Offline', { status: 503, headers: { 'content-type': 'text/plain' } });
+    }
+  }
+  // sb://app/wm/<site path> → workshop-manuals.com (a downloaded manual, or the live site)
+  if (p.startsWith('/wm/') && workshop) {
+    try {
+      const r = await workshop.fetch(url.pathname.slice(3) + url.search);
+      return new Response(r.body, { headers: { 'content-type': r.mime || 'text/html' } });
+    } catch (e) {
+      return new Response(e.status ? `HTTP ${e.status}` : 'Offline', { status: e.status || 503, headers: { 'content-type': 'text/plain' } });
     }
   }
   // Everything else is the app itself.
@@ -136,6 +147,10 @@ ipcMain.handle('doc:print', async (e, o) => {
 // ------------------------------------------------------------ offline packs --
 const broadcast = (channel, value) => BrowserWindow.getAllWindows().forEach((w) => w.webContents.send(channel, value));
 ipcMain.handle('packs:state', () => packs.state());
+ipcMain.handle('wm:state', () => workshop.state());
+ipcMain.handle('wm:download', (_e, root, title) => { workshop.download(root, title); return true; });
+ipcMain.handle('wm:cancel', (_e, root) => workshop.cancel(root));
+ipcMain.handle('wm:delete', (_e, root) => workshop.remove(root));
 ipcMain.handle('packs:download', (_e, repo, estimate) => packs.download(repo, estimate));
 ipcMain.handle('packs:cancel', (_e, repo) => packs.cancel(repo));
 ipcMain.handle('packs:delete', (_e, repo) => packs.delete(repo));
@@ -298,6 +313,8 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     packs = new Packs(packsDir(), (s) => broadcast('packs:state', s));
+    workshop = new Workshop(path.join(userDir(), 'wm'),
+      `ServiceBook/${app.getVersion()} (Windows; +https://github.com/wardy-uk1/Citroen-ServiceBook)`, (s) => broadcast('wm:state', s));
     if (process.platform === 'win32') app.setAppUserModelId('dev.vantara.servicebook'); // for notifications
     protocol.handle('sb', serve);
     Menu.setApplicationMenu(null);

@@ -12,6 +12,7 @@ const copy = (from, to) => {
   fs.cpSync(path.join(repo, from), path.join(out, to), { recursive: true });
 };
 copy('shared/renderer', 'renderer');
+copy('shared/wm', 'wm');
 copy('shared/vin/rules.json', 'vin/rules.json');
 copy('data/vehicles.json', 'catalog/vehicles.json');
 copy('data/manifest.json', 'catalog/manifest.json');

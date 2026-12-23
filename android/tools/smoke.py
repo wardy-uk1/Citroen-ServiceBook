@@ -150,5 +150,49 @@ for i in range(12):
 step("09c-download-done", 1)
 sh("shell", "input", "keyevent", "4"); time.sleep(2)
 tap("Scan VIN with camera"); step("10-scan", 6)
+sh("shell", "input", "keyevent", "4"); time.sleep(2)
+
+def scroll_to(pattern, tries=12):
+    """From the top of the list, scroll down a little at a time until `pattern` is on screen."""
+    for _ in range(6): swipe_down()
+    for _ in range(tries):
+        if pattern in screen_text(): return True
+        sh("shell", "input", "swipe", str(W // 2), str(int(H * .7)), str(W // 2), str(int(H * .45)), "400"); time.sleep(1)
+    note(f"!!! '{pattern}' not found after scrolling")
+    return False
+
+# Workshop manuals (every make, from workshop-manuals.com, live)
+for _ in range(4):  # back to the home screen (the camera screen can take two Backs)
+    if "Find a car by VIN" in screen_text(): break
+    sh("shell", "input", "keyevent", "4"); time.sleep(2)
+scroll_to("Workshop manuals – every make")
+tap("Workshop manuals – every make"); step("11-wm-makes", 10)
+if "Citroën" not in screen_text(): scroll_to("Citroën")
+tap(r"^Citroën\|", contains=False); step("12-wm-citroen", 10)
+scroll_to("C4 Picasso"); tap(r"^C4 Picasso\|", contains=False); step("13-wm-c4p", 3)
+if "C4 Picasso (B78)" not in screen_text(): scroll_to("C4 Picasso (B78)")
+tap("C4 Picasso (B78)"); step("14-wm-index", 12)
+t = screen_text()
+def full_text():
+    return " | ".join((n.get("text") or n.get("content-desc") or "").strip() for n in nodes())
+
+ft = full_text()
+note("reader index " + ("OK" if "Download this manual" in ft else "!!! no download button"))
+# open a page from the index: the first chapter's link inside the web view
+if not tap("01 Engine"): note("!!! no chapter link to open")
+step("15-wm-page", 10)
+note("page " + ("OK: " if "NEXT" in full_text().upper() else "!!! not opened: ") + screen_text()[:120])
+sh("shell", "input", "keyevent", "4"); time.sleep(3)
+# Download: the whole manual is thousands of pages from the live site, far longer than a test
+# can wait, so check it starts and makes progress (the Windows test downloads a whole manual).
+tap("Download this manual"); time.sleep(2); tap(r"^Download\|", contains=False); step("16-wm-downloading", 5)
+time.sleep(90)
+if crashed("16b-wm-download"): finish(1)
+tap("Downloading this manual"); time.sleep(2)
+m = re.search(r"(\d+) of (\d+) pages", full_text())
+note(f"manual download: {m.group(0)} after ~90s" if m and int(m.group(1)) > 0 else "!!! manual download not progressing: " + full_text()[-300:])
+step("16c-wm-progress", 1)
+sh("shell", "input", "keyevent", "4"); time.sleep(1)
+step("17-wm-downloaded", 1)
 note("finished without crash")
 finish(0)

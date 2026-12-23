@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018) – Free Online</title>
+    <meta name="description" content="Free Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018): all 24 chapters of the factory manual – repair procedures, specifications and diagrams. A free alternative to a Haynes manual.">
+    <meta name="google" content="notranslate">
+        <meta name="theme-color" content="#16181B">
+    <meta name="impact-site-verification" value="e90563ec-53d6-49c6-a423-8716c0eea17c">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="/assets/images/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (OFL). Only the body face is preloaded; the mono face is small and loads on demand. -->
+    <link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261216w">
+
+    <!-- Google AdSense library (empty in staging mode) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8747115468664243" crossorigin="anonymous"></script>
+    <!-- Cookieless visit analytics (Cloudflare Web Analytics; empty token or staging = no tag) -->
+    
+        <link rel="canonical" href="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/">
+        <meta property="og:site_name" content="Workshop Manuals">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018) – Free Online">
+    <meta property="og:description" content="Free Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018): all 24 chapters of the factory manual – repair procedures, specifications and diagrams. A free alternative to a Haynes manual.">
+        <meta property="og:url" content="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/">
+        
+        <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Citroën",
+                    "item": "https://workshop-manuals.com/citroen/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "C4 Picasso (B78) Factory Workshop Manual (2013-2018)",
+                    "item": "https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Chapter index"
+                }
+            ]
+        }
+    ]
+}
+    </script>
+    </head>
+<body class="">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- ============================================================
+     HEADER — brand, current make, search (desktop)
+     ============================================================ -->
+<header class="hdr">
+    <div class="hdr__in">
+        <a href="/" class="brand" aria-label="Workshop Manuals home">
+            <span class="brand__name">Workshop Manuals</span>
+            <span class="brand__tag">Factory service &amp; repair</span>
+        </a>
+
+                <a href="/citroen/" class="makechip">
+            <img src="/assets/logos/citroen.svg" alt="" width="56" height="40">
+            <span>Citroën</span>
+        </a>
+        
+        <form class="hsearch" action="/search/" method="get" role="search">
+            <label for="header-search" class="visually-hidden">Search workshop manuals</label>
+            <input type="search" id="header-search" name="q" placeholder="Search make, model or engine…">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<!-- ============================================================
+     STICKY NAVIGATION — chapter dropdown on manual pages
+     ============================================================ -->
+<nav class="nav" aria-label="Site navigation">
+    <div class="nav__in">
+        <a href="/" class="nav__btn">Makes</a>
+
+                <details class="nav-menu" id="chapter-menu">
+            <summary class="nav__btn">Chapters</summary>
+            <div class="nav-menu__dropdown">
+                <ul class="chap"><li class="g-eng"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/"><i></i><b>01</b><span>Engine</span></a></li><li class="g-trans"><a href="/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/"><i></i><b>02</b><span>Gearbox and clutch</span></a></li><li class="g-trans"><a href="/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/"><i></i><b>03</b><span>Transmission and driveshafts</span></a></li><li class="g-steer"><a href="/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/"><i></i><b>04</b><span>Suspension</span></a></li><li class="g-steer"><a href="/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/"><i></i><b>05</b><span>Steering</span></a></li><li class="g-brake"><a href="/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/"><i></i><b>06</b><span>Brakes</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_front_section/front_bumper/repair_plastic/"><i></i><b>07</b><span>Body - front section</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_rear_section/rear_bumper/dismantling_re_assembly_frame_of_the_rear_bumper/"><i></i><b>08</b><span>Body - rear section</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_side_structure/understructure/replacement_outer_sill_floor/"><i></i><b>09</b><span>Body - side structure</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/front_doors_and_trim/front_doors/dismantling_re_assembly_front_door/"><i></i><b>10</b><span>Front doors and trim</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/rear_doors_and_trim/rear_doors/replacement_rear_door_panel/"><i></i><b>11</b><span>Rear doors and trim</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_roof_and_headlining/roof_panel/dismantling_re_assembly_frame_of_the_blind/"><i></i><b>12</b><span>Body - roof and headlining</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/body_shell/bare_body_shell/identification_sound_deadening_pads_acoustic_protectors/"><i></i><b>13</b><span>Body shell</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/lighting_and_signalling/exterior_lamps/overhaul_polycarbonate_headlamp_glass/"><i></i><b>14</b><span>Lighting and signalling</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/wipers_and_washers/wash/dismantling_re_assembly_headlamp_wash/"><i></i><b>15</b><span>Wipers and washers</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/fascia_and_interior_panels/dashboard/dismantling_re_assembly_central_console/"><i></i><b>16</b><span>Fascia and interior panels</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/front_seats/repair_seat_trim/"><i></i><b>17</b><span>Front seats</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/rear_seats/dismantling_re_assembly_rear_seats/"><i></i><b>18</b><span>Rear seats</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_general/matching_of_fuses/repair_electrical_harnesses/"><i></i><b>19</b><span>Electrical - general</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/starting_and_charging/starting/dismantling_re_assembly_starter_dv6dted_dv6c/"><i></i><b>20</b><span>Starting and charging</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/wiring_harnesses/front_harnesses/location_engine_harness_dv6c_dv6dted/"><i></i><b>21</b><span>Wiring harnesses</span></a></li><li class="g-body"><a href="/citroen/c4_picasso_b78_2013_2018/locking_alarm_and_airbags/alarm/configuration_alarm_ecu/"><i></i><b>22</b><span>Locking, alarm and airbags</span></a></li><li class="g-elec"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_driver_assistance_systems/parking_assistance/configuration_parking_assistance_ecu/"><i></i><b>23</b><span>Electrical - driver assistance systems</span></a></li><li class="g-hvac"><a href="/citroen/c4_picasso_b78_2013_2018/heating_air_conditioning_and_audio/heating_air_conditioning/precautions_to_be_taken_air_conditioning_system_technical_note/"><i></i><b>24</b><span>Heating, air conditioning and audio</span></a></li></ul>            </div>
+        </details>
+        
+                <a href="/citroen/c4_picasso_b78_2013_2018/fullindex/" class="nav__btn">Index</a>
+        
+        <a href="/aboutus/" class="nav__btn">About</a>
+    </div>
+</nav>
+
+<div class="key"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/" class="key__seg g-eng" title="01 Engine"><span class="visually-hidden">01 Engine</span></a><a href="/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/" class="key__seg g-trans" title="02 Gearbox and clutch"><span class="visually-hidden">02 Gearbox and clutch</span></a><a href="/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/" class="key__seg g-trans" title="03 Transmission and driveshafts"><span class="visually-hidden">03 Transmission and driveshafts</span></a><a href="/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/" class="key__seg g-steer" title="04 Suspension"><span class="visually-hidden">04 Suspension</span></a><a href="/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/" class="key__seg g-steer" title="05 Steering"><span class="visually-hidden">05 Steering</span></a><a href="/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/" class="key__seg g-brake" title="06 Brakes"><span class="visually-hidden">06 Brakes</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_front_section/front_bumper/repair_plastic/" class="key__seg g-body" title="07 Body - front section"><span class="visually-hidden">07 Body - front section</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_rear_section/rear_bumper/dismantling_re_assembly_frame_of_the_rear_bumper/" class="key__seg g-body" title="08 Body - rear section"><span class="visually-hidden">08 Body - rear section</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_side_structure/understructure/replacement_outer_sill_floor/" class="key__seg g-body" title="09 Body - side structure"><span class="visually-hidden">09 Body - side structure</span></a><a href="/citroen/c4_picasso_b78_2013_2018/front_doors_and_trim/front_doors/dismantling_re_assembly_front_door/" class="key__seg g-body" title="10 Front doors and trim"><span class="visually-hidden">10 Front doors and trim</span></a><a href="/citroen/c4_picasso_b78_2013_2018/rear_doors_and_trim/rear_doors/replacement_rear_door_panel/" class="key__seg g-body" title="11 Rear doors and trim"><span class="visually-hidden">11 Rear doors and trim</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_roof_and_headlining/roof_panel/dismantling_re_assembly_frame_of_the_blind/" class="key__seg g-body" title="12 Body - roof and headlining"><span class="visually-hidden">12 Body - roof and headlining</span></a><a href="/citroen/c4_picasso_b78_2013_2018/body_shell/bare_body_shell/identification_sound_deadening_pads_acoustic_protectors/" class="key__seg g-body" title="13 Body shell"><span class="visually-hidden">13 Body shell</span></a><a href="/citroen/c4_picasso_b78_2013_2018/lighting_and_signalling/exterior_lamps/overhaul_polycarbonate_headlamp_glass/" class="key__seg g-elec" title="14 Lighting and signalling"><span class="visually-hidden">14 Lighting and signalling</span></a><a href="/citroen/c4_picasso_b78_2013_2018/wipers_and_washers/wash/dismantling_re_assembly_headlamp_wash/" class="key__seg g-elec" title="15 Wipers and washers"><span class="visually-hidden">15 Wipers and washers</span></a><a href="/citroen/c4_picasso_b78_2013_2018/fascia_and_interior_panels/dashboard/dismantling_re_assembly_central_console/" class="key__seg g-body" title="16 Fascia and interior panels"><span class="visually-hidden">16 Fascia and interior panels</span></a><a href="/citroen/c4_picasso_b78_2013_2018/front_seats/repair_seat_trim/" class="key__seg g-body" title="17 Front seats"><span class="visually-hidden">17 Front seats</span></a><a href="/citroen/c4_picasso_b78_2013_2018/rear_seats/dismantling_re_assembly_rear_seats/" class="key__seg g-body" title="18 Rear seats"><span class="visually-hidden">18 Rear seats</span></a><a href="/citroen/c4_picasso_b78_2013_2018/electrical_general/matching_of_fuses/repair_electrical_harnesses/" class="key__seg g-elec" title="19 Electrical - general"><span class="visually-hidden">19 Electrical - general</span></a><a href="/citroen/c4_picasso_b78_2013_2018/starting_and_charging/starting/dismantling_re_assembly_starter_dv6dted_dv6c/" class="key__seg g-elec" title="20 Starting and charging"><span class="visually-hidden">20 Starting and charging</span></a><a href="/citroen/c4_picasso_b78_2013_2018/wiring_harnesses/front_harnesses/location_engine_harness_dv6c_dv6dted/" class="key__seg g-elec" title="21 Wiring harnesses"><span class="visually-hidden">21 Wiring harnesses</span></a><a href="/citroen/c4_picasso_b78_2013_2018/locking_alarm_and_airbags/alarm/configuration_alarm_ecu/" class="key__seg g-body" title="22 Locking, alarm and airbags"><span class="visually-hidden">22 Locking, alarm and airbags</span></a><a href="/citroen/c4_picasso_b78_2013_2018/electrical_driver_assistance_systems/parking_assistance/configuration_parking_assistance_ecu/" class="key__seg g-elec" title="23 Electrical - driver assistance systems"><span class="visually-hidden">23 Electrical - driver assistance systems</span></a><a href="/citroen/c4_picasso_b78_2013_2018/heating_air_conditioning_and_audio/heating_air_conditioning/precautions_to_be_taken_air_conditioning_system_technical_note/" class="key__seg g-hvac" title="24 Heating, air conditioning and audio"><span class="visually-hidden">24 Heating, air conditioning and audio</span></a></div>
+<!-- ============================================================
+     PAGE — content column + sidebar
+     ============================================================ -->
+<div class="wrap">
+
+        <div class="runhead"><span>Citroën C4 Picasso (B78) Factory Workshop Manual (2013-2018)</span><span>24 chapters</span></div>
+    
+    <main class="main" id="main-content">
+
+                <form class="msearch" action="/search/" method="get" role="search">
+            <label for="mobile-search" class="visually-hidden">Search workshop manuals</label>
+            <input type="search" id="mobile-search" name="q" placeholder="Search make, model or engine…">
+            <button type="submit">Search</button>
+        </form>
+        
+                <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+                                <li>
+                                        <a href="https://workshop-manuals.com/citroen/">Citroën</a>
+                                    </li>
+                                <li>
+                                        <a href="https://workshop-manuals.com/citroen/c4_picasso_b78_2013_2018/fullindex/">C4 Picasso (B78) Factory Workshop Manual (2013-2018)</a>
+                                    </li>
+                                <li>
+                                        <span aria-current="page">Chapter index</span>
+                                    </li>
+                            </ol>
+        </nav>
+        
+        
+                <h1 class="h1">C4 Picasso (B78) Factory Workshop Manual (2013-2018): chapter index</h1>
+        
+        
+        
+                <!-- Leaderboard: under the H1, still above the fold. Fixed height, no layout shift. -->
+        <div class="ad-wrap ad-wrap--leaderboard">
+            <div class="ad-unit ad-leaderboard"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="4321481434" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+        
+        <div class="content-area" id="content-area">
+            <p class="twins-note">Also for this vehicle:
+<a href="/citroen/c4_picasso_2006_2013/fullindex/">C4 Picasso Factory Workshop Manual (2006-2013)</a>.</p>
+<form class="ifind" action="" method="get" role="search">
+    <label for="ifind-q" class="ifind__h">Find a section in this manual</label>
+    <div class="ifind__row">
+        <input type="search" id="ifind-q" name="q" value=""
+               placeholder="e.g. brake pad, timing belt, fuel pump" autocomplete="off" maxlength="80">
+        <button type="submit">Find</button>
+    </div>
+</form>
+<div class="ifind__results" id="ifind-results" aria-live="polite"></div>
+
+<div class="legend" aria-label="Chapter colour key">
+        <span class="chip g-eng"><i></i>Engine</span>
+        <span class="chip g-trans"><i></i>Transmission</span>
+        <span class="chip g-steer"><i></i>Steering &amp; suspension</span>
+        <span class="chip g-brake"><i></i>Brakes</span>
+        <span class="chip g-body"><i></i>Body &amp; interior</span>
+        <span class="chip g-elec"><i></i>Electrical</span>
+        <span class="chip g-hvac"><i></i>Heating &amp; A/C</span>
+    </div>
+
+<p class="chap-hint">Choose <strong>Sections</strong> to see everything in a chapter, or a chapter title to start at its first page.</p>
+
+<ol class="chap chap--index"><li class="chap-group"><h2 class="chap-group__title">Engine</h2></li><li class="g-eng" id="c-1"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/engine/engine_assembly/checking_and_adjusting_values_dv4c_dv6dted_dv6dbm_dv6eted_engine_type/"><i></i><b>01</b><span>Engine</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-1/#c-1" data-chapter="1" aria-controls="t-1" aria-expanded="false"><span class="visually-hidden">Engine: </span>Sections</a></div><div class="chap__tree" id="t-1" hidden></div></li><li class="chap-group"><h2 class="chap-group__title">Transmission</h2></li><li class="g-trans" id="c-222"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/gearbox_and_clutch/clutch/tightening_torques_clutch_gearbox_be4r_mc_manual_gearbox_ml6c/"><i></i><b>02</b><span>Gearbox and clutch</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-222/#c-222" data-chapter="222" aria-controls="t-222" aria-expanded="false"><span class="visually-hidden">Gearbox and clutch: </span>Sections</a></div><div class="chap__tree" id="t-222" hidden></div></li><li class="g-trans" id="c-305"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/transmission_and_driveshafts/driveshafts/tightening_torques_driveshafts/"><i></i><b>03</b><span>Transmission and driveshafts</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-305/#c-305" data-chapter="305" aria-controls="t-305" aria-expanded="false"><span class="visually-hidden">Transmission and driveshafts: </span>Sections</a></div><div class="chap__tree" id="t-305" hidden></div></li><li class="chap-group"><h2 class="chap-group__title">Steering and suspension</h2></li><li class="g-steer" id="c-315"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/suspension/checking_and_adjusting_values_axle_geometries/"><i></i><b>04</b><span>Suspension</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-315/#c-315" data-chapter="315" aria-controls="t-315" aria-expanded="false"><span class="visually-hidden">Suspension: </span>Sections</a></div><div class="chap__tree" id="t-315" hidden></div></li><li class="g-steer" id="c-345"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/steering/steering_wheel_and_steering_wheel_controls/dismantling_re_assembly_control_under_the_steering_wheel/"><i></i><b>05</b><span>Steering</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-345/#c-345" data-chapter="345" aria-controls="t-345" aria-expanded="false"><span class="visually-hidden">Steering: </span>Sections</a></div><div class="chap__tree" id="t-345" hidden></div></li><li class="chap-group"><h2 class="chap-group__title">Brakes</h2></li><li class="g-brake" id="c-361"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/brakes/front_brakes/checking_and_adjusting_values_braking_system/"><i></i><b>06</b><span>Brakes</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-361/#c-361" data-chapter="361" aria-controls="t-361" aria-expanded="false"><span class="visually-hidden">Brakes: </span>Sections</a></div><div class="chap__tree" id="t-361" hidden></div></li><li class="chap-group"><h2 class="chap-group__title">Electrical</h2></li><li class="g-elec" id="c-604"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/lighting_and_signalling/exterior_lamps/overhaul_polycarbonate_headlamp_glass/"><i></i><b>14</b><span>Lighting and signalling</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-604/#c-604" data-chapter="604" aria-controls="t-604" aria-expanded="false"><span class="visually-hidden">Lighting and signalling: </span>Sections</a></div><div class="chap__tree" id="t-604" hidden></div></li><li class="g-elec" id="c-620"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/wipers_and_washers/wash/dismantling_re_assembly_headlamp_wash/"><i></i><b>15</b><span>Wipers and washers</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-620/#c-620" data-chapter="620" aria-controls="t-620" aria-expanded="false"><span class="visually-hidden">Wipers and washers: </span>Sections</a></div><div class="chap__tree" id="t-620" hidden></div></li><li class="g-elec" id="c-681"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_general/matching_of_fuses/repair_electrical_harnesses/"><i></i><b>19</b><span>Electrical - general</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-681/#c-681" data-chapter="681" aria-controls="t-681" aria-expanded="false"><span class="visually-hidden">Electrical - general: </span>Sections</a></div><div class="chap__tree" id="t-681" hidden></div></li><li class="g-elec" id="c-694"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/starting_and_charging/starting/dismantling_re_assembly_starter_dv6dted_dv6c/"><i></i><b>20</b><span>Starting and charging</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-694/#c-694" data-chapter="694" aria-controls="t-694" aria-expanded="false"><span class="visually-hidden">Starting and charging: </span>Sections</a></div><div class="chap__tree" id="t-694" hidden></div></li><li class="g-elec" id="c-716"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/wiring_harnesses/front_harnesses/location_engine_harness_dv6c_dv6dted/"><i></i><b>21</b><span>Wiring harnesses</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-716/#c-716" data-chapter="716" aria-controls="t-716" aria-expanded="false"><span class="visually-hidden">Wiring harnesses: </span>Sections</a></div><div class="chap__tree" id="t-716" hidden></div></li><li class="g-elec" id="c-743"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/electrical_driver_assistance_systems/parking_assistance/configuration_parking_assistance_ecu/"><i></i><b>23</b><span>Electrical - driver assistance systems</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-743/#c-743" data-chapter="743" aria-controls="t-743" aria-expanded="false"><span class="visually-hidden">Electrical - driver assistance systems: </span>Sections</a></div><div class="chap__tree" id="t-743" hidden></div></li><li class="chap-group"><h2 class="chap-group__title">Heating and air conditioning</h2></li><li class="g-hvac" id="c-750"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/heating_air_conditioning_and_audio/heating_air_conditioning/precautions_to_be_taken_air_conditioning_system_technical_note/"><i></i><b>24</b><span>Heating, air conditioning and audio</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-750/#c-750" data-chapter="750" aria-controls="t-750" aria-expanded="false"><span class="visually-hidden">Heating, air conditioning and audio: </span>Sections</a></div><div class="chap__tree" id="t-750" hidden></div></li><li class="chap-group"><h2 class="chap-group__title">Body</h2></li><li class="g-body" id="c-401"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/body_front_section/front_bumper/repair_plastic/"><i></i><b>07</b><span>Body - front section</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-401/#c-401" data-chapter="401" aria-controls="t-401" aria-expanded="false"><span class="visually-hidden">Body - front section: </span>Sections</a></div><div class="chap__tree" id="t-401" hidden></div></li><li class="g-body" id="c-469"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/body_rear_section/rear_bumper/dismantling_re_assembly_frame_of_the_rear_bumper/"><i></i><b>08</b><span>Body - rear section</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-469/#c-469" data-chapter="469" aria-controls="t-469" aria-expanded="false"><span class="visually-hidden">Body - rear section: </span>Sections</a></div><div class="chap__tree" id="t-469" hidden></div></li><li class="g-body" id="c-530"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/body_side_structure/understructure/replacement_outer_sill_floor/"><i></i><b>09</b><span>Body - side structure</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-530/#c-530" data-chapter="530" aria-controls="t-530" aria-expanded="false"><span class="visually-hidden">Body - side structure: </span>Sections</a></div><div class="chap__tree" id="t-530" hidden></div></li><li class="g-body" id="c-545"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/front_doors_and_trim/front_doors/dismantling_re_assembly_front_door/"><i></i><b>10</b><span>Front doors and trim</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-545/#c-545" data-chapter="545" aria-controls="t-545" aria-expanded="false"><span class="visually-hidden">Front doors and trim: </span>Sections</a></div><div class="chap__tree" id="t-545" hidden></div></li><li class="g-body" id="c-559"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/rear_doors_and_trim/rear_doors/replacement_rear_door_panel/"><i></i><b>11</b><span>Rear doors and trim</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-559/#c-559" data-chapter="559" aria-controls="t-559" aria-expanded="false"><span class="visually-hidden">Rear doors and trim: </span>Sections</a></div><div class="chap__tree" id="t-559" hidden></div></li><li class="g-body" id="c-567"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/body_roof_and_headlining/roof_panel/dismantling_re_assembly_frame_of_the_blind/"><i></i><b>12</b><span>Body - roof and headlining</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-567/#c-567" data-chapter="567" aria-controls="t-567" aria-expanded="false"><span class="visually-hidden">Body - roof and headlining: </span>Sections</a></div><div class="chap__tree" id="t-567" hidden></div></li><li class="g-body" id="c-600"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/body_shell/bare_body_shell/identification_sound_deadening_pads_acoustic_protectors/"><i></i><b>13</b><span>Body shell</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-600/#c-600" data-chapter="600" aria-controls="t-600" aria-expanded="false"><span class="visually-hidden">Body shell: </span>Sections</a></div><div class="chap__tree" id="t-600" hidden></div></li><li class="g-body" id="c-631"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/fascia_and_interior_panels/dashboard/dismantling_re_assembly_central_console/"><i></i><b>16</b><span>Fascia and interior panels</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-631/#c-631" data-chapter="631" aria-controls="t-631" aria-expanded="false"><span class="visually-hidden">Fascia and interior panels: </span>Sections</a></div><div class="chap__tree" id="t-631" hidden></div></li><li class="g-body" id="c-651"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/front_seats/repair_seat_trim/"><i></i><b>17</b><span>Front seats</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-651/#c-651" data-chapter="651" aria-controls="t-651" aria-expanded="false"><span class="visually-hidden">Front seats: </span>Sections</a></div><div class="chap__tree" id="t-651" hidden></div></li><li class="g-body" id="c-669"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/rear_seats/dismantling_re_assembly_rear_seats/"><i></i><b>18</b><span>Rear seats</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-669/#c-669" data-chapter="669" aria-controls="t-669" aria-expanded="false"><span class="visually-hidden">Rear seats: </span>Sections</a></div><div class="chap__tree" id="t-669" hidden></div></li><li class="g-body" id="c-729"><div class="chap__line"><a href="/citroen/c4_picasso_b78_2013_2018/locking_alarm_and_airbags/alarm/configuration_alarm_ecu/"><i></i><b>22</b><span>Locking, alarm and airbags</span></a><a class="chap__more" href="/citroen/c4_picasso_b78_2013_2018/fullindex/chapter-729/#c-729" data-chapter="729" aria-controls="t-729" aria-expanded="false"><span class="visually-hidden">Locking, alarm and airbags: </span>Sections</a></div><div class="chap__tree" id="t-729" hidden></div></li></ol>        </div>
+
+        
+        
+    </main>
+
+    <aside class="side" aria-label="Sidebar">
+
+        <form class="sbox side-search" action="/search/" method="get" role="search">
+            <label for="sidebar-search-input" class="sbox__h">Find a manual</label>
+            <div class="side-search__row">
+                <input type="search" id="sidebar-search-input" name="q" placeholder="e.g. Ford Focus 2.0">
+                <button type="submit">Go</button>
+            </div>
+        </form>
+
+                <div class="ad-wrap ad-wrap--sidebar">
+            <div class="ad-unit ad-sidebar"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8747115468664243" data-ad-slot="7252783604" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>        </div>
+        
+                                <div class="sbox donate"><h2 class="sbox__h">Keep it free</h2><p>These manuals are free. If they helped you, please consider <a href="#" class="js-open-popup">making a small donation</a>.</p></div>                <div class="side-aff"><div class="sbox aff aff--mini"><h2 class="sbox__h">For your Citroën</h2><ul class="aff__list"><li><a href="https://www.amazon.com/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=Haynes+manual+Citro%C3%ABn&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="make-list" data-type="book" data-label="Haynes manuals: Citroën" rel="sponsored nofollow noopener" target="_blank">Haynes manuals: Citroën <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li><li><a href="https://www.amazon.com/s?k=OBD2+code+reader&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=OBD2+code+reader&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=OBD2+code+reader&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="make-list" data-type="tool" data-label="OBD2 code reader" rel="sponsored nofollow noopener" target="_blank">OBD2 code reader <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li><li><a href="https://www.amazon.com/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome-20" data-uk="https://www.amazon.co.uk/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome-21" data-de="https://www.amazon.de/s?k=3%2F8+inch+torque+wrench&amp;tag=wmhome0f-21" class="aff__link js-aff" data-slot="general" data-rule="make-list" data-type="tool" data-label="Torque wrench" rel="sponsored nofollow noopener" target="_blank">Torque wrench <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens Amazon in a new tab)</span></a></li></ul><p class="aff__disc" data-disc-amazon="As an Amazon Associate we earn from qualifying purchases." data-disc-ebay="As an eBay Partner, we may be compensated if you make a purchase.">As an Amazon Associate we earn from qualifying purchases.</p></div></div>
+                
+    </aside>
+
+</div><!-- /.wrap -->
+
+<footer class="ftr">
+    <div class="key" aria-hidden="true"><span class="key__seg g-eng" title="01 Engine"></span><span class="key__seg g-trans" title="02 Gearbox and clutch"></span><span class="key__seg g-trans" title="03 Transmission and driveshafts"></span><span class="key__seg g-steer" title="04 Suspension"></span><span class="key__seg g-steer" title="05 Steering"></span><span class="key__seg g-brake" title="06 Brakes"></span><span class="key__seg g-body" title="07 Body - front section"></span><span class="key__seg g-body" title="08 Body - rear section"></span><span class="key__seg g-body" title="09 Body - side structure"></span><span class="key__seg g-body" title="10 Front doors and trim"></span><span class="key__seg g-body" title="11 Rear doors and trim"></span><span class="key__seg g-body" title="12 Body - roof and headlining"></span><span class="key__seg g-body" title="13 Body shell"></span><span class="key__seg g-elec" title="14 Lighting and signalling"></span><span class="key__seg g-elec" title="15 Wipers and washers"></span><span class="key__seg g-body" title="16 Fascia and interior panels"></span><span class="key__seg g-body" title="17 Front seats"></span><span class="key__seg g-body" title="18 Rear seats"></span><span class="key__seg g-elec" title="19 Electrical - general"></span><span class="key__seg g-elec" title="20 Starting and charging"></span><span class="key__seg g-elec" title="21 Wiring harnesses"></span><span class="key__seg g-body" title="22 Locking, alarm and airbags"></span><span class="key__seg g-elec" title="23 Electrical - driver assistance systems"></span><span class="key__seg g-hvac" title="24 Heating, air conditioning and audio"></span></div>    <div class="ftr__in">
+        <a href="/privacy.php">Privacy Policy</a>
+        <a href="/aboutus/">About Us</a>
+        <a href="/haynes-manual-alternative/">Haynes manual alternative</a>
+        <span>&copy; 2026 workshop-manuals.com</span>
+        <p>As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+</footer>
+
+<!-- ============================================================
+     DONATION POPUP — trigger logic in site.js
+     ============================================================ -->
+<div id="donation-popup" class="popup" aria-modal="true" role="dialog"
+     aria-labelledby="popup-title" hidden>
+    <div class="popup__overlay js-close-popup"></div>
+    <div class="popup__box">
+        <button class="popup__close js-close-popup" type="button" aria-label="Close">&#x2715;</button>
+        <h2 id="popup-title" class="popup__title">Help keep workshop manuals free</h2>
+        <p>workshop-manuals.com provides free online workshop manuals.
+           If they helped you fix your car, please consider sharing or
+           making a small donation to keep the servers running.</p>
+
+        <button class="btn btn--ink js-share-btn" type="button">Share this page</button>
+
+        <div class="popup__share-links js-share-links" hidden>
+            <a href="#" class="js-share-twitter" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="#" class="js-share-facebook" target="_blank" rel="noopener">Facebook</a>
+            <a href="#" class="js-share-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <hr class="popup__divider">
+        <p>Or make a donation:</p>
+
+        <form id="paypal-donate-form" action="https://www.paypal.com/donate" method="get" target="_top">
+            <input type="hidden" name="business" value="contributions@workshop-manuals.com">
+            <input type="hidden" name="currency_code" value="GBP">
+            <input type="hidden" name="item_name" value="Workshop Manuals Donation">
+            <input type="hidden" name="return" id="paypal-return-url" value="">
+            <button type="submit" class="btn btn--paypal">Donate via PayPal</button>
+        </form>
+
+    </div>
+</div>
+
+
+<script src="/assets/js/panzoom.min.js" defer></script>
+<script src="/assets/js/site.js?v=20261216v" defer></script>
+<div id="ts-box"></div>
+<script>
+(function () {
+    if (/(?:^|; )wm_ts=1/.test(document.cookie)) return;
+    window.wmTsLoad = function () {
+        turnstile.render('#ts-box', {
+            sitekey: "0x4AAAAAAFdD9WTULw_BoGe5",
+            callback: function (token) {
+                fetch('/ts-verify/', {method: 'POST', body: new URLSearchParams({token: token}), credentials: 'same-origin'});
+            }
+        });
+    };
+    window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=wmTsLoad';
+        s.async = true;
+        document.head.appendChild(s);
+    });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2cdaaa3aa92d4d3f997ec8da1bf1c438","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

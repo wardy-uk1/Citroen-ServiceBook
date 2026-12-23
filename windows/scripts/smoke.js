@@ -52,20 +52,43 @@ async function servePack(dir) {
   return { server, url: `http://127.0.0.1:${server.address().port}/{repo}.zip` };
 }
 
+/** A local copy of a few workshop-manuals.com pages (scripts/wm-fixture), so the Workshop manuals
+ * screens and downloading can be tested without the live site. Unknown paths answer 404. */
+async function serveWm() {
+  const dir = path.join(__dirname, 'wm-fixture');
+  const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  const server = http.createServer((req, res) => {
+    const e = index[req.url] || index[decodeURIComponent(req.url)];
+    if (!e) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': e.type || 'text/html' });
+    res.end(fs.readFileSync(path.join(dir, e.file)));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  return { server, url: `http://127.0.0.1:${server.address().port}` };
+}
+
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-test-'));
   const local = REAL ? null : await servePack(fs.mkdtempSync(path.join(os.tmpdir(), 'sb-pack-')));
+  // CI reads the live workshop-manuals.com; elsewhere a local copy of a few pages
+  const wmLocal = REAL ? null : await serveWm();
   const app = await electron.launch({
     executablePath: require('electron'),
     args: [path.join(__dirname, '..'), '--no-sandbox'],
-    env: { ...process.env, SB_DATA: process.env.SB_DATA || 'raw', SB_USER_DATA: userData, ...(local ? { SB_PACK_URL: local.url } : {}) },
+    env: { ...process.env, SB_DATA: process.env.SB_DATA || 'raw', SB_USER_DATA: userData, ...(local ? { SB_PACK_URL: local.url } : {}), ...(wmLocal ? { SB_WM_SITE: wmLocal.url } : {}) },
   });
   const errors = [];
   const win = await app.firstWindow();
   win.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   let offline = false; // while offline, files missing from the pack are expected to be unavailable (503)
-  win.on('console', (m) => { if (m.type() === 'error' && !(offline && /status of 503/.test(m.text()))) errors.push(`console: ${m.text()}`); });
+  win.on('console', (m) => {
+    if (m.type() !== 'error' || (offline && /status of 503/.test(m.text()))) return;
+    // the local copy of the site has no manual pictures or fonts: those answer 404 in the reader
+    const url = (m.location() || {}).url || '';
+    if (wmLocal && /status of (404|503)/.test(m.text()) && /^sb:\/\/app\/wm\/.+\.(png|jpe?g|gif|svg|woff2?)(\?|$)/i.test(url)) return;
+    errors.push(`console: ${m.text()} ${url}`);
+  });
   await win.setViewportSize({ width: 1400, height: 900 });
   const shot = (name) => win.screenshot({ path: path.join(out, `${name}.png`) });
   const step = (s) => console.log(`• ${s}`);
@@ -367,6 +390,52 @@ async function servePack(dir) {
     await shot('11b-part-name-search');
     await app.evaluate(() => { delete process.env.SB_OFFLINE; });
     offline = false;
+
+    step('workshop manuals: every make → Citroën → C4 Picasso → B78 manual');
+    await win.evaluate(() => { location.hash = '#/'; });
+    await win.click('.wm-entry');
+    await win.waitForSelector('.model-grid .model', { timeout: 60000 });
+    console.log(`  ${await win.locator('.model-grid .model').count()} makes`);
+    await shot('12-wm-makes');
+    await win.click('.model-grid .model:has-text("Citroën")');
+    await win.waitForSelector('.wm-row', { timeout: 60000 });
+    await win.click('.wm-row:has-text("C4 Picasso")');
+    await win.click('.wm-sub .wm-row:has-text("B78")');
+    const wmFrame = win.frameLocator('.wm-frame');
+    await wmFrame.locator('.chap__line').first().waitFor({ timeout: 60000 });
+    await win.waitForFunction(() => !/Loading/.test(document.querySelector('.bar h1').textContent), null, { timeout: 30000 });
+    console.log(`  reader: ${await win.textContent('.bar h1')} | ${await win.textContent('.bar .subtitle')}`);
+    if (await wmFrame.locator('#wm-root .adsbygoogle, #wm-root .ad-wrap, #wm-root script').count()) throw new Error('The reader should show no ads or scripts');
+    await shot('13-wm-index');
+    step('a page of the manual, and its link back into the app');
+    await wmFrame.locator('.chap__line a[data-path]').first().click();
+    await wmFrame.locator('.wm-doc').waitFor({ timeout: 60000 });
+    console.log(`  page: ${await win.textContent('.bar h1')}`);
+    await shot('14-wm-page');
+    step('save the page with a note');
+    await win.click('.bar .icon-btn.star');
+    await win.waitForSelector('.dialog');
+    await win.fill('.dialog input.field', 'Oil 3.75 L with filter');
+    await win.click('.dialog .btn.primary');
+    await win.waitForSelector('.bar .icon-btn.star.on');
+    if (wmLocal) {
+      step('download the manual (local copy of the site)');
+      await win.click('.bar button:has-text("Download manual")');
+      await win.click('.dialog .btn.primary');
+      await win.waitForSelector('.bar button:has-text("Downloaded")', { timeout: 180000 });
+      const marker = fs.readdirSync(path.join(userData, 'wm')).find((d) => fs.existsSync(path.join(userData, 'wm', d, '.complete')));
+      if (!marker) throw new Error('Manual not downloaded');
+      console.log(`  downloaded: ${JSON.parse(fs.readFileSync(path.join(userData, 'wm', marker, '.complete'), 'utf8')).pages} pages listed`);
+      step('read the downloaded manual with the site gone');
+      wmLocal.server.close();
+      await win.evaluate(() => { location.hash = '#/wm'; });
+      await win.waitForSelector('.wm-row:has-text("works offline")', { timeout: 30000 });
+      if (!(await win.locator('.wm-row:has-text("Oil 3.75 L")').count())) throw new Error('Saved page missing from Workshop manuals');
+      await win.click('.wm-row:has-text("Oil 3.75 L")');
+      await wmFrame.locator('.wm-doc').waitFor({ timeout: 30000 });
+      console.log(`  offline page: ${await win.textContent('.bar h1')}`);
+      await shot('15-wm-offline');
+    }
 
     step('start with Windows: on by default; closing hides to the tray');
     await win.evaluate(() => { location.hash = '#/'; });

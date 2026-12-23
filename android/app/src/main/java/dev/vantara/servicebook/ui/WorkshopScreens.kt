@@ -76,6 +76,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavHostController
 import androidx.webkit.WebViewAssetLoader
@@ -407,8 +409,11 @@ fun WmDownloadButton(root: String, title: String) {
     IconButton(onClick = { dialog = true }) {
         when {
             pack != null -> Icon(Icons.Filled.CloudDone, "Downloaded – works offline", tint = MaterialTheme.colorScheme.primary)
-            p != null -> if (p.total > 0) CircularProgressIndicator(progress = { p.done.toFloat() / p.total }, modifier = Modifier.size(24.dp))
-                         else CircularProgressIndicator(Modifier.size(24.dp))
+            p != null -> {
+                val m = Modifier.size(24.dp).semantics { contentDescription = "Downloading this manual" }
+                if (p.total > 0) CircularProgressIndicator(progress = { p.done.toFloat() / p.total }, modifier = m)
+                else CircularProgressIndicator(m)
+            }
             error != null -> Icon(Icons.Filled.ErrorOutline, "Download failed – tap to retry", tint = MaterialTheme.colorScheme.error)
             else -> Icon(Icons.Filled.Download, "Download this manual")
         }
